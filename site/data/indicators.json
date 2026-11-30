@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T07:00:04-03:00",
+  "generated_at": "2026-11-30T08:00:04-03:00",
   "categories": {
     "juros": {
       "label": "Juros",
@@ -138,14 +138,14 @@
       "unit": "percent",
       "frequency": "monthly",
       "latest": {
-        "reference_date": "2026-10-01",
-        "value": 1.47,
-        "ytd": 4.973583709258755,
-        "last_12m": 5.2464866840352675
+        "reference_date": "2026-11-01",
+        "value": 1.24,
+        "ytd": 6.2752561472535495,
+        "last_12m": 6.264628621638879
       },
-      "last_collected_at": "2026-11-01T11:18:52Z",
+      "last_collected_at": "2026-11-30T11:00:02Z",
       "next_release": {
-        "date": "2026-12-30",
+        "date": "2027-01-30",
         "source": "estimated"
       }
     },

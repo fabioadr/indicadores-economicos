@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T07:00:04-03:00",
+  "generated_at": "2026-11-30T08:00:04-03:00",
   "calendar": [
     {
       "code": "IGPDI",
@@ -106,19 +106,6 @@
       }
     },
     {
-      "code": "IGPM",
-      "slug": "igp-m",
-      "name": "IGP-M - Índice Geral de Preços do Mercado",
-      "category": "inflacao",
-      "frequency": "monthly",
-      "reference_date": "2026-10-01",
-      "last_collected_at": "2026-11-01T11:18:52Z",
-      "next_release": {
-        "date": "2026-12-30",
-        "source": "estimated"
-      }
-    },
-    {
       "code": "INCCM",
       "slug": "incc-m",
       "name": "INCC-M - Índice Nacional do Custo da Construção (Mercado)",
@@ -193,6 +180,19 @@
       "last_collected_at": "2026-11-05T23:52:14Z",
       "next_release": {
         "date": "2027-01-01",
+        "source": "estimated"
+      }
+    },
+    {
+      "code": "IGPM",
+      "slug": "igp-m",
+      "name": "IGP-M - Índice Geral de Preços do Mercado",
+      "category": "inflacao",
+      "frequency": "monthly",
+      "reference_date": "2026-11-01",
+      "last_collected_at": "2026-11-30T11:00:02Z",
+      "next_release": {
+        "date": "2027-01-30",
         "source": "estimated"
       }
     }
