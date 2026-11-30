@@ -18,23 +18,19 @@ reexecute com a sugestão, sem investigar o ambiente. O SessionStart já informa
   explícito. Se o MCP não conectar, use os fallbacks da seção 6 do AGENTS.md.
 - **context7**: documentação atualizada de bibliotecas (Astro 7, Tailwind 4, python-telegram-bot, httpx etc.).
 
-## Subagents (`.claude/agents/`)
+## Skills e subagentes
 
-| Agent | Quando usar |
-|---|---|
-| `bcb-research` | Mapear/validar `series_id` no BCB SGS |
-| `sidra-research` | Mapear/validar `tabela`/`variavel`/`localidade` no IBGE SIDRA |
-| `connector-smoke` | Rodar um conector real isolado antes de tocar no DB |
-| `migration-author` | Gerar a migration de um indicador novo |
-| `build-validator` | Build + validação de artefatos em background, devolve só PASS/FAIL |
-| `log-triage` | Resumir falhas recentes de coleta/build |
-| `docs-fetcher` | Buscar e resumir docs de uma biblioteca |
+O comando `/<nome-da-skill>` usa `.claude/skills/` e os subagentes usam `.claude/agents/`.
+Esses arquivos são gerados e versionados. As fontes, o catálogo e o comando de atualização
+estão na [seção 11 de AGENTS.md](AGENTS.md#11-workflows-runbooks).
 
-## Skills (`.claude/skills/`)
-
-`add-indicator`, `add-comparison-group`, `debug-collection`, `release-check`, `smoke-test-milestone`,
-`gsc-readonly`
-(são os runbooks da seção 11 do AGENTS.md).
+[O adaptador do Claude](.claude/routing.toml) traduz as classes `fast`, `balanced` e
+`reasoning` para os aliases `haiku`, `sonnet` e `opus`. O gerador grava `model` e `effort`
+no cabeçalho de cada skill e subagente. O suporte a esforço depende do modelo e configurações
+da sessão podem ter precedência. Ao chamar uma skill com `/nome`, o modelo indicado vale para
+o turno nas condições documentadas. Ao ativá-la automaticamente, o Claude mantém o modelo
+da sessão. Consulte as referências oficiais de [modelos](https://code.claude.com/docs/en/model-config),
+[skills](https://code.claude.com/docs/en/skills) e [subagentes](https://code.claude.com/docs/en/sub-agents).
 
 ## Hooks (`.claude/settings.json`)
 

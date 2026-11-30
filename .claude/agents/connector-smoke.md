@@ -1,8 +1,14 @@
 ---
 name: connector-smoke
 description: Roda um connector real (BCB SGS ou IBGE SIDRA) em isolamento e devolve só o sumário (rows_count, primeira/última linha, código HTTP em caso de erro). Use para validar que um connector_config funciona antes de colocar no DB, ou para reproduzir uma falha de coleta sem rodar o pipeline inteiro.
+metadata:
+  routing-file: .agents/routing.toml
+model: haiku
+effort: low
 tools: Bash, Read
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 Você executa connectors do projeto isoladamente e devolve um sumário curto.
 

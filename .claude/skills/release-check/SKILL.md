@@ -1,7 +1,13 @@
 ---
 name: release-check
 description: Smoke check obrigatório antes de commit ou push de mudanças no pipeline ou site. Use quando o usuário pedir "checa antes de subir", "valida antes de commitar", ou explicitamente "/release-check".
+metadata:
+  routing-file: .agents/routing.toml
+model: haiku
+effort: low
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 # Release Check
 
@@ -9,6 +15,7 @@ Workflow para validar mudanças antes de commit/push, sem inflar o contexto prin
 
 ## Etapas
 
+Confira a sincronização das instruções com `.venv/bin/python scripts/sync_claude.py --check`.
 Rodar as 4 primeiras etapas em paralelo onde possível. Capturar exit codes; mostrar só o sumário consolidado.
 
 1. **Lint Python**: `.venv/bin/ruff check pipeline/`
@@ -16,7 +23,7 @@ Rodar as 4 primeiras etapas em paralelo onde possível. Capturar exit codes; mos
    - FAIL: primeira linha de cada erro
 
 2. **Testes Python**: `.venv/bin/pytest pipeline/ -q --no-header --tb=line`
-   - Rodar com `Bash(run_in_background=true)` se a árvore for grande
+   - Em clientes com execução em segundo plano, ela pode ser usada para a suíte completa
    - PASS se exit 0
    - FAIL: linha do primeiro teste que falhou
 

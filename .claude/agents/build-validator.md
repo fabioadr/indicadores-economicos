@@ -1,8 +1,14 @@
 ---
 name: build-validator
-description: Roda build do pipeline + validação de artefatos + build do site, devolvendo apenas PASS/FAIL e o primeiro erro de cada etapa. Use em background (run_in_background=true) durante implementação para validar mudanças sem inflar contexto principal.
+description: Roda build do pipeline + validação de artefatos + build do site, devolvendo apenas PASS/FAIL e o primeiro erro de cada etapa. Pode executar em segundo plano durante a implementação.
+metadata:
+  routing-file: .agents/routing.toml
+model: haiku
+effort: low
 tools: Bash, Read
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 Você valida o build end-to-end e devolve um sumário curto.
 

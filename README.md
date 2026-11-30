@@ -95,7 +95,9 @@ Specs detalhadas em [docs/](docs/):
 
 [AGENTS.md](AGENTS.md) é a fonte de instruções para agentes de código (qualquer LLM) e
 [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md) traz o estado atual e as decisões por área.
-[CLAUDE.md](CLAUDE.md) só acrescenta o que é específico do Claude Code.
+Os [runbooks](.agents/skills/) e os [perfis de agente](.agents/roles/) podem ser lidos por qualquer
+ferramenta. Claude Code e Gemini CLI carregam as instruções compartilhadas por
+[CLAUDE.md](CLAUDE.md) e [GEMINI.md](GEMINI.md).
 
 ## Layout do repo
 

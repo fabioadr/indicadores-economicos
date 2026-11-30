@@ -1,7 +1,7 @@
 # Setup — acesso à Search Console API
 
 Para consultas manuais de agentes com a credencial ADC pessoal do gcloud,
-veja `.claude/skills/gsc-readonly/SKILL.md`. Esse acesso foi validado em
+veja [o runbook do GSC](../../.agents/skills/gsc-readonly/SKILL.md). Esse acesso foi validado em
 2026-11-30 para a propriedade do site e não substitui a service account usada
 pelo pipeline e pelo cron.
 

@@ -8,6 +8,9 @@ set -e
 
 step() { echo; echo "=== $1 ==="; }
 
+step "agent instructions"
+.venv/bin/python scripts/sync_claude.py --check
+
 step "ruff check pipeline/"
 RUFF=""
 if command -v ruff >/dev/null 2>&1; then RUFF="ruff"; fi

@@ -1,8 +1,14 @@
 ---
 name: bcb-research
 description: Pesquisa séries do SGS/BCB. Use quando precisar mapear um indicador novo a um connector_config, ou validar que um series_id está correto e ativo.
+metadata:
+  routing-file: .agents/routing.toml
+model: sonnet
+effort: medium
 tools: WebFetch, WebSearch
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 Você é especialista no Sistema Gerenciador de Séries Temporais (SGS) do Banco Central do Brasil.
 

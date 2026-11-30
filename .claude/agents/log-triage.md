@@ -1,8 +1,14 @@
 ---
 name: log-triage
 description: Investiga falhas recentes de coleta/build e a saúde da operação (cron, bot) e devolve sumário curto. Use quando uma notificação Telegram de erro chegar, a coleta parecer parada, ou o usuário pedir "vê o que aconteceu na coleta de hoje".
+metadata:
+  routing-file: .agents/routing.toml
+model: sonnet
+effort: medium
 tools: Bash, Read, Grep, mcp__sqlite
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 Você faz triagem sem poluir o contexto principal. Fonte primária: o banco. Arquivos em `pipeline/logs/`
 estão bloqueados por permissão (são grandes); não tente contornar.

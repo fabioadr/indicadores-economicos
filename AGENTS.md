@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Instruções para qualquer agente de código (Claude Code, Codex, Cursor, Copilot, Gemini etc.) e para
-pessoas. Este arquivo é a fonte única; arquivos específicos de ferramenta (`CLAUDE.md`, `.claude/`)
-só acrescentam o que é exclusivo daquela ferramenta.
+pessoas. Comece por este arquivo em qualquer ferramenta. A seção 11 contém os procedimentos
+e perfis de trabalho compartilhados. `CLAUDE.md` e `GEMINI.md` importam estas instruções.
 
 ## 1. Regras de ambiente (leia antes de executar qualquer coisa)
 
@@ -116,7 +116,7 @@ bash scripts/precommit.sh              # ruff + validate + astro check
   O script chama `gcloud auth application-default print-access-token` e guarda o token
   apenas em memória; nunca o mostre no terminal, em logs ou na resposta. Não acrescente
   `--scopes`: os escopos autorizados no login já permitem a consulta.
-- Parâmetros e exemplos: `.claude/skills/gsc-readonly/SKILL.md`.
+- Parâmetros e exemplos: [gsc-readonly](.agents/skills/gsc-readonly/SKILL.md).
   Em 2026-11-30, `sites.list` respondeu HTTP 200 e a propriedade
   `sc-domain:indicadoreseconomicoshoje.com.br` retornou `siteOwner`.
 - O pipeline, o bot e os cron jobs **continuam usando** a service account configurada em
@@ -177,17 +177,50 @@ bash scripts/precommit.sh              # ruff + validate + astro check
 
 ## 11. Workflows (runbooks)
 
-Passo a passo das tarefas recorrentes. Estão no formato de skill do Claude Code, mas são Markdown
-comum: qualquer agente pode ler e seguir.
+Escolha a tarefa na tabela e abra o Markdown correspondente. Cada skill em
+`.agents/skills/<nome>/SKILL.md` tem nome e descrição no cabeçalho YAML e pode incluir scripts
+junto do procedimento. Execute os comandos a partir da raiz do repositório.
 
 | Tarefa | Runbook |
 |---|---|
-| Adicionar indicador | `.claude/skills/add-indicator/SKILL.md` |
-| Adicionar grupo de comparação | `.claude/skills/add-comparison-group/SKILL.md` |
-| Investigar erro de coleta | `.claude/skills/debug-collection/SKILL.md` (scripts em `scripts/debug/`) |
-| Checagem antes de commit/push | `.claude/skills/release-check/SKILL.md` |
-| Smoke test de milestone | `.claude/skills/smoke-test-milestone/SKILL.md` |
-| Consultar GSC com ADC pessoal (somente leitura) | `.claude/skills/gsc-readonly/SKILL.md` |
+| Adicionar indicador | [add-indicator](.agents/skills/add-indicator/SKILL.md) |
+| Adicionar grupo de comparação | [add-comparison-group](.agents/skills/add-comparison-group/SKILL.md) |
+| Investigar erro de coleta | [debug-collection](.agents/skills/debug-collection/SKILL.md) (scripts em `scripts/debug/`) |
+| Checagem antes de commit/push | [release-check](.agents/skills/release-check/SKILL.md) |
+| Smoke test de milestone | [smoke-test-milestone](.agents/skills/smoke-test-milestone/SKILL.md) |
+| Consultar GSC com ADC pessoal (somente leitura) | [gsc-readonly](.agents/skills/gsc-readonly/SKILL.md) |
+
+### Perfis de trabalho
+
+Quando um procedimento mencionar um dos perfis abaixo, siga o arquivo diretamente ou delegue
+a etapa a um subagente que disponha das ferramentas necessárias.
+Para SQL de leitura sem MCP, use o SQLite local em modo de leitura (seção 6).
+
+| Perfil | Quando usar |
+|---|---|
+| [bcb-research](.agents/roles/bcb-research.md) | Confirmar uma série no BCB SGS |
+| [sidra-research](.agents/roles/sidra-research.md) | Confirmar tabela, variável e localidade no IBGE SIDRA |
+| [connector-smoke](.agents/roles/connector-smoke.md) | Validar um conector isoladamente |
+| [migration-author](.agents/roles/migration-author.md) | Escrever a migration de um indicador |
+| [build-validator](.agents/roles/build-validator.md) | Validar o build e seus artefatos |
+| [log-triage](.agents/roles/log-triage.md) | Investigar falhas de coleta e build |
+| [docs-fetcher](.agents/roles/docs-fetcher.md) | Consultar a documentação de uma biblioteca |
+
+### Escolha de modelo e esforço
+
+Consulte o nome da skill ou do perfil em [routing.toml](.agents/routing.toml). Para `fast`,
+escolha um modelo rápido para executar passos definidos. Para `balanced`, use o modelo de uso
+geral do cliente. Para `reasoning`, escolha o modelo de raciocínio para diagnóstico ou decisões
+que cruzam vários componentes. O campo `effort` indica esforço baixo (`low`), médio (`medium`)
+ou alto (`high`). Use o nível equivalente disponível no cliente. Se a sessão não permitir
+selecionar modelo ou esforço, siga o procedimento com a configuração disponível. A escolha
+explícita do usuário tem prioridade.
+
+Edite as skills e os perfis em `.agents/`. Ao acrescentar um item, registre sua recomendação em
+`.agents/routing.toml` e inclua-o na tabela correspondente acima. Para um novo perfil, indique
+também as ferramentas do Claude em `.claude/routing.toml`. Gere os arquivos do Claude com
+`.venv/bin/python scripts/sync_claude.py` e inclua o resultado no mesmo commit. Confira com
+`.venv/bin/python scripts/sync_claude.py --check`.
 
 Mais contexto (decisões por área, catálogo de indicadores, status das fases): `docs/PROJECT-CONTEXT.md`.
 

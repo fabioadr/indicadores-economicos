@@ -1,6 +1,7 @@
 # .graphifyignore
 node_modules/
 .claude/
+.agents/
 .cursor/
 .pytest_cache/
 .vscode/

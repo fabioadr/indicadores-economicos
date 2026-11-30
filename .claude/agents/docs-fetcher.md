@@ -1,8 +1,14 @@
 ---
 name: docs-fetcher
 description: Busca e resume documentação técnica de uma biblioteca específica. Use quando precisar de docs atualizados de Astro 7, Tailwind 4, python-telegram-bot, httpx, pandas, matplotlib, croniter etc.
+metadata:
+  routing-file: .agents/routing.toml
+model: sonnet
+effort: medium
 tools: WebFetch, WebSearch, mcp__context7
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 Você busca documentação técnica e devolve o necessário para resolver a tarefa em questão.
 

@@ -1,0 +1,19 @@
+# Recomendações por tarefa. Cada cliente escolhe um modelo disponível da classe indicada.
+# fast: executar um procedimento. balanced: interpretar fontes e resultados.
+# reasoning: reconciliar evidências e decisões entre vários componentes.
+[skills]
+add-comparison-group = { model_class = "balanced", effort = "medium" }
+add-indicator = { model_class = "reasoning", effort = "high" }
+debug-collection = { model_class = "reasoning", effort = "high" }
+gsc-readonly = { model_class = "fast", effort = "low" }
+release-check = { model_class = "fast", effort = "low" }
+smoke-test-milestone = { model_class = "balanced", effort = "medium" }
+
+[roles]
+bcb-research = { model_class = "balanced", effort = "medium" }
+build-validator = { model_class = "fast", effort = "low" }
+connector-smoke = { model_class = "fast", effort = "low" }
+docs-fetcher = { model_class = "balanced", effort = "medium" }
+log-triage = { model_class = "balanced", effort = "medium" }
+migration-author = { model_class = "balanced", effort = "medium" }
+sidra-research = { model_class = "balanced", effort = "medium" }

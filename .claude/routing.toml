@@ -1,0 +1,14 @@
+# Aliases nativos do Claude Code. As recomendações por tarefa ficam em .agents/routing.toml.
+[models]
+fast = "haiku"
+balanced = "sonnet"
+reasoning = "opus"
+
+[tools]
+bcb-research = "WebFetch, WebSearch"
+build-validator = "Bash, Read"
+connector-smoke = "Bash, Read"
+docs-fetcher = "WebFetch, WebSearch, mcp__context7"
+log-triage = "Bash, Read, Grep, mcp__sqlite"
+migration-author = "Read, Write, Bash"
+sidra-research = "WebFetch, WebSearch"

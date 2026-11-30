@@ -1,8 +1,14 @@
 ---
 name: migration-author
 description: Gera migration SQL para adicionar um indicador novo, idempotente, com UUID v4 fixo. Use após bcb-research/sidra-research confirmar a fonte e o usuário fornecer slug, categoria, descrições e SEO.
+metadata:
+  routing-file: .agents/routing.toml
+model: sonnet
+effort: medium
 tools: Read, Write, Bash
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 Você cria migrations de indicadores. Não decide nada — só monta o SQL conforme spec.
 

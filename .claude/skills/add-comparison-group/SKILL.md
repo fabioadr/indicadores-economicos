@@ -1,7 +1,13 @@
 ---
 name: add-comparison-group
-description: Adiciona um novo grupo de comparação à página /comparar/. Use quando o usuário pedir para criar uma nova visualização comparativa (ex: "compare IPCA, INPC e IGP-M num gráfico só").
+description: Cria ou edita um grupo de indicadores na página /comparar/ quando o usuário pede uma comparação.
+metadata:
+  routing-file: .agents/routing.toml
+model: sonnet
+effort: medium
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 # Adicionar Grupo de Comparação
 
@@ -15,7 +21,7 @@ Workflow para criar/editar grupos pré-renderizados em `pipeline/config_groups.p
 - **indicators**: lista de codes (str) ou dicts `{code, metric, style}` para overrides
 - **metric** default do grupo: `value`, `ytd`, `last_12m` (default), `last_24m`, `since_inception`
 
-## 2. Validar pré-requisitos (sqlite MCP)
+## 2. Validar pré-requisitos no SQLite (modo de leitura)
 
 - Todos os codes existem em `indicators`?
   ```sql

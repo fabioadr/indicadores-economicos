@@ -1,7 +1,13 @@
 ---
 name: smoke-test-milestone
 description: Executa smoke test de um milestone do plano de implementação de uma fase. Use quando o usuário disser "vamos validar o milestone X" ou "smoke test do M3".
+metadata:
+  routing-file: .agents/routing.toml
+model: sonnet
+effort: medium
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 # Smoke Test de Milestone
 

@@ -1,7 +1,13 @@
 ---
 name: debug-collection
 description: Investiga erro de coleta de indicador. Use quando uma execução de `pipeline collect`/`scheduled-collect` retornar erro, uma notificação Telegram de erro chegar, ou a coleta parar de acontecer.
+metadata:
+  routing-file: .agents/routing.toml
+model: opus
+effort: high
 ---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
 
 # Debug de Coleta
 

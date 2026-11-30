@@ -1,3 +1,14 @@
+---
+name: gsc-readonly
+description: Consulta propriedades e dados de Search Analytics no Search Console usando a credencial pessoal do gcloud.
+metadata:
+  routing-file: .agents/routing.toml
+model: haiku
+effort: low
+---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
+
 # Consultar o GSC com o ADC pessoal (somente leitura)
 
 Use este runbook quando um agente precisar consultar a Search Console API sem
