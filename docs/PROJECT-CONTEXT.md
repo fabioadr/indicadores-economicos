@@ -105,6 +105,10 @@ O bot roda `apply_pending_migrations` no startup e no `/coletar all`; `/migrar` 
 Coleta semanal (cron de segunda 08h) para as tabelas `gsc_*` e relatório. Credenciais da conta de serviço em
 `pipeline/secrets/gsc-sa.json` (fora do git). Setup em `docs/gsc/SETUP.md`.
 
+### GA4 (`pipeline/ga4/`)
+No mesmo SQLite do GSC, `ga4_*_daily` guarda dados de produção por dia, canal, página e evento.
+A coleta manual usa o analytics-mcp. Consulte [o guia de atualização](ga/SETUP.md).
+
 ## 4. Variáveis de ambiente (`pipeline/.env`, ver `.env.example`)
 
 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GITHUB_REPO_PATH`, `DB_PATH`, `SITE_DATA_DIR`, `SITE_CHARTS_DIR`,

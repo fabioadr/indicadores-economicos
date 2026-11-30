@@ -78,4 +78,5 @@ Atraso típico dos dados: 2–3 dias. `dataState=final` (padrão do coletor).
 
 Cron semanal (segunda 08:00) via `scripts/install_cron.sh`: `gsc-collect`
 e, se ok, `gsc-report`. Não dispara `build`/`deploy`. Dados ficam no SQLite
-local — não vão para `site/data/` nem para o git.
+versionado `data/indicadores.db`, nas tabelas `gsc_*_daily` e `gsc_sync_log`.
+O GA4 compartilha esse banco e tem um [procedimento próprio de atualização](../ga/SETUP.md).

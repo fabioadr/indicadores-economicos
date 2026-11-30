@@ -140,8 +140,8 @@ Regras:
 - **Fonte primária GSC:** SQLite local (`gsc_*_daily`), preenchido por
   `pipeline.cli gsc-collect` / `gsc-report` (setup em `docs/gsc/SETUP.md`).
   Os CSVs em `docs/gsc/` são snapshot legado (UI, teto de 1.000 linhas).
-- **GA4:** dumps em `docs/ga/` (aquisição, páginas, eventos). Reexportar a cada
-  revisão; ver guia de exportação no histórico de chat / GA4 Query Explorer.
+- **GA4:** tabelas `ga4_*_daily` do mesmo SQLite. A coleta manual por analytics-mcp e o filtro
+  dos hosts públicos estão no [guia do GA4](ga/SETUP.md). Os CSVs são o snapshot legado.
 - **O que olhar primeiro:** **impressões × posição = oportunidade.** Muita impressão +
   posição ruim (15–70) = alvo. Posição boa + CTR baixo = problema de snippet/título.
 - **Não confiar em CTR isolado** em posição alta (ver `/tr/`).

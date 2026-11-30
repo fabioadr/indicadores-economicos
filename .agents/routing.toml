@@ -5,6 +5,7 @@
 add-comparison-group = { model_class = "balanced", effort = "medium" }
 add-indicator = { model_class = "reasoning", effort = "high" }
 debug-collection = { model_class = "reasoning", effort = "high" }
+ga4-analytics = { model_class = "balanced", effort = "medium" }
 gsc-readonly = { model_class = "fast", effort = "low" }
 release-check = { model_class = "fast", effort = "low" }
 smoke-test-milestone = { model_class = "balanced", effort = "medium" }

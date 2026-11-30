@@ -62,6 +62,7 @@ pipeline/
   core/         # scheduler (coleta), aggregations, builder (build+deploy), charts, release_calendar, cron, wage
   db/           # connection.py + migrations/NNN_*.sql (versionadas, idempotentes)
   bot/          # bot Telegram (handlers, notifications)
+  ga4/          # coleta manual de relatórios diários via analytics-mcp
   gsc/          # coleta e relatório do Google Search Console
   config.py, config_groups.py (grupos curados de /comparar/), cli.py
   */tests/      # testes ficam junto de cada módulo
@@ -126,7 +127,8 @@ bash scripts/precommit.sh              # ruff + validate + astro check
 ## 6. Banco de dados
 
 - Tabelas: `indicators`, `indicator_values`, `collection_logs`, `build_logs`, `schedule_overrides`,
-  `release_dates`, `_migrations`, `gsc_*`.
+  `release_dates`, `_migrations`, `gsc_*`, `ga4_*`. Para aquisição, páginas e eventos do site,
+  veja o [guia do GA4](docs/ga/SETUP.md).
 - Leitura rápida: `bash scripts/inspect-db.sh status|indicators|values <CODE>|errors|builds|schedule`
   (`status` usa o Python do venv; os demais exigem o CLI `sqlite3`). Alternativa sem dependências:
   `.venv/bin/python -c "import sqlite3; c=sqlite3.connect('file:data/indicadores.db?mode=ro', uri=True); ..."`.
@@ -188,6 +190,7 @@ junto do procedimento. Execute os comandos a partir da raiz do repositório.
 | Investigar erro de coleta | [debug-collection](.agents/skills/debug-collection/SKILL.md) (scripts em `scripts/debug/`) |
 | Checagem antes de commit/push | [release-check](.agents/skills/release-check/SKILL.md) |
 | Smoke test de milestone | [smoke-test-milestone](.agents/skills/smoke-test-milestone/SKILL.md) |
+| Consultar ou atualizar GA4, comparar com GSC | [ga4-analytics](.agents/skills/ga4-analytics/SKILL.md) |
 | Consultar GSC com ADC pessoal (somente leitura) | [gsc-readonly](.agents/skills/gsc-readonly/SKILL.md) |
 
 ### Perfis de trabalho
