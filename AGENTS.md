@@ -20,6 +20,10 @@ só acrescentam o que é exclusivo daquela ferramenta.
   Antes de escrever arquivos, confirme `mountpoint -q /mnt/wsl/dev`. Sem o disco, nada funciona.
 - Segredos: `pipeline/.env` e `pipeline/secrets/` (chave da conta de serviço do GSC). Nunca leia,
   imprima, copie para logs ou commite. Use `pipeline/.env.example` como referência de variáveis.
+- A credencial ADC pessoal do gcloud para consultas manuais ao GSC fica em
+  `/home/fabio_diniz/.config/innevo-marketing/gcloud/application_default_credentials.json`.
+  Nunca leia nem imprima seu conteúdo ou tokens; passe apenas o caminho em
+  `GOOGLE_APPLICATION_CREDENTIALS` e use `CLOUDSDK_CONFIG` para selecionar a conta correta.
 - `pipeline/logs/` pode ser grande: consulte primeiro as tabelas de log do banco (seção 6).
 
 ## 2. O projeto
@@ -101,6 +105,24 @@ bash scripts/precommit.sh              # ruff + validate + astro check
 
 `deploy` e `publish` fazem `git push` e publicam o site em produção: só execute quando pedido.
 
+### GSC para consultas manuais de agentes
+
+- Use o ADC da conta do usuário via gcloud para consultas **somente de leitura** à API do
+  Search Console. Defina `CLOUDSDK_CONFIG=/home/fabio_diniz/.config/innevo-marketing/gcloud`
+  e `GOOGLE_APPLICATION_CREDENTIALS=/home/fabio_diniz/.config/innevo-marketing/gcloud/application_default_credentials.json`
+  no mesmo comando. Não dependa da conta ou do caminho padrão do gcloud.
+- Use `.venv/bin/python scripts/gsc_readonly.py sites --site sc-domain:indicadoreseconomicoshoje.com.br`
+  para verificar o acesso e `scripts/gsc_readonly.py query` para consultar Search Analytics.
+  O script chama `gcloud auth application-default print-access-token` e guarda o token
+  apenas em memória; nunca o mostre no terminal, em logs ou na resposta. Não acrescente
+  `--scopes`: os escopos autorizados no login já permitem a consulta.
+- Parâmetros e exemplos: `.claude/skills/gsc-readonly/SKILL.md`.
+  Em 2026-11-30, `sites.list` respondeu HTTP 200 e a propriedade
+  `sc-domain:indicadoreseconomicoshoje.com.br` retornou `siteOwner`.
+- O pipeline, o bot e os cron jobs **continuam usando** a service account configurada em
+  `GSC_CREDENTIALS_PATH`; `gsc-sites` usa esse caminho. Não altere a autenticação operacional
+  nem a configuração dos serviços por causa do acesso manual dos agentes.
+
 ## 6. Banco de dados
 
 - Tabelas: `indicators`, `indicator_values`, `collection_logs`, `build_logs`, `schedule_overrides`,
@@ -165,6 +187,7 @@ comum: qualquer agente pode ler e seguir.
 | Investigar erro de coleta | `.claude/skills/debug-collection/SKILL.md` (scripts em `scripts/debug/`) |
 | Checagem antes de commit/push | `.claude/skills/release-check/SKILL.md` |
 | Smoke test de milestone | `.claude/skills/smoke-test-milestone/SKILL.md` |
+| Consultar GSC com ADC pessoal (somente leitura) | `.claude/skills/gsc-readonly/SKILL.md` |
 
 Mais contexto (decisões por área, catálogo de indicadores, status das fases): `docs/PROJECT-CONTEXT.md`.
 

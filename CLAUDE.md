@@ -32,7 +32,8 @@ reexecute com a sugestão, sem investigar o ambiente. O SessionStart já informa
 
 ## Skills (`.claude/skills/`)
 
-`add-indicator`, `add-comparison-group`, `debug-collection`, `release-check`, `smoke-test-milestone`
+`add-indicator`, `add-comparison-group`, `debug-collection`, `release-check`, `smoke-test-milestone`,
+`gsc-readonly`
 (são os runbooks da seção 11 do AGENTS.md).
 
 ## Hooks (`.claude/settings.json`)
