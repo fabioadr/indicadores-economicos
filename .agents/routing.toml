@@ -9,6 +9,11 @@ ga4-analytics = { model_class = "balanced", effort = "medium" }
 gsc-readonly = { model_class = "fast", effort = "low" }
 release-check = { model_class = "fast", effort = "low" }
 smoke-test-milestone = { model_class = "balanced", effort = "medium" }
+editorial-calendar = { model_class = "balanced", effort = "medium" }
+editorial-opportunities = { model_class = "balanced", effort = "medium" }
+editorial-strategy = { model_class = "reasoning", effort = "high" }
+write-indicator-guide = { model_class = "balanced", effort = "medium" }
+write-indicator-news = { model_class = "reasoning", effort = "high" }
 
 [roles]
 bcb-research = { model_class = "balanced", effort = "medium" }

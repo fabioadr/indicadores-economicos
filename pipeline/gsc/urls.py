@@ -17,6 +17,7 @@ STATIC_PATHS = frozenset(
         "/",
         "/comparar/",
         "/calendario/",
+        "/artigos/",
         "/sobre/",
         "/contato/",
         "/politica-de-privacidade/",

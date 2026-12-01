@@ -5,6 +5,7 @@ from __future__ import annotations
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from pathlib import Path
 
 from pipeline.db.connection import fetch_all, fetch_one
 from pipeline.gsc.persist import list_indicator_slugs
@@ -238,6 +239,8 @@ def build_briefing(
     new_queries.sort(key=lambda s: s.impressions, reverse=True)
 
     slugs = list_indicator_slugs(conn)
+    articles = Path(__file__).resolve().parents[2] / "site/src/content/artigos"
+    published_articles = {f"/artigos/{file.stem}/" for file in articles.glob("*.md")}
     landings = _top_landing_by_query(conn, start, end)
     stats_by_query = {s.query: s for s in current_stats}
     gaps: list[QueryStat] = []
@@ -245,7 +248,7 @@ def build_briefing(
         path = landing.canonical_path or "/"
         if is_asset_path(path):
             continue
-        if is_published_path(path, slugs):
+        if path in published_articles or is_published_path(path, slugs):
             continue
         base = stats_by_query.get(query)
         gaps.append(

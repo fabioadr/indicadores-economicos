@@ -66,3 +66,28 @@ Para comparar páginas com o GSC, agregue cada tabela por `canonical_path` na ja
 antes de fazer o JOIN. Uma página pode ter várias URLs de origem no GSC. O GA4 usa o dia de
 São Paulo e o GSC usa o dia do Pacífico, então a virada do dia difere entre as fontes.
 [Referência de Search Analytics](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+
+## Consultas editoriais locais
+
+Da raiz, use o relatório em modo de leitura. Cada resposta JSON contém as datas
+das duas janelas e quantos dias cada fonte importou com sucesso. O limite padrão
+é de oito resultados por lista. Nenhuma chamada ao Google ou ao Telegram faz
+parte desses comandos.
+
+```bash
+.venv/bin/python -m pipeline.ga4.editorial coverage
+.venv/bin/python -m pipeline.ga4.editorial pages --days 28 --path /inpc/
+.venv/bin/python -m pipeline.ga4.editorial queries --days 89 --term inpc --term ipca
+.venv/bin/python -m pipeline.ga4.editorial queries --new --days 28 --limit 5
+```
+
+Com `--end AAAA-MM-DD`, a consulta é reproduzível para a mesma versão do banco.
+O padrão usa o dia importado mais recente em comum. `--new` seleciona consultas
+observadas na janela corrente que não tiveram linha na anterior, dentro do mesmo
+recorte. Verifique a cobertura antes de interpretar como novidade. Em `queries`,
+`--path` seleciona as impressões daquela página no GSC. Repita `--path`
+para consultar várias páginas no mesmo comando. Para consultas, o limite vale
+por página. Aponte para a URL da série ou do artigo. A posição é ponderada
+por impressões. Em `pages`, as origens são agregadas antes da junção. Uma fonte
+sem linha aparece como `null`. Os segundos de engajamento e as visualizações
+referem-se a todos os canais daquela página.

@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadIndex } from '../../lib/data';
+import { formatDateLong, formatMonthYear } from '../../lib/format';
+
+export async function getStaticPaths() {
+  return (await getCollection('articles')).map((entry) => ({
+    params: { slug: entry.id }, props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { title, description, indicator, kind, edition, published, modified } = entry.data;
+const series = loadIndex().indicators.find((item) => item.code === indicator)!;
+const { Content } = await render(entry);
+const author = 'Indicadores Econômicos Hoje';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': kind === 'noticia' ? 'NewsArticle' : 'Article',
+  headline: title, description, inLanguage: 'pt-BR',
+  author: { '@type': 'Organization', name: author, url: new URL('/sobre/', Astro.site).href },
+  datePublished: published, dateModified: modified,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<BaseLayout title={title + ' | ' + author} description={description} ogType="article" jsonLd={jsonLd}>
+  <article class="max-w-3xl">
+    <p class="mb-4 text-sm text-ink-muted"><a href="/artigos/">Artigos</a> · {kind === 'noticia' ? 'Notícia' : 'Guia'}</p>
+    <h1 class="font-display text-3xl font-semibold text-ink md:text-4xl">{title}</h1>
+    <p class="mt-4 mb-8 text-sm text-ink-muted">
+      Por {author} · Edição de {formatMonthYear(edition + '-01')}
+      {published && <> · Publicado em <time datetime={published}>{formatDateLong(published)}</time></>}
+      {modified && <> · Atualizado em <time datetime={modified}>{formatDateLong(modified)}</time></>}
+    </p>
+    <div class="prose text-ink-muted"><Content /></div>
+    <footer class="mt-8 border-t border-border pt-4 text-sm">
+      <a href={'/artigos/#' + series.slug}>Mais artigos sobre {series.name.split(' - ')[0]}</a>
+    </footer>
+  </article>
+</BaseLayout>

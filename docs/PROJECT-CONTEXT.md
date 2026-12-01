@@ -109,6 +109,12 @@ Coleta semanal (cron de segunda 08h) para as tabelas `gsc_*` e relatório. Crede
 No mesmo SQLite do GSC, `ga4_*_daily` guarda dados de produção por dia, canal, página e evento.
 A coleta manual usa o analytics-mcp. Consulte [o guia de atualização](ga/SETUP.md).
 
+### Artigos e calendário editorial
+
+- `/artigos/` é o acervo estático de notícias de divulgação e guias. Os textos ficam em `site/src/content/artigos/` e cada peça tem um indicador principal.
+- A [linha editorial](editorial/linha-editorial.md) define critérios de cobertura e revisão. O [calendário editorial](editorial/calendario.md) registra edições, pautas e dependências de divulgação.
+- A triagem reutiliza `.venv/bin/python -m pipeline.ga4.editorial` para comparar GA4 e GSC no SQLite em modo de leitura. Os [exemplos de consulta](ga/SETUP.md#consultas-editoriais-locais) incluem páginas, termos e cobertura.
+
 ## 4. Variáveis de ambiente (`pipeline/.env`, ver `.env.example`)
 
 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GITHUB_REPO_PATH`, `DB_PATH`, `SITE_DATA_DIR`, `SITE_CHARTS_DIR`,

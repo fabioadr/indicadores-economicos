@@ -1,0 +1,16 @@
+---
+name: write-indicator-news
+description: Apura e escreve uma notícia sobre a divulgação ou revisão de um indicador econômico do catálogo.
+metadata:
+  routing-file: .agents/routing.toml
+model: opus
+effort: high
+---
+
+<!-- Gerado por scripts/sync_claude.py a partir de .agents/. -->
+
+Receba a pauta e consulte o registro da série e as observações relevantes. Confirme produtor, divulgação primária, competência, unidade, data da divulgação e se o período está fechado. O SGS pode ser o distribuidor de uma série do IBGE ou da FGV. Para salário mínimo, apure a vigência no ato oficial. Para dados ainda parciais, aguarde o fechamento ou identifique precisamente o recorte. Registre divergências que alterem a manchete e aguarde a fonte para resolvê-las.
+
+Abra com o fato novo, a comparação adequada e a relevância. Em seguida, mostre a trajetória, informe a fonte do contexto e ligue à série local. Taxas de variação, pontos percentuais, níveis em reais e pontos de índice exigem cálculos diferentes. Desaceleração com taxa positiva ainda significa alta. Confira mudanças de base e unidade. Atribua causas somente quando houver evidência explícita. Numa retrospectiva, deixe claro quando o fato ocorreu.
+
+Entregue título factual, resumo, texto, fontes primárias com links, indicador principal, competência e autoria responsável. Compare todos os números citados com o recorte usado. Identifique e date correções relevantes. Para atualizar uma notícia existente, preserve a primeira publicação.

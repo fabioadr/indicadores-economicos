@@ -1,0 +1,12 @@
+---
+name: editorial-calendar
+description: Organiza e atualiza o calendário de notícias e guias a partir das pautas selecionadas e das divulgações oficiais.
+metadata:
+  routing-file: .agents/routing.toml
+---
+
+Use a matriz da curadoria, o calendário vigente e site/data/calendar.json. Confira o campo next_release.source e o calendário do produtor. Uma estimativa reserva espaço provisório. Registre a competência, a previsão de divulgação, a condição de liberação e o dia editorial separadamente. Se houver adiamento, mova a mesma pauta e preserve sua identidade. Para séries diárias ou valores repetidos, aplique o critério editorial de fechamento ou mudança de vigência.
+
+Na triagem semanal, associe cada pauta a um responsável, prazo, estado e próxima revisão. Distribua os guias junto das perguntas relacionadas às divulgações. Confirme disponibilidade de fonte e espaço para conferência antes de comprometer uma notícia. Use a chave indicador principal + fato/competência para notícia e a pergunta central para guia. Reconcile itens já programados ou publicados quando repetir o procedimento.
+
+Entregue agenda ordenada por data e liste separadamente pendências dependentes de divulgação. No arquivo inicial, distribua os cinco guias de cada indicador por edições entre o marco documentado ou convencionado e a edição atual. Identifique a edição para o leitor. Preencha a data de primeira publicação a partir da disponibilidade pública real e a de atualização quando houver revisão substancial. A revisão mensal de estratégia usa os resultados medidos desde a publicação real.

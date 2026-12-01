@@ -192,6 +192,11 @@ junto do procedimento. Execute os comandos a partir da raiz do repositório.
 | Smoke test de milestone | [smoke-test-milestone](.agents/skills/smoke-test-milestone/SKILL.md) |
 | Consultar ou atualizar GA4, comparar com GSC | [ga4-analytics](.agents/skills/ga4-analytics/SKILL.md) |
 | Consultar GSC com ADC pessoal (somente leitura) | [gsc-readonly](.agents/skills/gsc-readonly/SKILL.md) |
+| Planejar e revisar calendário editorial | [editorial-calendar](.agents/skills/editorial-calendar/SKILL.md) |
+| Analisar oportunidades de busca e audiência | [editorial-opportunities](.agents/skills/editorial-opportunities/SKILL.md) |
+| Definir linha editorial e fazer curadoria | [editorial-strategy](.agents/skills/editorial-strategy/SKILL.md) |
+| Escrever explicativo ou guia | [write-indicator-guide](.agents/skills/write-indicator-guide/SKILL.md) |
+| Apurar notícia de indicador | [write-indicator-news](.agents/skills/write-indicator-news/SKILL.md) |
 
 ### Perfis de trabalho
 
