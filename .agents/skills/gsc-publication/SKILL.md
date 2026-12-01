@@ -12,7 +12,7 @@ abrem em produção. Passe todos os caminhos da publicação ao script, que conf
 no sitemap público antes de enviá-lo ao Search Console. Use um envio por deploy.
 
 ```bash
-.venv/bin/python scripts/gsc_submit_sitemap.py --article /artigos/inpc-2026-11-12/
+.venv/bin/python scripts/gsc_submit_sitemap.py --article /artigos/inpc-outubro-2026-desacelera/
 ```
 
 Repita `--article` para publicar em lote. Registre o status HTTP, a data e as URLs do lote
@@ -22,3 +22,8 @@ da interface do Search Console. Se houver erro de autenticação, informe a pend
 responsável pela propriedade. O procedimento usa a credencial Innevo existente.
 
 [Procedimento e documentação do Google](../../../docs/gsc/SETUP.md#envio-do-sitemap-editorial)
+
+
+Para alterações de URL, confira o [procedimento de migração](../../../docs/editorial/seo-artigos.md).
+Verifique o redirecionamento permanente em produção e envie ao GSC o sitemap com as URLs
+canônicas novas, depois que a versão pública estiver disponível.

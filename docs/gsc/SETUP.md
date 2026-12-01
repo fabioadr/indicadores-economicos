@@ -88,7 +88,7 @@ publicadas no mesmo deploy. O script consulta apenas o sitemap de produção e e
 o índice `sitemap-index.xml` para a propriedade de domínio do site.
 
 ```bash
-.venv/bin/python scripts/gsc_submit_sitemap.py --article /artigos/inpc-2026-11-12/ --article /artigos/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/
+.venv/bin/python scripts/gsc_submit_sitemap.py --article /artigos/inpc-outubro-2026-desacelera/ --article /artigos/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/
 ```
 
 O envio usa o ADC pessoal da Innevo. A API exige o escopo

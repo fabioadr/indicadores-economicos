@@ -19,7 +19,7 @@ um envio por deploy com o status retornado. [Runbook de publicação no GSC](../
 Em 01/12/2026, após renovação do OAuth, o Search Console aceitou o envio de
 `https://indicadoreseconomicoshoje.com.br/sitemap-index.xml` com HTTP 204.
 O sitemap público contém os 96 artigos do acervo inicial. A conferência prévia do comando
-validou as URLs `/artigos/inpc-2026-11-12/` e
+validou as URLs `/artigos/inpc-outubro-2026-desacelera/` e
 `/artigos/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/`.
 O envio anterior tinha retornado HTTP 403 por escopo insuficiente.
 

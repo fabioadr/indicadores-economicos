@@ -1,9 +1,10 @@
 ---
+import { existsSync } from 'node:fs';
 import { getCollection, render } from 'astro:content';
 import ArticleLinks from '../../components/domain/ArticleLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadIndex } from '../../lib/data';
-import { formatDateLong, formatMonthYear } from '../../lib/format';
+import { formatDateLong, formatMonthYear, categoryLabel } from '../../lib/format';
 
 export async function getStaticPaths() {
   return (await getCollection('articles')).map((entry) => ({
@@ -18,21 +19,79 @@ const relatedArticles = await getCollection('articles', ({ id, data }) =>
   id !== entry.id && data.indicator === indicator
 );
 const author = 'Indicadores Econômicos Hoje';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const origin = new URL('/', Astro.site).href;
+const socialImage = {
+  path: `/images/artigos/${entry.id}.png`,
+  alt: title,
+  width: 1200,
+  height: 630,
+};
+if (!existsSync(`./public${socialImage.path}`)) {
+  throw new Error(`Missing social image for ${entry.id}. Run scripts/build_article_images.py from the repository root.`);
+}
+const breadcrumbs = [
+  { name: 'Início', url: origin },
+  { name: 'Artigos', url: new URL('/artigos/', Astro.site).href },
+  { name: title, url: canonicalUrl },
+];
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': kind === 'noticia' ? 'NewsArticle' : 'Article',
-  headline: title, description, inLanguage: 'pt-BR',
-  author: { '@type': 'Organization', name: author, url: new URL('/sobre/', Astro.site).href },
-  datePublished: published, dateModified: modified,
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  '@graph': [
+    {
+      '@type': kind === 'noticia' ? 'NewsArticle' : 'Article',
+      '@id': canonicalUrl + '#article',
+      url: canonicalUrl,
+      headline: title, description, inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: author, url: new URL('/sobre/', Astro.site).href },
+      publisher: { '@id': origin + '#organization' },
+      isPartOf: { '@id': origin + '#website' },
+      articleSection: categoryLabel(series.category),
+      image: {
+        '@type': 'ImageObject', url: new URL(socialImage.path, Astro.site).href,
+        width: socialImage.width, height: socialImage.height, caption: socialImage.alt,
+      },
+      datePublished: published,
+      dateModified: modified,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    },
+    {
+      '@type': 'WebPage', '@id': canonicalUrl, url: canonicalUrl,
+      name: title, description, inLanguage: 'pt-BR',
+      isPartOf: { '@id': origin + '#website' },
+      breadcrumb: { '@id': canonicalUrl + '#breadcrumb' },
+      mainEntity: { '@id': canonicalUrl + '#article' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': canonicalUrl + '#breadcrumb',
+      itemListElement: breadcrumbs.map(({ name, url }, index) => ({
+        '@type': 'ListItem', position: index + 1, name, item: url,
+      })),
+    },
+  ],
 };
 ---
-<BaseLayout title={title + ' | ' + author} description={description} ogType="article" jsonLd={jsonLd}>
+<BaseLayout title={title + ' | ' + author} description={description} ogType="article" jsonLd={jsonLd}
+  socialTitle={title} socialImage={socialImage} publishedTime={published} modifiedTime={modified}
+  articleSection={categoryLabel(series.category)}>
   <article class="max-w-3xl">
-    <p class="mb-4 text-sm text-ink-muted"><a href="/artigos/">Artigos</a> · {kind === 'noticia' ? 'Notícia' : 'Guia'}</p>
+    <nav aria-label="Caminho da página" class="mb-4 text-sm text-ink-muted">
+      <ol class="flex flex-wrap gap-x-2 gap-y-1">
+        {breadcrumbs.map(({ name, url }, index) => (
+          <li class="inline">
+            {index > 0 && <span aria-hidden="true" class="mr-2">/</span>}
+            {index === breadcrumbs.length - 1
+              ? <span aria-current="page">{name}</span>
+              : <a href={url}>{name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <p class="mb-3 text-xs text-ink-faint">{kind === 'noticia' ? 'Notícia' : 'Guia'}</p>
     <h1 class="font-display text-3xl font-semibold text-ink md:text-4xl">{title}</h1>
     <p class="mt-4 mb-8 text-sm text-ink-muted">
-      Por {author} · Edição de {formatMonthYear(edition + '-01')}
+      Por <a href="/sobre/">{author}</a> · Edição de {formatMonthYear(edition + '-01')}
       {published && <> · Publicado em <time datetime={published}>{formatDateLong(published)}</time></>}
       {modified && <> · Atualizado em <time datetime={modified}>{formatDateLong(modified)}</time></>}
     </p>

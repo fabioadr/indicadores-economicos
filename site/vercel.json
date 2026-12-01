@@ -4,6 +4,90 @@
   "installCommand": "pnpm install",
   "framework": null,
   "redirects": [
-    { "source": "/(.*)/index.html", "destination": "/$1/", "permanent": true }
+    {
+      "source": "/artigos/ipca-2026-11-12/",
+      "destination": "/artigos/ipca-outubro-2026-alimentos-transportes/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/inpc-2026-11-12/",
+      "destination": "/artigos/inpc-outubro-2026-desacelera/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/ipca-15-2026-11-26/",
+      "destination": "/artigos/ipca-15-novembro-2026-desaceleracao/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/igp-m-2026-11-27/",
+      "destination": "/artigos/igp-m-novembro-2026-alta-acumulada/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/igp-di-2026-11-09/",
+      "destination": "/artigos/igp-di-outubro-2026-desaceleracao/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/incc-m-2026-11-25/",
+      "destination": "/artigos/incc-m-novembro-2026-custo-construcao/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/cdi-2026-10-31/",
+      "destination": "/artigos/cdi-outubro-2026-acumulado/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/selic-2026-11-04/",
+      "destination": "/artigos/selic-novembro-2026-copom-mantem-meta/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/selic-acumulada-2026-10-31/",
+      "destination": "/artigos/selic-acumulada-setembro-outubro-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/tr-2026-11-24/",
+      "destination": "/artigos/tr-novembro-2026-data-base-22/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/poupanca-rentabilidade-2026-12-01/",
+      "destination": "/artigos/poupanca-rentabilidade-novembro-dezembro-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/poupanca-saldo-2026-10-31/",
+      "destination": "/artigos/poupanca-saldo-outubro-2026-queda/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/financiamento-imobiliario-concessoes-2026-11-27/",
+      "destination": "/artigos/financiamento-imobiliario-concessoes-outubro-2026-alta/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/financiamento-imobiliario-saldo-2026-11-27/",
+      "destination": "/artigos/financiamento-imobiliario-saldo-outubro-2026-carteira/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/ivg-r-2026-09-30/",
+      "destination": "/artigos/ivg-r-setembro-2026-garantias-residenciais/",
+      "permanent": true
+    },
+    {
+      "source": "/artigos/salario-minimo-2026-01-01/",
+      "destination": "/artigos/salario-minimo-2026-valor-vigencia/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)/index.html",
+      "destination": "/$1/",
+      "permanent": true
+    }
   ]
 }

@@ -12,8 +12,10 @@ const articles = defineCollection({
     indicator: z.string().refine((code) => codes.has(code), 'Unknown indicator'),
     kind: z.enum(['noticia', 'guia']),
     edition: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
-    published: z.iso.date().optional(),
+    published: z.iso.date(),
     modified: z.iso.date().optional(),
+  }).refine((data) => !data.modified || data.modified >= data.published, {
+    message: 'Modification date must be on or after publication',
   }),
 });
 

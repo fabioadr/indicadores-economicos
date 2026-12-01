@@ -18,3 +18,12 @@ Entregue título em linguagem de leitor, resposta, demonstração, links para me
 Quando a pauta incluir publicação, depois de confirmar a URL pública, encaminhe ao responsável pelo
 Search Console usando [gsc-publication](../gsc-publication/SKILL.md). Passe a URL canônica da peça
 e agrupe as URLs do mesmo deploy em um envio.
+
+
+Antes de publicar, siga [o padrão de SEO dos artigos](../../../docs/editorial/seo-artigos.md).
+Escolha o nome do arquivo como slug descritivo, curto, em minúsculas e com hífens. Para
+notícias recorrentes, inclua a competência para distinguir as divulgações. Preserve o slug
+em revisões de título. Use o frontmatter com strings entre aspas duplas no formato JSON,
+preencha a publicação real e a descrição que resume o texto. Gere a imagem social com
+`MPLCONFIGDIR=/tmp/editorial-matplotlib .venv/bin/python scripts/build_article_images.py`.
+Após o build, execute `.venv/bin/python scripts/validate_article_seo.py`.

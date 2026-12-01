@@ -18,3 +18,8 @@ Entregue agenda ordenada por data e liste separadamente pendências dependentes 
 Quando a pauta incluir publicação, depois de confirmar a URL pública, encaminhe ao responsável pelo
 Search Console usando [gsc-publication](../gsc-publication/SKILL.md). Passe a URL canônica da peça
 e agrupe as URLs do mesmo deploy em um envio.
+
+
+Para alterações de URL, confira o [procedimento de migração](../../../docs/editorial/seo-artigos.md).
+Verifique o redirecionamento permanente em produção e envie ao GSC o sitemap com as URLs
+canônicas novas, depois que a versão pública estiver disponível.

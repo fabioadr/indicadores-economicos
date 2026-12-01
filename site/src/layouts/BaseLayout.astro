@@ -10,12 +10,40 @@ interface Props {
   description: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
+  socialTitle?: string;
+  socialImage?: { path: string; alt: string; width: number; height: number };
+  publishedTime?: string;
+  modifiedTime?: string;
+  articleSection?: string;
 }
 
-const { title, description, ogType = 'website', jsonLd } = Astro.props;
+const {
+  title, description, ogType = 'website', jsonLd, socialTitle = title,
+  socialImage, publishedTime, modifiedTime, articleSection,
+} = Astro.props;
 
 const SITE_NAME = 'Indicadores Econômicos Hoje';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const imageUrl = socialImage ? new URL(socialImage.path, Astro.site).href : undefined;
+const origin = new URL('/', Astro.site).href;
+const pageNodes = Array.isArray(jsonLd?.['@graph']) ? jsonLd['@graph'] : jsonLd ? [jsonLd] : [];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': origin + '#organization',
+      name: SITE_NAME, url: origin,
+    },
+    {
+      '@type': 'WebSite', '@id': origin + '#website',
+      name: SITE_NAME, url: origin, inLanguage: 'pt-BR',
+      publisher: { '@id': origin + '#organization' },
+    },
+    ...pageNodes,
+  ],
+};
+const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
 const ADSENSE_CLIENT = 'ca-pub-4818547367233910';
 const FB_PIXEL_ID = '422346052570729';
@@ -31,20 +59,33 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
+    {socialImage && (
+      <>
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:secure_url" content={imageUrl} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(socialImage.width)} />
+        <meta property="og:image:height" content={String(socialImage.height)} />
+        <meta property="og:image:alt" content={socialImage.alt} />
+        <meta name="twitter:image" content={imageUrl} />
+        <meta name="twitter:image:alt" content={socialImage.alt} />
+      </>
+    )}
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {articleSection && <meta property="article:section" content={articleSection} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
     <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={frauncesLatin600} as="font" type="font/woff2" crossorigin />
-    {jsonLd && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    <script is:inline type="application/ld+json" set:html={structuredJson} />
     <script
       async
       src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
