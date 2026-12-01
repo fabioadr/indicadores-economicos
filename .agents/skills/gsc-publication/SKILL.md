@@ -1,0 +1,24 @@
+---
+name: gsc-publication
+description: Avisa o Google Search Console de artigos publicados, com o sitemap público da propriedade do Indicadores Econômicos Hoje.
+metadata:
+  routing-file: .agents/routing.toml
+---
+
+# Avisar o Search Console após publicar
+
+Receba do responsável pela publicação os caminhos canônicos do deploy. Confirme que as páginas
+abrem em produção. Passe todos os caminhos da publicação ao script, que confere a presença
+no sitemap público antes de enviá-lo ao Search Console. Use um envio por deploy.
+
+```bash
+.venv/bin/python scripts/gsc_submit_sitemap.py --article /artigos/inpc-2026-11-12/
+```
+
+Repita `--article` para publicar em lote. Registre o status HTTP, a data e as URLs do lote
+no fechamento editorial. Um envio aceito informa ao Google onde descobrir as URLs.
+Para uma pauta prioritária, o responsável pode usar Solicitar indexação na Inspeção de URL
+da interface do Search Console. Se houver erro de autenticação, informe a pendência ao
+responsável pela propriedade. O procedimento usa a credencial Innevo existente.
+
+[Procedimento e documentação do Google](../../../docs/gsc/SETUP.md#envio-do-sitemap-editorial)

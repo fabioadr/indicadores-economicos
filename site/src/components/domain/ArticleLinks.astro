@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  articles: CollectionEntry<'articles'>[];
+  limit?: number;
+}
+
+const { articles, limit = articles.length } = Astro.props;
+const links = articles.toSorted((a, b) =>
+  Number(b.data.kind === 'noticia') - Number(a.data.kind === 'noticia') ||
+  b.data.edition.localeCompare(a.data.edition) ||
+  a.data.title.localeCompare(b.data.title, 'pt-BR')
+).slice(0, limit);
+---
+
+<ul class="space-y-3 text-sm">
+  {links.map(({ id, data }) => (
+    <li>
+      <span class="block text-xs text-ink-faint">{data.kind === 'noticia' ? 'Notícia' : 'Guia'}</span>
+      <a class="font-medium hover:text-ink-muted" href={`/artigos/${id}/`}>{data.title}</a>
+    </li>
+  ))}
+</ul>

@@ -1,46 +1,74 @@
 ---
+import { loadIndex, type CategoryKey } from '../../lib/data';
+import { categoryLabel, categorySlug } from '../../lib/format';
+
 const navItems = [
-  { href: '/', label: 'Início' },
-  { href: '/inflacao/', label: 'Inflação' },
-  { href: '/juros/', label: 'Juros' },
-  { href: '/correcao-monetaria/', label: 'Correção Monetária' },
-  { href: '/construcao-civil/', label: 'Construção Civil' },
-  { href: '/poupanca/', label: 'Poupança' },
-  { href: '/mercado-imobiliario/', label: 'Mercado Imobiliário' },
-  { href: '/trabalho/', label: 'Trabalho' },
   { href: '/artigos/', label: 'Artigos' },
   { href: '/comparar/', label: 'Comparar' },
   { href: '/calendario/', label: 'Calendário' },
 ];
 
+const index = loadIndex();
+const categories = (Object.keys(index.categories) as CategoryKey[]).map((key) => ({
+  key,
+  href: `/${categorySlug(key)}/`,
+  label: categoryLabel(key),
+}));
 const currentPath = Astro.url.pathname;
+const indicatorCategory = index.indicators.find((indicator) => currentPath === `/${indicator.slug}/`)?.category;
+const currentCategory = categories.find(({ key, href }) => href === currentPath || key === indicatorCategory);
+const activeLink = 'font-medium text-ink';
+const inactiveLink = 'text-ink-muted hover:text-ink';
 ---
 
 <header class="border-b border-border bg-bg-elevated">
-  <div class="max-w-[1100px] mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-    <a href="/" class="font-display text-xl font-semibold text-ink no-underline">
+  <div class="mx-auto flex max-w-[1100px] flex-col gap-2 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-6">
+    <a href="/" class="w-fit font-display text-xl font-semibold text-ink no-underline" aria-current={currentPath === '/' ? 'page' : undefined}>
       Indicadores Econômicos <span class="text-ink-faint">Hoje</span>
     </a>
-    <nav>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        {
-          navItems.map((item) => {
-            const active = currentPath === item.href;
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  class={`no-underline hover:text-ink ${
-                    active ? 'text-ink font-medium' : 'text-ink-muted'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
-        }
+    <nav aria-label="Menu principal">
+      <ul class="flex flex-wrap items-center justify-between gap-x-1 text-[13px] sm:justify-start sm:gap-x-5 sm:text-sm">
+        <li>
+          <details class="group relative">
+            <summary class:list={['flex min-h-11 cursor-pointer list-none items-center gap-1.5', currentCategory ? activeLink : inactiveLink]}>
+              Indicadores
+              <span class="size-1.5 -translate-y-0.5 rotate-45 border-r border-b group-open:translate-y-0.5 group-open:rotate-225" aria-hidden="true"></span>
+            </summary>
+            <ul class="absolute start-0 top-full z-10 min-w-52 rounded-md border border-border bg-bg-elevated p-1 shadow-lg">
+              {categories.map(({ href, label, key }) => (
+                <li>
+                  <a
+                    href={href}
+                    aria-current={currentPath === href ? 'page' : undefined}
+                    class:list={['block rounded px-3 py-2.5 no-underline hover:bg-bg focus-visible:bg-bg',
+                      currentCategory?.key === key ? activeLink : inactiveLink]}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </li>
+        {navItems.map(({ href, label }) => {
+          const current = currentPath === href;
+          const active = currentPath.startsWith(href);
+          return (
+            <li>
+              <a class:list={['flex min-h-11 items-center no-underline', active ? activeLink : inactiveLink]}
+                href={href} aria-current={current ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   </div>
 </header>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

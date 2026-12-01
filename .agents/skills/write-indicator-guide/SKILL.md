@@ -10,3 +10,7 @@ Receba a pergunta aprovada, o indicador e o resumo de evidência. Escreva a resp
 Confronte a proposta com a página do indicador, as comparações e os outros guias. Diferencie os exemplos e o aprendizado de cada texto, sobretudo quando duas séries compartilham metodologia. Linke para o dado corrente quando o leitor precisar consultá-lo. Indique quem o exemplo representa e onde ele deixa de valer. Regras vigentes de contratos, benefícios ou remuneração exigem fonte primária e data de referência.
 
 Entregue título em linguagem de leitor, resposta, demonstração, links para metodologia e série, responsável editorial e gatilho de revisão (por exemplo, mudança de fórmula ou cobertura). Confira o cálculo e leia o texto sem a cotação mais recente para verificar sua utilidade ao longo do tempo.
+
+Quando a pauta incluir publicação, depois de confirmar a URL pública, encaminhe ao responsável pelo
+Search Console usando [gsc-publication](../gsc-publication/SKILL.md). Passe a URL canônica da peça
+e agrupe as URLs do mesmo deploy em um envio.

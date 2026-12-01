@@ -14,3 +14,7 @@ Receba a pauta e consulte o registro da série e as observações relevantes. Co
 Abra com o fato novo, a comparação adequada e a relevância. Em seguida, mostre a trajetória, informe a fonte do contexto e ligue à série local. Taxas de variação, pontos percentuais, níveis em reais e pontos de índice exigem cálculos diferentes. Desaceleração com taxa positiva ainda significa alta. Confira mudanças de base e unidade. Atribua causas somente quando houver evidência explícita. Numa retrospectiva, deixe claro quando o fato ocorreu.
 
 Entregue título factual, resumo, texto, fontes primárias com links, indicador principal, competência e autoria responsável. Compare todos os números citados com o recorte usado. Identifique e date correções relevantes. Para atualizar uma notícia existente, preserve a primeira publicação.
+
+Quando a pauta incluir publicação, depois de confirmar a URL pública, encaminhe ao responsável pelo
+Search Console usando [gsc-publication](../gsc-publication/SKILL.md). Passe a URL canônica da peça
+e agrupe as URLs do mesmo deploy em um envio.

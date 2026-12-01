@@ -10,6 +10,19 @@ O [sitemap público](https://indicadoreseconomicoshoje.com.br/sitemap-0.xml) con
 
 Os títulos e o indicador principal de cada peça ficam no frontmatter dos textos de `site/src/content/artigos/`. O arquivo público agrupa por indicador e mostra a edição ao lado de cada título. As 16 matérias jornalísticas da abertura entram na edição de dezembro de 2026. A data do acontecimento aparece na matéria. A data de publicação visível corresponde à disponibilização real. Para republicação ou correção, preservar essa data.
 
+## Fechamento após publicação
+
+Após verificar as URLs no site público, a redação passa os caminhos canônicos da publicação
+ao responsável pelo Search Console. O responsável confirma sua presença no sitemap e registra
+um envio por deploy com o status retornado. [Runbook de publicação no GSC](../../.agents/skills/gsc-publication/SKILL.md)
+
+Em 01/12/2026, após renovação do OAuth, o Search Console aceitou o envio de
+`https://indicadoreseconomicoshoje.com.br/sitemap-index.xml` com HTTP 204.
+O sitemap público contém os 96 artigos do acervo inicial. A conferência prévia do comando
+validou as URLs `/artigos/inpc-2026-11-12/` e
+`/artigos/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/`.
+O envio anterior tinha retornado HTTP 403 por escopo insuficiente.
+
 ## Mesa de dezembro de 2026
 
 Responsáveis pelas etapas: análise de audiência para a triagem, editor de pauta para a seleção, redator da modalidade para o texto e editor de fechamento para a conferência da fonte. As datas são de Brasília. Cada pauta de divulgação passa de reservada a apurada quando o produtor publica o resultado.

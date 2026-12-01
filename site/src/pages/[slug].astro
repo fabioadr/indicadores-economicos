@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ArticleLinks from '../components/domain/ArticleLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IndicatorHero from '../components/domain/IndicatorHero.astro';
 import IndicatorChart from '../components/domain/IndicatorChart.astro';
@@ -85,7 +86,12 @@ const jsonLd = {
 
 <BaseLayout title={meta.title} description={meta.description} jsonLd={jsonLd}>
   <div class="space-y-12">
-    <IndicatorHero indicator={detail} />
+    <div class="space-y-3">
+      <IndicatorHero indicator={detail} />
+      {articles.length > 0 && (
+        <a class="inline-block text-sm font-medium" href="#artigos-relacionados">Ver notícias e guias sobre o indicador</a>
+      )}
+    </div>
 
     {showSteps && detail.highlights && (
       <IndicatorWageHighlights highlights={detail.highlights} />
@@ -130,21 +136,19 @@ const jsonLd = {
       </p>
     </section>
 
+    {articles.length > 0 && (
+      <section id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
+        <h2 id="related-articles-heading" class="font-display text-2xl font-semibold">Artigos sobre o indicador</h2>
+        <ArticleLinks articles={articles} />
+      </section>
+    )}
+
     {related.length > 0 && (
       <section class="space-y-4">
         <h2 class="font-display text-xl font-semibold text-ink">Indicadores relacionados</h2>
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {related.map((ind) => <IndicatorCard indicator={ind} />)}
         </div>
-      </section>
-    )}
-
-    {articles.length > 0 && (
-      <section class="space-y-4">
-        <h2 class="font-display text-xl font-semibold">Artigos sobre o indicador</h2>
-        <ul class="space-y-2">
-          {articles.map(({ id, data }) => <li><a href={'/artigos/' + id + '/'}>{data.title}</a></li>)}
-        </ul>
       </section>
     )}
 

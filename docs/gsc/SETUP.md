@@ -80,3 +80,21 @@ Cron semanal (segunda 08:00) via `scripts/install_cron.sh`: `gsc-collect`
 e, se ok, `gsc-report`. Não dispara `build`/`deploy`. Dados ficam no SQLite
 versionado `data/indicadores.db`, nas tabelas `gsc_*_daily` e `gsc_sync_log`.
 O GA4 compartilha esse banco e tem um [procedimento próprio de atualização](../ga/SETUP.md).
+
+## Envio do sitemap editorial
+
+Depois de verificar a publicação, use o comando abaixo com os caminhos das peças
+publicadas no mesmo deploy. O script consulta apenas o sitemap de produção e envia
+o índice `sitemap-index.xml` para a propriedade de domínio do site.
+
+```bash
+.venv/bin/python scripts/gsc_submit_sitemap.py --article /artigos/inpc-2026-11-12/ --article /artigos/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/
+```
+
+O envio usa o ADC pessoal da Innevo. A API exige o escopo
+`https://www.googleapis.com/auth/webmasters`. Registre a resposta no fechamento.
+Se a API devolver `ACCESS_TOKEN_SCOPE_INSUFFICIENT`, o responsável pela propriedade
+pode enviar `sitemap-index.xml` no [relatório de Sitemaps da interface](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Aindicadoreseconomicoshoje.com.br).
+Para solicitações pontuais de indexação, use a Inspeção de URL do Search Console.
+A decisão e o prazo de rastreamento e indexação cabem ao Google.
+[API de envio de sitemap](https://developers.google.com/webmaster-tools/v1/sitemaps/submit) · [Orientação sobre rastreamento](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)

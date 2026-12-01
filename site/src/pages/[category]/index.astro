@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import ArticleLinks from '../../components/domain/ArticleLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import IndicatorCard from '../../components/domain/IndicatorCard.astro';
 import Disclaimer from '../../components/ui/Disclaimer.astro';
@@ -40,6 +42,12 @@ const index = loadIndex();
 const indicators = index.indicators.filter((i) => i.category === categoryKey);
 const label = categoryLabel(categoryKey);
 const description = CATEGORY_DESCRIPTIONS[categoryKey];
+const codes = new Set(indicators.map(({ code }) => code));
+const articles = await getCollection('articles', ({ data }) => codes.has(data.indicator));
+const articleGroups = indicators.map((indicator) => ({
+  indicator,
+  articles: articles.filter(({ data }) => data.indicator === indicator.code),
+})).filter((group) => group.articles.length > 0);
 
 const meta = {
   title: `${label} — Indicadores Econômicos Hoje`,
@@ -53,6 +61,9 @@ const meta = {
       <p class="text-xs uppercase tracking-wide text-ink-faint">Categoria</p>
       <h1 class="font-display text-4xl font-semibold text-ink">{label}</h1>
       <p class="text-base text-ink-muted leading-relaxed max-w-2xl">{description}</p>
+      {articleGroups.length > 0 && (
+        <a class="inline-block text-sm font-medium" href="#artigos-relacionados">Ver artigos sobre {label.toLocaleLowerCase('pt-BR')}</a>
+      )}
     </header>
 
     {indicators.length > 0 ? (
@@ -61,6 +72,22 @@ const meta = {
       </section>
     ) : (
       <p class="text-sm text-ink-muted">Sem indicadores nesta categoria ainda.</p>
+    )}
+
+    {articleGroups.length > 0 && (
+      <section id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
+        <h2 id="related-articles-heading" class="font-display text-2xl font-semibold">Artigos relacionados</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {articleGroups.map(({ indicator, articles: group }) => (
+            <div class="rounded-lg border border-border bg-bg-elevated p-5">
+              <h3 class="mb-4 font-display text-lg font-semibold">
+                <a href={`/${indicator.slug}/`} class="no-underline hover:underline">{indicator.name}</a>
+              </h3>
+              <ArticleLinks articles={group} />
+            </div>
+          ))}
+        </div>
+      </section>
     )}
 
     <Disclaimer variant="card" />
