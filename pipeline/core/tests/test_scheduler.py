@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -294,23 +295,60 @@ def test_run_all_skips_recently_collected(db_conn):
     assert (stale.id, "success") in statuses
 
 
+@pytest.mark.parametrize("existing_history", [False, True])
 @respx.mock
-def test_backfill_calls_connector_with_no_since(db_conn):
+def test_backfill_starts_at_indicator_inception(
+    db_conn: sqlite3.Connection, existing_history: bool
+) -> None:
     indicator = _seed_indicator(db_conn)
-    calls: list[dict[str, str]] = []
+    if existing_history:
+        respx.get(SERIES_URL).mock(
+            return_value=httpx.Response(
+                200, json=[{"data": "01/02/2024", "valor": "0.20"}]
+            )
+        )
+        initial = scheduler.collect_single(db_conn, indicator, triggered_by="cli")
+        assert initial.ok
+        assert initial.added == 1
 
-    def _record(request):
+    calls: list[dict[str, str]] = []
+    payload = [
+        {"data": "01/01/2024", "valor": "0.30"},
+        {"data": "01/02/2024", "valor": "0.40"},
+    ]
+
+    def _record(request: httpx.Request) -> httpx.Response:
         calls.append(dict(request.url.params))
-        return httpx.Response(200, json=[{"data": "01/01/2024", "valor": "0.30"}])
+        return httpx.Response(200, json=payload)
 
     respx.get(SERIES_URL).mock(side_effect=_record)
 
     result = scheduler.backfill_indicator(db_conn, indicator, triggered_by="backfill")
 
     assert result.ok
-    # since=None aciona o default do conector (1986-01-01) na primeira janela.
-    assert calls, "esperava ao menos uma chamada HTTP"
-    assert calls[0]["dataInicial"].endswith("/1986")
+    assert result.added == (1 if existing_history else 2)
+    assert result.updated == (1 if existing_history else 0)
+    assert calls, "Expected at least one HTTP request"
+    assert calls[0]["dataInicial"] == indicator.inception_date.strftime("%d/%m/%Y")
 
-    log_rows = fetch_all(db_conn, "SELECT triggered_by FROM collection_logs")
-    assert log_rows[-1]["triggered_by"] == "backfill"
+    values = list_values(db_conn, indicator.id)
+    assert [(point.reference_date.isoformat(), point.value) for point in values] == [
+        ("2024-01-01", 0.30),
+        ("2024-02-01", 0.40),
+    ]
+    assert values[-1].since_inception == pytest.approx(((1.003 * 1.004) - 1) * 100)
+
+    calls.clear()
+    repeated = scheduler.backfill_indicator(db_conn, indicator, triggered_by="backfill")
+    assert repeated.ok
+    assert repeated.added == 0
+    assert repeated.updated == 2
+    assert calls[0]["dataInicial"] == indicator.inception_date.strftime("%d/%m/%Y")
+    assert len(list_values(db_conn, indicator.id)) == 2
+
+    log_rows = fetch_all(
+        db_conn,
+        "SELECT status FROM collection_logs WHERE triggered_by = 'backfill'",
+    )
+    assert len(log_rows) == 2
+    assert all(row["status"] == "success" for row in log_rows)

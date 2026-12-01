@@ -15,7 +15,11 @@ Quando a pauta incluir publicação, depois de confirmar a URL pública, encamin
 Search Console usando [gsc-publication](../gsc-publication/SKILL.md). Passe a URL canônica da peça
 e agrupe as URLs do mesmo deploy em um envio.
 
-
 Para alterações de URL, confira o [procedimento de migração](../../../docs/editorial/seo-artigos.md).
 Verifique o redirecionamento permanente em produção e envie ao GSC o sitemap com as URLs
 canônicas novas, depois que a versão pública estiver disponível.
+
+Ao criar ou atualizar artigos, mantenha Open Graph, Twitter Cards e o JSON-LD de
+Article/NewsArticle, BreadcrumbList, Organization e WebSite. Confira a coerência entre
+título, descrição, canonical, autoria, datas visíveis e imagem social. Após o build,
+rode `.venv/bin/python scripts/validate_article_seo.py` antes de publicar.

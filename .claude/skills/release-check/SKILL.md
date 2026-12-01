@@ -60,6 +60,6 @@ Se FAIL em qualquer etapa, **não autorize commit/push**. Devolva primeiro erro 
 
 Se PASS em tudo, sugira a mensagem de commit em Conventional Commits (`feat(site): ...`, `fix(pipeline): ...`) baseada no diff. Não faça o commit sem pedido explícito.
 
-Falhas pré-existentes conhecidas (2026-11-05): ruff aponta ~85 avisos antigos em `pipeline/` (nunca tinha rodado) e
-`test_backfill_calls_connector_with_no_since` está desatualizado desde `0b54f83`. Reporte como pré-existentes,
-separados do que o diff atual introduziu (rode `ruff check` só nos arquivos alterados para isolar).
+O ruff aponta 85 avisos preexistentes em `pipeline/` (conferidos em 01/12/2026).
+Compare a saída nos arquivos alterados com a versão anterior para identificar avisos introduzidos.
+O teste de backfill verifica a data de início do indicador, reprocessamento e idempotência.

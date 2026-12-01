@@ -23,7 +23,11 @@ responsável pela propriedade. O procedimento usa a credencial Innevo existente.
 
 [Procedimento e documentação do Google](../../../docs/gsc/SETUP.md#envio-do-sitemap-editorial)
 
-
 Para alterações de URL, confira o [procedimento de migração](../../../docs/editorial/seo-artigos.md).
 Verifique o redirecionamento permanente em produção e envie ao GSC o sitemap com as URLs
 canônicas novas, depois que a versão pública estiver disponível.
+
+Ao criar ou atualizar artigos, mantenha Open Graph, Twitter Cards e o JSON-LD de
+Article/NewsArticle, BreadcrumbList, Organization e WebSite. Confira a coerência entre
+título, descrição, canonical, autoria, datas visíveis e imagem social. Após o build,
+rode `.venv/bin/python scripts/validate_article_seo.py` antes de publicar.
