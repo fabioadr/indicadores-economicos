@@ -156,3 +156,25 @@ O registro de traduções permanece vazio e nenhuma rota EN/ES foi publicada.
 Próximo lote: schemas/arquivos de conteúdo localizado, páginas de erro e montagem das
 páginas a partir do conteúdo revisado. A etapa 1 ainda está em andamento. Baseline,
 glossário e revisão humana da etapa 0 continuam condicionando o piloto público.
+
+## Implementação — quarto lote (2026-12-02)
+
+- Contrato editorial JSON para EN/ES em `site/src/content/localized/<locale>/`, cobrindo
+  páginas institucionais/inicial, categorias, indicadores e artigos. Campos e operação
+  estão documentados em `docs/i18n/CONTEUDO.md`.
+- O loader valida schemas, idioma, caminhos, catálogo, IDs reais dos artigos e duplicidades
+  durante a sincronização de conteúdo do Astro. Rascunhos inválidos também interrompem o build.
+- Revisão editorial exige identificação e data. O retorno de candidatos revisados é separado
+  da habilitação de rotas e equivalências; os diretórios continuam sem traduções publicadas.
+- Página customizada `404.html` em português e componente de erro reutilizável nos três idiomas.
+  O layout não indexável usa `noindex,follow`, sem canonical, alternates ou seletor de idioma.
+- Validador cobre o erro real, sua exclusão do sitemap e impede `noindex` em páginas canônicas
+  indexáveis. Smoke verifica também o 404 com o layout e sitemap reais num build temporário.
+
+Validação: 196 testes do pipeline, 15 do validador, 4 de helpers, 24 do conteúdo localizado
+(incluindo build negativo isolado) e 5 do smoke de componentes. Ruff, Astro check, build e
+validação i18n completos. São 132 páginas canônicas em português e o 404 não indexável.
+
+Próximo lote: montar templates de páginas traduzidas e conectar candidatos revisados,
+rotas e equivalências sob habilitação explícita, sem antecipar o piloto. Baseline, glossário
+e revisão humana da etapa 0 continuam necessários para habilitar conteúdo editorial público.

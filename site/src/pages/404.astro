@@ -1,0 +1,12 @@
+---
+import NotFound from '../components/domain/NotFound.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultLocale } from '../lib/i18n';
+import { messages } from '../lib/messages';
+
+const { title, description } = messages[defaultLocale].notFound;
+---
+
+<BaseLayout title={`${title} — Indicadores Econômicos Hoje`} {description} noindex>
+  <NotFound />
+</BaseLayout>

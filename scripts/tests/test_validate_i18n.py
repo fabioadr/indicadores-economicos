@@ -43,6 +43,10 @@ def write_sitemap(dist: Path, file: str, paths: list[str]) -> None:
 
 @pytest.fixture
 def dist(tmp_path: Path) -> Path:
+    (tmp_path / "404.html").write_text(
+        '<html lang="pt-BR"><head><meta name="robots" content="noindex,follow"></head></html>',
+        encoding="utf-8",
+    )
     write_page(tmp_path, "/", "pt-BR")
     alternates = {**TRANSLATIONS, "x-default": PORTUGUESE_PATH}
     write_page(tmp_path, PORTUGUESE_PATH, "pt-BR", alternates)
@@ -122,4 +126,44 @@ def test_rejects_wrong_sitemap_alternates_when_present(dist: Path) -> None:
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match=r"sitemap-1\.xml.*expected alternates"):
+        validate_build(dist, CONFIG)
+
+
+def test_rejects_missing_error_page(dist: Path) -> None:
+    (dist / "404.html").unlink()
+    with pytest.raises(ValueError, match="Missing generated error page"):
+        validate_build(dist, CONFIG)
+
+
+@pytest.mark.parametrize(
+    ("head", "message"),
+    [
+        ("", "must include noindex"),
+        ('<meta name="robots" content="noindex"><link rel="canonical" href="/">', "must not declare canonical"),
+        ('<meta name="robots" content="noindex"><link rel="alternate" hreflang="en" href="/en/">', "must not declare canonical"),
+    ],
+)
+def test_rejects_indexable_error_metadata(dist: Path, head: str, message: str) -> None:
+    (dist / "404.html").write_text(f'<html lang="pt-BR"><head>{head}</head></html>', encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        validate_build(dist, CONFIG)
+
+
+def test_rejects_noindex_page_in_sitemap(dist: Path) -> None:
+    page = dist / "index.html"
+    page.write_text(page.read_text().replace("<head>", '<head><meta name="robots" content="noindex">'))
+    with pytest.raises(ValueError, match="indexable page must not include noindex"):
+        validate_build(dist, CONFIG)
+
+
+def test_accepts_localized_error_without_publishing_translation(dist: Path) -> None:
+    page = dist / "es" / "404.html"
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text('<html lang="es"><head><meta name="robots" content="noindex, follow"></head></html>')
+    assert validate_build(dist, CONFIG) == (3, 1)
+
+
+def test_rejects_error_in_sitemap(dist: Path) -> None:
+    write_sitemap(dist, "sitemap-1.xml", [ENGLISH_PATH, "/404.html"])
+    with pytest.raises(ValueError, match="sitemap URL has no generated canonical page"):
         validate_build(dist, CONFIG)

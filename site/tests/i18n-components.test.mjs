@@ -19,6 +19,7 @@ const expected = {
     calendar: ['Calendário de divulgação', 'Referência', 'IBGE (oficial)', 'Estimativa', 'Índice Nacional de Preços ao Consumidor Amplo'],
     category: ['Ver artigos sobre juros', 'Taxa de exemplo'],
     'empty-category': ['Sem indicadores nesta categoria ainda.'],
+    'not-found': ['Página não encontrada', 'O endereço pode ter mudado ou a página pode ter sido removida.', 'Voltar à página inicial', 'Ver o calendário de divulgação'],
   },
   en: {
     card: ['Example rate', 'Interest Rates', '1,234.50%', 'December 2026', 'Next release: 01/15/2027 (est.)'],
@@ -32,6 +33,7 @@ const expected = {
     calendar: ['Release calendar', 'Reference period', 'IBGE (official)', 'Estimate', 'Broad National Consumer Price Index'],
     category: ['View articles about interest rates', 'Example rate'],
     'empty-category': ['No indicators in this category yet.'],
+    'not-found': ['Page not found', 'The address may have changed or the page may have been removed.', 'Back to the home page', 'View the release calendar'],
   },
   es: {
     card: ['Tasa de ejemplo', 'Tasas de interés', '1234,50%', 'diciembre de 2026', 'Próxima publicación: 15/01/2027 (est.)'],
@@ -45,6 +47,7 @@ const expected = {
     calendar: ['Calendario de publicación', 'Período de referencia', 'IBGE (oficial)', 'Estimación', 'Índice Nacional Amplio de Precios al Consumidor'],
     category: ['Ver artículos sobre tasas de interés', 'Tasa de ejemplo'],
     'empty-category': ['Todavía no hay indicadores en esta categoría.'],
+    'not-found': ['Página no encontrada', 'Es posible que la dirección haya cambiado o que la página se haya eliminado.', 'Volver a la página de inicio', 'Ver el calendario de publicación'],
   },
 };
 
@@ -57,14 +60,21 @@ const attributes = {
 function buildFixture(directory) {
   const pages = join(directory, 'src', 'pages');
   mkdirSync(pages, { recursive: true });
-  for (const name of ['components', 'lib']) {
+  for (const name of ['components', 'layouts', 'lib', 'styles']) {
     cpSync(join(site, 'src', name), join(directory, 'src', name), { recursive: true });
   }
   copyFileSync(join(site, 'tests', 'fixtures', 'component-localization.astro'), join(pages, '[locale].astro'));
+  copyFileSync(join(site, 'src', 'pages', '404.astro'), join(pages, '404.astro'));
   copyFileSync(join(site, 'package.json'), join(directory, 'package.json'));
+  copyFileSync(join(site, 'astro.config.mjs'), join(directory, 'site.config.mjs'));
+  mkdirSync(join(directory, 'data'));
+  writeFileSync(join(directory, 'data', 'indicators.json'), JSON.stringify({ categories: {}, indicators: [] }));
   symlinkSync(join(site, 'node_modules'), join(directory, 'node_modules'), 'dir');
   writeFileSync(join(directory, 'pnpm-workspace.yaml'), 'verifyDepsBeforeRun: false\n');
-  writeFileSync(join(directory, 'astro.config.mjs'), 'export default { vite: { cacheDir: ".vite" } };\n');
+  writeFileSync(join(directory, 'astro.config.mjs'), `
+import config from './site.config.mjs';
+export default { ...config, vite: { ...config.vite, cacheDir: '.vite' } };
+`);
   execFileSync('pnpm', ['exec', 'astro', 'build', '--silent'], {
     cwd: directory,
     env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', npm_config_offline: 'true' },
@@ -88,6 +98,16 @@ test('Astro components render in Portuguese, English and Spanish', async (t) => 
   try {
     buildFixture(directory);
     assert.equal(mainHtml(directory, 'default'), mainHtml(directory, 'pt-BR'));
+
+    await t.test('the Portuguese 404 page is excluded from indexing and the sitemap', () => {
+      const html = readFileSync(join(directory, 'dist', '404.html'), 'utf8');
+      includes(html, '<html lang="pt-BR">', '404');
+      includes(html, '<title>Página não encontrada — Indicadores Econômicos Hoje</title>', '404');
+      includes(html, '<meta name="robots" content="noindex,follow">', '404');
+      assert.doesNotMatch(html, /rel="(?:canonical|alternate)"|property="og:url"/);
+      const sitemap = readFileSync(join(directory, 'dist', 'sitemap-0.xml'), 'utf8');
+      assert.doesNotMatch(sitemap, /\/404(?:\/|\.html|<)/);
+    });
 
     for (const [locale, localizedText] of Object.entries(expected)) {
       await t.test(locale, () => {
@@ -120,6 +140,8 @@ test('Astro components render in Portuguese, English and Spanish', async (t) => 
         const language = portuguese ? '' : ' hreflang="pt-BR"';
         includes(sections.card, `href="/fixture-rate/"${language}`, 'card');
         includes(sections.calendar, `href="/fixture-ipca/"${language}`, 'calendar');
+        includes(sections['not-found'], `href="/"${language}>`, 'not-found');
+        includes(sections['not-found'], `href="/calendario/"${language}>`, 'not-found');
         if (!portuguese) {
           assert.doesNotMatch(sections['missing-chart'], /<img\b|\.png\b/);
           for (const fragment of ['/charts/example.png', 'Rótulos do gráfico em português', 'Descrição de teste em português.', 'Índice Nacional de Preços ao Consumidor Amplo']) {

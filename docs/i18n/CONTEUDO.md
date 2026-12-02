@@ -1,0 +1,43 @@
+# Conteúdo editorial localizado
+
+Cada tradução fica em um arquivo JSON versionado dentro de `site/src/content/localized/en/`
+ou `site/src/content/localized/es/`. Escolha um nome de arquivo legível. O tipo de conteúdo
+e o campo de identidade determinam a associação com a página em português.
+
+## Campos comuns
+
+| Campo | Regra |
+|---|---|
+| `locale` | `en` ou `es`, igual ao diretório do arquivo. |
+| `path` | Caminho localizado explícito, com prefixo do idioma e barra final. A página inicial usa `/en/` ou `/es/`. |
+| `originalPath` | Caminho canônico explícito da página em português, com barra final e sem prefixo de idioma. |
+| `meta.title` e `meta.description` | Título e descrição localizados para os metadados da página. |
+| `review` | `{ "status": "draft" }` durante a edição. Depois da revisão editorial, use `{ "status": "reviewed", "by": "Nome do revisor", "date": "AAAA-MM-DD" }`. |
+
+Os caminhos são internos e não aceitam domínio, parâmetros, fragmentos ou segmentos codificados.
+Os slugs são escolhas editoriais. O caminho original é conferido com a identidade declarada.
+
+## Identidade e texto por tipo
+
+| `kind` | Identidade | Campos localizados |
+|---|---|---|
+| `page` | `page` com `home` (`/`), `about` (`/sobre/`), `contact` (`/contato/`) ou `privacy` (`/politica-de-privacidade/`). | `title` para o título visível e `body` para o texto da página. |
+| `category` | `category` com a chave do catálogo, como `correcao_monetaria`. | `label` e `description`. |
+| `indicator` | `code` com o código estável no catálogo, como `IPCA`. | `name`, `shortDescription`, `longDescription` e `sourceName`. |
+| `article` | `articleId` com o ID do original na coleção `articles` do Astro. É o segmento final da URL portuguesa em `/artigos/`. | `title` e `body`. |
+
+Escreva `body` e `longDescription` em Markdown. Use `\n` para quebras de linha no JSON.
+O catálogo e as séries gerados a partir do SQLite fornecem valores, unidades, datas de referência
+e URL da fonte. Artigos reutilizam a associação com o indicador, o tipo e a edição do original.
+
+## Revisão e build
+
+O build valida o schema, o idioma, os caminhos, os originais e a unicidade de cada tradução.
+Rascunhos também precisam cumprir o schema e apontar para um original existente. Ao editar
+um texto depois da revisão, volte o status para `draft` até a nova revisão editorial.
+
+`loadReviewedLocalizedContent` devolve apenas os candidatos revisados. A habilitação de
+cada rota e o registro da equivalência acontecem no lote editorial correspondente depois
+de validar a página renderizada.
+
+Rode `node site/tests/localized-content.test.mjs` para testar os contratos e a validação no build.

@@ -2,10 +2,24 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { loadIndex } from './lib/data';
+import { loadReviewedLocalizedContent } from './lib/localized-content-loader';
 
-const codes = new Set(loadIndex().indicators.map((indicator) => indicator.code));
+const index = loadIndex();
+const codes = new Set(index.indicators.map((indicator) => indicator.code));
+const articlesLoader = glob({ pattern: '*.md', base: './src/content/artigos' });
 const articles = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/artigos' }),
+  loader: {
+    ...articlesLoader,
+    async load(context) {
+      await articlesLoader.load(context);
+      // Validate translations against the original IDs assigned by Astro.
+      loadReviewedLocalizedContent(
+        new URL('src/content/localized/', context.config.root),
+        index,
+        context.store.keys(),
+      );
+    },
+  },
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),

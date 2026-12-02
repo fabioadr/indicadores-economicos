@@ -15,14 +15,18 @@ sem publicar traduções; o piloto público depende do baseline e da revisão ed
   `site/src/lib/`. Registre somente páginas completas, revisadas e realmente geradas.
 - Links sem equivalente podem apontar para a página portuguesa real, identificada por
   `hreflang`. Nunca sintetize uma URL traduzida a partir do slug português.
+- Para conteúdo editorial versionado, leia `docs/i18n/CONTEUDO.md`. Arquivos EN/ES ficam
+  em `site/src/content/localized/<locale>/`; o loader valida referências e revisão no build.
+  Rascunhos não são candidatos revisados; revisão não habilita publicação nem cria rotas.
 - Localize conteúdo visível, navegação, acessibilidade, datas, unidades, gráficos e metadados.
   Não publique texto português sob URL inglesa/espanhola como fallback.
 - Cada página traduzida mantém canonical próprio. Alternates recíprocos incluem a própria
   página; `x-default` só aponta para o equivalente português registrado.
 
-Validação determinística: `node site/tests/i18n.test.mjs`, `pnpm astro check` e `pnpm build`
+Validação determinística: `node site/tests/i18n.test.mjs`,
+`node site/tests/localized-content.test.mjs`, `pnpm astro check` e `pnpm build`
 (dentro de `site/`), `.venv/bin/python scripts/validate_i18n.py` e os testes do validador.
-O validador verifica o build local, sem rede. O smoke de componentes é
+O validador verifica o build local, sem rede, incluindo 404 não indexável e fora do sitemap. O smoke de componentes é
 `node site/tests/i18n-components.test.mjs`: gera fixtures PT/EN/ES em diretório temporário,
 com dependências locais, sem criar rotas públicas ou instalar pacotes. Use-o ao alterar
 componentes localizados; o pré-commit também o executa. Nomes e descrições de indicadores

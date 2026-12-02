@@ -7,6 +7,7 @@ import IndicatorTableHistory from '../../src/components/domain/IndicatorTableHis
 import IndicatorTableSteps from '../../src/components/domain/IndicatorTableSteps.astro';
 import IndicatorTableYear from '../../src/components/domain/IndicatorTableYear.astro';
 import IndicatorWageHighlights from '../../src/components/domain/IndicatorWageHighlights.astro';
+import NotFound from '../../src/components/domain/NotFound.astro';
 import ReleaseCalendar from '../../src/components/domain/ReleaseCalendar.astro';
 import type { CalendarEntry, IndicatorDetail, WageHighlights } from '../../src/lib/data';
 import type { Locale } from '../../src/lib/i18n';
@@ -169,6 +170,9 @@ const calendar: CalendarEntry[] = [
       </div>
       <div data-fixture="empty-category">
         <CategoryOverview {...category} {locale} indicators={[]} />
+      </div>
+      <div data-fixture="not-found">
+        <NotFound {locale} />
       </div>
     </main>
   </body>

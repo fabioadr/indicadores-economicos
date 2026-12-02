@@ -1,0 +1,27 @@
+---
+import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
+import { messages } from '../../lib/messages';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const labels = messages[locale].notFound;
+const links = [
+  { path: '/', label: labels.home },
+  { path: '/calendario/', label: labels.calendar },
+];
+---
+
+<h1 class="mb-4 text-3xl font-semibold md:text-4xl">{labels.title}</h1>
+<p class="mb-6 text-ink-muted">{labels.description}</p>
+<ul class="flex flex-wrap gap-x-6 gap-y-3">
+  {links.map(({ path, label }) => {
+    const href = navigationPath(path, locale);
+    const targetLocale = localeFromPath(href);
+    return (
+      <li><a href={href} hreflang={targetLocale === locale ? undefined : targetLocale}>{label}</a></li>
+    );
+  })}
+</ul>

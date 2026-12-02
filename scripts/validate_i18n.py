@@ -72,6 +72,7 @@ class PageMetadata(HTMLParser):
         self.canonicals: list[str] = []
         self.alternates: list[tuple[str, str]] = []
         self.in_head = False
+        self.robots: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
@@ -79,6 +80,8 @@ class PageMetadata(HTMLParser):
             self.languages.append(data.get("lang") or "")
         elif tag == "head":
             self.in_head = True
+        elif tag == "meta" and self.in_head and (data.get("name") or "").lower() == "robots":
+            self.robots.append(data.get("content") or "")
         elif tag == "link" and self.in_head:
             relations = (data.get("rel") or "").lower().split()
             href = data.get("href") or ""
@@ -147,10 +150,41 @@ def read_sitemap(dist: Path, config: SiteConfig, errors: list[str]) -> set[str]:
     return urls
 
 
+def has_noindex(metadata: PageMetadata) -> bool:
+    return any(
+        directive in {"noindex", "none"}
+        for content in metadata.robots
+        for directive in re.split(r"[\s,]+", content.lower())
+    )
+
+
+def validate_error_pages(dist: Path, config: SiteConfig, errors: list[str]) -> None:
+    if not (dist / "404.html").is_file():
+        errors.append("Missing generated error page (404.html)")
+    for file in sorted(dist.rglob("404.html")):
+        path = file.relative_to(dist).as_posix()
+        parts = path.split("/")
+        locale = config.default_locale if len(parts) == 1 else parts[0]
+        if path != "404.html" and (
+            len(parts) != 2 or locale not in config.locales or locale == config.default_locale
+        ):
+            errors.append(f"/{path}: invalid localized error path")
+        metadata = PageMetadata()
+        metadata.feed(file.read_text(encoding="utf-8"))
+        metadata.close()
+        if metadata.languages != [locale]:
+            errors.append(f"/{path}: expected html lang {locale}")
+        if not has_noindex(metadata):
+            errors.append(f"/{path}: error page must include noindex")
+        if metadata.canonicals or metadata.alternates:
+            errors.append(f"/{path}: error page must not declare canonical or alternates")
+
+
 def validate_build(dist: Path, config: SiteConfig) -> tuple[int, int]:
     errors: list[str] = []
     pages: set[str] = set()
     localized = 0
+    validate_error_pages(dist, config, errors)
     for file in sorted(dist.rglob("index.html")):
         path = "/" + file.relative_to(dist).as_posix().removesuffix("index.html")
         pages.add(path)
@@ -172,6 +206,8 @@ def validate_build(dist: Path, config: SiteConfig) -> tuple[int, int]:
             errors.append(
                 f"{path}: expected html lang {locale}, found {metadata.languages}"
             )
+        if has_noindex(metadata):
+            errors.append(f"{path}: indexable page must not include noindex")
         canonical = config.origin + path
         if metadata.canonicals != [canonical]:
             errors.append(

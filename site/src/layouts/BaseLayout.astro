@@ -17,18 +17,19 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   articleSection?: string;
+  noindex?: boolean;
 }
 
 const {
   title, description, ogType = 'website', jsonLd, socialTitle = title,
-  socialImage, publishedTime, modifiedTime, articleSection,
+  socialImage, publishedTime, modifiedTime, articleSection, noindex = false,
 } = Astro.props;
 
 const locale = localeFromPath(Astro.url.pathname);
-const alternates = pageAlternates(Astro.url.pathname);
+const alternates = noindex ? [] : pageAlternates(Astro.url.pathname);
 const defaultAlternate = alternates.find((entry) => entry.locale === 'pt-BR');
 const SITE_NAME = 'Indicadores Econômicos Hoje';
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const canonicalUrl = noindex ? undefined : new URL(Astro.url.pathname, Astro.site).href;
 
 const imageUrl = socialImage ? new URL(socialImage.path, Astro.site).href : undefined;
 const origin = new URL('/', Astro.site).href;
@@ -63,13 +64,14 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {alternates.map((entry) => <link rel="alternate" hreflang={entry.locale} href={new URL(entry.path, Astro.site).href} />)}
     {defaultAlternate && <link rel="alternate" hreflang="x-default" href={new URL(defaultAlternate.path, Astro.site).href} />}
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonicalUrl} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content={localeInfo[locale].og} />
     {socialImage && (
@@ -142,7 +144,7 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
       />
     </noscript>
     <Header locale={locale} />
-    <LanguageSwitcher locale={locale} />
+    {!noindex && <LanguageSwitcher locale={locale} />}
     <main class="max-w-[1100px] mx-auto px-6 py-12 md:py-16">
       <slot />
     </main>
