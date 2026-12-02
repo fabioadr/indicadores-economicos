@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import sys
 
+from telegram.error import InvalidToken
 from telegram.ext import Application, CommandHandler
 
 from pipeline import config
@@ -65,9 +66,13 @@ def build_application() -> Application:
 def main() -> None:
     config.setup_logging()
     _apply_pending_migrations()
-    app = build_application()
-    logger.info("Iniciando bot Telegram em modo long-polling")
-    app.run_polling()
+    try:
+        app = build_application()
+        logger.info("Iniciando bot Telegram em modo long-polling")
+        app.run_polling()
+    except InvalidToken:
+        logger.exception("Falha de autenticação do bot Telegram")
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":

@@ -65,10 +65,10 @@ def send_message(text: str) -> None:
             logger.warning(
                 "Telegram sendMessage falhou (status=%s body=%s)",
                 response.status_code,
-                response.text[:200],
+                config.redact_telegram_token(response.text)[:200],
             )
     except Exception as exc:  # noqa: BLE001 — fail-quiet para o pipeline
-        logger.warning("Telegram sendMessage erro: %s", exc)
+        logger.warning("Telegram sendMessage erro: %s", config.redact_telegram_token(str(exc)))
 
 
 def send_collect_success(results: list[CollectResult]) -> None:

@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 from dotenv import load_dotenv
 
@@ -48,11 +50,32 @@ GSC_CREDENTIALS_PATH = _path_from_env(
 )
 
 _LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s %(message)s"
+_TELEGRAM_TOKEN_URL = re.compile(
+    r"(https?://api\.telegram\.org(?::\d+)?/(?:file/)?bot)[^\s/\x27\x22<>?#]+",
+    re.IGNORECASE,
+)
+_TOKEN_REDACTION = "[REDACTED]"
 _logging_configured = False
 
 
+def redact_telegram_token(text: str) -> str:
+    text = _TELEGRAM_TOKEN_URL.sub(r"\g<1>" + _TOKEN_REDACTION, text)
+    token = TELEGRAM_BOT_TOKEN
+    if token:
+        encoded_token = quote(token, safe="")
+        text = text.replace(token, _TOKEN_REDACTION)
+        if encoded_token != token:
+            text = re.sub(re.escape(encoded_token), _TOKEN_REDACTION, text, flags=re.IGNORECASE)
+    return text
+
+
+class _RedactingFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        return redact_telegram_token(super().format(record))
+
+
 def setup_logging(level: str | None = None) -> None:
-    """Configure root logger with stdout + daily file handler.
+    """Configure root logger with stderr and daily file handlers.
 
     Idempotent: subsequent calls are no-ops so that CLI/bot/tests can call it
     without piling up handlers.
@@ -68,7 +91,7 @@ def setup_logging(level: str | None = None) -> None:
     root = logging.getLogger()
     root.setLevel(resolved_level)
 
-    formatter = logging.Formatter(_LOG_FORMAT)
+    formatter = _RedactingFormatter(_LOG_FORMAT)
 
     stream_handler = logging.StreamHandler()
     stream_handler.setFormatter(formatter)
