@@ -2,6 +2,7 @@ export const localizedPageMessages = {
   en: {
     aboutIndicator: 'About the indicator',
     source: 'Source',
+    annualPercent: 'percent per year',
     relatedArticles: 'Related articles',
     relatedIndicators: 'Related indicators',
     guide: 'Guide',
@@ -14,6 +15,7 @@ export const localizedPageMessages = {
   es: {
     aboutIndicator: 'Sobre el indicador',
     source: 'Fuente',
+    annualPercent: 'porcentaje anual',
     relatedArticles: 'Artículos relacionados',
     relatedIndicators: 'Indicadores relacionados',
     guide: 'Guía',

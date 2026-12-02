@@ -39,6 +39,7 @@ step "i18n helper tests"
 node site/tests/localized-content.test.mjs
 node site/tests/localized-publication.test.mjs
 node site/tests/localized-routes.test.mjs
+.venv/bin/python scripts/preview_i18n_pilot.py
 node site/tests/i18n-components.test.mjs
 .venv/bin/pytest scripts/tests/test_validate_i18n.py scripts/tests/test_i18n_series_audit.py -q
 

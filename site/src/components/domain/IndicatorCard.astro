@@ -5,7 +5,7 @@ import CategoryPill from '../ui/CategoryPill.astro';
 import ValueDisplay from '../ui/ValueDisplay.astro';
 import { formatDateShort, formatMonthYear, formatPercent } from '../../lib/format';
 import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
-import { indicatorMessages, indicatorText } from '../../lib/indicator-messages';
+import { indicatorMessages, indicatorText, mayBePartialMonthlyRate } from '../../lib/indicator-messages';
 
 interface Props {
   indicator: IndicatorSummary;
@@ -35,6 +35,7 @@ const destinationLocale = localeFromPath(href);
       <ValueDisplay value={latest.value} unit={unit} size="lg" locale={locale} />
       <span class="text-xs text-ink-faint">{formatMonthYear(latest.reference_date, locale)}</span>
     </div>
+    {mayBePartialMonthlyRate(indicator) && <p class="text-xs text-ink-muted">{messages.hero.mayBePartial}</p>}
     <dl class="grid grid-cols-2 gap-2 text-xs text-ink-muted">
       <div>
         <dt class="uppercase tracking-wide text-ink-faint">{messages.yearToDateShort}</dt>

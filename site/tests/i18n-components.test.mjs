@@ -23,7 +23,7 @@ const expected = {
   },
   en: {
     card: ['Example rate', 'Interest Rates', '1,234.50%', 'December 2026', 'Next release: 01/15/2027 (est.)'],
-    hero: ['Example rate today', 'English test description.', 'Updated on', 'January 15, 2027 (estimated)'],
+    hero: ['Latest Example rate value', 'English test description.', 'Updated on', 'January 15, 2027 (estimated)'],
     history: ['Historical data', 'FIXTURE values in 2025', '5 years', 'All'],
     year: ['2026 data', 'Monthly', 'Dec', '1,234.50%', '—'],
     steps: ['History by effective period', 'Effective periods for Example rate', 'in effect', '+R$ 100.50 (+6.70%)'],
@@ -37,7 +37,7 @@ const expected = {
   },
   es: {
     card: ['Tasa de ejemplo', 'Tasas de interés', '1234,50%', 'diciembre de 2026', 'Próxima publicación: 15/01/2027 (est.)'],
-    hero: ['Tasa de ejemplo hoy', 'Descripción de prueba en español.', 'Actualizado el', '15 de enero de 2027 (estimación)'],
+    hero: ['Último valor de Tasa de ejemplo', 'Descripción de prueba en español.', 'Actualizado el', '15 de enero de 2027 (estimación)'],
     history: ['Tabla histórica', 'Valores de FIXTURE en 2025', '5 años', 'Todo'],
     year: ['Datos de 2026', 'Mensual', 'dic', '1234,50%', '—'],
     steps: ['Historial por período de vigencia', 'Períodos de vigencia de Tasa de ejemplo', 'en vigor', '+R$ 100,50 (+6,70%)'],

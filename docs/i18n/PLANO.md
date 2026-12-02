@@ -228,3 +228,14 @@ foi alterado neste lote.
 Antes do piloto: resolver o risco de parciais/revisões da coleta, confirmar fechamentos e
 acumulados, preparar ativos/preview, conferir metadados e obter revisão econômica e de inglês
 com nomes e datas reais. A revisão humana e a habilitação pública continuam pendentes.
+
+## Prévia do piloto — 02/12/2026
+
+Após a recoleta, 72 valores fechados em 24 meses das séries SGS 4189, 4391 e 4390
+coincidem com o BCB e os dados locais. Os cards e detalhes sinalizam possível mês parcial;
+o texto inglês identifica o último valor mensal. A prévia isolada dos nove rascunhos passou
+nas verificações técnicas e pode ser recriada com `scripts/preview_i18n_pilot.py`.
+
+A publicação exige revisão humana do conteúdo econômico e do inglês, registrada por nome
+e data. Também faltam conferir a atribuição de produtores no Dataset, decidir a cobertura
+histórica e tratar gráficos em inglês. Nenhuma revisão humana ou publicação foi presumida.

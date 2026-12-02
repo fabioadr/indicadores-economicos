@@ -7,6 +7,8 @@ const ptBR = {
   },
   hero: {
     today: (name: string) => `${name} hoje`,
+    monthlyLatest: (name: string) => `Último valor de ${name}`,
+    mayBePartial: 'O valor do mês pode ser parcial.',
     latest: (date: string) => `Último valor — ${date}`,
     yearToDate: 'Acumulado no ano',
     updated: 'Atualizado em',
@@ -56,6 +58,8 @@ export const indicatorMessages = {
     },
     hero: {
       today: (name: string) => `${name} today`,
+      monthlyLatest: (name: string) => `Latest ${name} value`,
+      mayBePartial: 'The value for this month may be partial.',
       latest: (date: string) => `Latest value — ${date}`,
       yearToDate: 'Year to date',
       updated: 'Updated on',
@@ -102,6 +106,8 @@ export const indicatorMessages = {
     },
     hero: {
       today: (name: string) => `${name} hoy`,
+      monthlyLatest: (name: string) => `Último valor de ${name}`,
+      mayBePartial: 'El valor del mes puede ser parcial.',
       latest: (date: string) => `Último valor — ${date}`,
       yearToDate: 'Acumulado del año',
       updated: 'Actualizado el',
@@ -155,4 +161,15 @@ export function indicatorText(
     throw new Error(`Missing ${locale} translation for indicator ${code}: ${field}`);
   }
   return translation;
+}
+
+export function mayBePartialMonthlyRate(indicator: {
+  code: string;
+  frequency: string;
+  last_collected_at: string | null;
+  latest: { reference_date: string };
+}): boolean {
+  return ['CDI', 'SELIC', 'SELICAC'].includes(indicator.code)
+    && indicator.frequency === 'monthly'
+    && indicator.last_collected_at?.slice(0, 7) === indicator.latest.reference_date.slice(0, 7);
 }

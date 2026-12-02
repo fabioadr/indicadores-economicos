@@ -4,7 +4,7 @@ import CategoryPill from '../ui/CategoryPill.astro';
 import ValueDisplay from '../ui/ValueDisplay.astro';
 import { formatDateLong, formatMonthYear, formatPercent, formatValue } from '../../lib/format';
 import { defaultLocale, type Locale } from '../../lib/i18n';
-import { indicatorMessages, indicatorText } from '../../lib/indicator-messages';
+import { indicatorMessages, indicatorText, mayBePartialMonthlyRate } from '../../lib/indicator-messages';
 
 interface Props {
   indicator: IndicatorDetail;
@@ -26,6 +26,7 @@ const refLabel = frequency === 'monthly'
 const shortLabel = name.split(' - ')[0];
 const nextReleaseLabel = next_release ? formatDateLong(next_release.date, locale) : null;
 const isEstimated = next_release?.source === 'estimated';
+const mayBePartial = mayBePartialMonthlyRate(indicator);
 ---
 
 <section class="space-y-6">
@@ -39,9 +40,10 @@ const isEstimated = next_release?.source === 'estimated';
     {name}
   </h1>
   <p class="text-lg text-ink-muted max-w-3xl">
-    <strong class="text-ink">{messages.hero.today(shortLabel)}</strong> ({refLabel}):
+    <strong class="text-ink">{locale !== defaultLocale && frequency === 'monthly' ? messages.hero.monthlyLatest(shortLabel) : messages.hero.today(shortLabel)}</strong> ({refLabel}):
     <span class="font-mono tabular-nums text-ink">{formatValue(latest.value, unit, 2, locale)}</span>
   </p>
+  {mayBePartial && <p class="text-sm text-ink-muted">{messages.hero.mayBePartial}</p>}
   <p class="text-base text-ink-muted leading-relaxed max-w-3xl">
     {description}
   </p>

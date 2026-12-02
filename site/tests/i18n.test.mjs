@@ -14,6 +14,7 @@ const hooks = registerHooks({
 });
 const { indexTranslations, localizedPath, localeFromPath, navigationPath, pageAlternates } = await import('../src/lib/i18n.ts');
 const format = await import('../src/lib/format.ts');
+const { mayBePartialMonthlyRate } = await import('../src/lib/indicator-messages.ts');
 hooks.deregister();
 
 test('URLs preserve Portuguese and reject unsafe or already prefixed paths', () => {
@@ -60,4 +61,12 @@ test('numbers and dates respect locale while retaining Portuguese output', () =>
   assert.equal(format.formatDateLong('2026-12-01', 'en'), 'December 1, 2026');
   assert.equal(format.formatDateShort('2026-12-01', 'en'), '12/01/2026');
   assert.equal(format.formatDateShort('2026-12-01'), '01/12/2026');
+});
+
+test('partial month warning is limited to relevant monthly rate observations', () => {
+  const current = { code: 'CDI', frequency: 'monthly', last_collected_at: '2026-12-02T10:00:00Z', latest: { reference_date: '2026-12-01' } };
+  assert.equal(mayBePartialMonthlyRate(current), true);
+  assert.equal(mayBePartialMonthlyRate({ ...current, code: 'IPCA' }), false);
+  assert.equal(mayBePartialMonthlyRate({ ...current, last_collected_at: '2027-01-02T10:00:00Z' }), false);
+  assert.equal(mayBePartialMonthlyRate({ ...current, last_collected_at: null }), false);
 });

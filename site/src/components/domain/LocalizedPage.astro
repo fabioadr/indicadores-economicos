@@ -89,7 +89,7 @@ if (content.kind === 'indicator' && detail) {
     description: content.shortDescription,
     creator: { '@type': 'Organization', name: content.sourceName, url: detail.source.url },
     temporalCoverage: `${first}/${detail.latest.reference_date}`,
-    variableMeasured: { '@type': 'PropertyValue', name: content.name, unitText: units[detail.unit] },
+    variableMeasured: { '@type': 'PropertyValue', name: content.name, unitText: content.code === 'SELIC' ? labels.annualPercent : units[detail.unit] },
     isAccessibleForFree: true,
   };
 } else if (content.kind === 'article' && originalArticle) {

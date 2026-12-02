@@ -5,7 +5,7 @@
   "path": "/en/interest-rates/",
   "originalPath": "/juros/",
   "label": "Interest rates",
-  "description": "Follow two Brazilian interest rate benchmarks. The effective Selic rate reflects overnight lending backed by federal government securities, while the DI rate (CDI) is a benchmark for fixed-income investments. Check the unit of each series before comparing values.",
+  "description": "Follow two Brazilian interest rate benchmarks. The effective Selic rate reflects overnight lending backed by federal government securities, while the DI rate (CDI) is a benchmark for fixed-income investments. The Selic series reports each month’s rate in percent per year. The CDI series reports the percentage accumulated during the month.",
   "meta": {
     "title": "Interest rates in Brazil | Selic and CDI",
     "description": "Explore the history of Brazil’s effective Selic rate and monthly DI rate (CDI). Learn what each benchmark measures and how the rates are reported."
