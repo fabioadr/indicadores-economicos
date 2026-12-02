@@ -11,6 +11,13 @@ Leia `docs/i18n/PLANO.md` e identifique o lote solicitado. Fundação técnica p
 sem publicar traduções; o piloto público depende do baseline e da revisão editorial previstos no plano.
 
 - Preserve URLs portuguesas, valores compartilhados e o site estático. Não altere tracking.
+- Para preparar ou revisar o piloto, use `docs/i18n/BASELINE.md`, `GLOSSARIO-EN.md` e
+  `REVISAO-PILOTO-EN.md`. Baseline usa GA4/GSC e registra janela, filtros e limitações;
+  siga as skills analíticas para atualizar, sem reimplementar consultas existentes.
+- Rode `.venv/bin/python scripts/i18n_series_audit.py` para conferir as três séries do
+  piloto no SQLite em leitura e nos JSONs. Igualdade local não prova fechamento oficial;
+  timestamps anteriores ao fechamento exigem verificação, sem afirmar erro pelo timestamp.
+  Não habilite o piloto com pendências de qualidade ou revisão humana.
 - Use `site/src/lib/i18n.ts` para locale, caminhos e equivalências; dicionários ficam em
   `site/src/lib/`. Registre somente páginas completas, revisadas e realmente geradas.
 - Links sem equivalente podem apontar para a página portuguesa real, identificada por

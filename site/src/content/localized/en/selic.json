@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "SELIC",
+  "locale": "en",
+  "path": "/en/selic/",
+  "originalPath": "/selic/",
+  "name": "Selic - Effective rate (annualized)",
+  "shortDescription": "Brazil’s effective Selic rate reflects overnight lending backed by federal government securities. Each monthly observation is expressed as a percentage per year.",
+  "longDescription": "## Effective rate and policy target\n\nThe effective Selic rate is based on rates observed in overnight repurchase agreements backed by Brazilian federal government securities. The Monetary Policy Committee (Copom) sets the Selic rate target. Banco Central do Brasil (BCB) conducts open market operations to keep the effective overnight rate close to that target. [BCB inflation targeting](https://www.bcb.gov.br/en/monetarypolicy/Inflationtargeting)\n\n## How to read the table\n\nEach value is the effective Selic compounded over the reference month and then annualized on a 252-business-day basis. The unit is **percent per year**. This page uses [SGS series 4189](https://dadosabertos.bcb.gov.br/dataset/4189-taxa-de-juros---selic-acumulada-no-mes-anualizada-base-252). The Copom target is reported separately in [SGS series 432](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom).\n\nTo compare Selic with the [monthly DI rate (CDI)](/en/cdi/) over the same period, use the percentage accumulated during the month from [SGS series 4390](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes). That monthly series can be compounded across months. The annualized observations in this table are useful for comparing rate levels over time.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil’s effective Selic rate | Annualized historical data",
+    "description": "View Brazil’s effective Selic rate by reference month, expressed as a percentage per year. See how the effective rate relates to the Copom target."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

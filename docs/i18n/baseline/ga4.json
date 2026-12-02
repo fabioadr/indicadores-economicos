@@ -1,0 +1,721 @@
+{
+  "days": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-11-30"
+        }
+      ],
+      "dimensions": [
+        "date"
+      ],
+      "metrics": [
+        "sessions"
+      ],
+      "dimension_filter": {
+        "filter": {
+          "field_name": "hostName",
+          "in_list_filter": {
+            "values": [
+              "indicadoreseconomicoshoje.com.br",
+              "www.indicadoreseconomicoshoje.com.br"
+            ],
+            "case_sensitive": false
+          }
+        }
+      },
+      "limit": 100
+    },
+    "response": {
+      "dimensions": [
+        "date"
+      ],
+      "metrics": [
+        "sessions"
+      ],
+      "rowCount": 56,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["20261103",70],
+        ["20261001",55],
+        ["20261002",44],
+        ["20261104",34],
+        ["20261110",34],
+        ["20261112",30],
+        ["20261117",28],
+        ["20261109",27],
+        ["20261029",23],
+        ["20261105",23],
+        ["20260930",22],
+        ["20261030",22],
+        ["20261005",21],
+        ["20261016",21],
+        ["20261026",21],
+        ["20261111",21],
+        ["20261118",20],
+        ["20261019",18],
+        ["20261008",17],
+        ["20261031",17],
+        ["20261113",17],
+        ["20261116",17],
+        ["20261106",16],
+        ["20261124",16],
+        ["20261020",15],
+        ["20261006",13],
+        ["20261007",13],
+        ["20261009",13],
+        ["20261013",13],
+        ["20261021",13],
+        ["20261102",13],
+        ["20261119",13],
+        ["20261123",13],
+        ["20261003",12],
+        ["20261121",12],
+        ["20261023",11],
+        ["20261028",10],
+        ["20261010",9],
+        ["20261022",9],
+        ["20261108",9],
+        ["20261014",8],
+        ["20261027",8],
+        ["20261107",8],
+        ["20261120",8],
+        ["20261015",7],
+        ["20261101",7],
+        ["20261114",6],
+        ["20261004",5],
+        ["20261115",5],
+        ["20261011",4],
+        ["20261017",3],
+        ["20261018",3],
+        ["20261024",3],
+        ["20261025",3],
+        ["20261122",3],
+        ["20261012",1]
+      ]
+    }
+  },
+  "total": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-24",
+          "name": "current"
+        },
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-10-27",
+          "name": "previous"
+        }
+      ],
+      "dimensions": [],
+      "metrics": [
+        "activeUsers",
+        "sessions",
+        "engagedSessions",
+        "screenPageViews"
+      ],
+      "dimension_filter": {
+        "filter": {
+          "field_name": "hostName",
+          "in_list_filter": {
+            "values": [
+              "indicadoreseconomicoshoje.com.br",
+              "www.indicadoreseconomicoshoje.com.br"
+            ],
+            "case_sensitive": false
+          }
+        }
+      },
+      "limit": 1000
+    },
+    "response": {
+      "dimensions": [
+        "dateRange"
+      ],
+      "metrics": [
+        "activeUsers",
+        "sessions",
+        "engagedSessions",
+        "screenPageViews"
+      ],
+      "rowCount": 2,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["current",463,520,230,591],
+        ["previous",335,385,223,421]
+      ]
+    }
+  },
+  "countries": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-24",
+          "name": "current"
+        },
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-10-27",
+          "name": "previous"
+        }
+      ],
+      "dimensions": [
+        "countryId"
+      ],
+      "metrics": [
+        "sessions",
+        "engagedSessions",
+        "screenPageViews"
+      ],
+      "dimension_filter": {
+        "filter": {
+          "field_name": "hostName",
+          "in_list_filter": {
+            "values": [
+              "indicadoreseconomicoshoje.com.br",
+              "www.indicadoreseconomicoshoje.com.br"
+            ],
+            "case_sensitive": false
+          }
+        }
+      },
+      "limit": 1000
+    },
+    "response": {
+      "dimensions": [
+        "countryId",
+        "dateRange"
+      ],
+      "metrics": [
+        "sessions",
+        "engagedSessions",
+        "screenPageViews"
+      ],
+      "rowCount": 25,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["BR","current",358,220,426],
+        ["BR","previous",312,204,341],
+        ["US","current",79,6,82],
+        ["US","previous",35,12,44],
+        ["CN","current",26,1,26],
+        ["SG","current",25,0,25],
+        ["CN","previous",23,1,23],
+        ["DE","current",7,1,7],
+        ["SE","current",6,0,6],
+        ["CZ","current",3,0,3],
+        ["ES","previous",3,0,2],
+        ["PL","current",3,0,3],
+        ["AT","current",2,0,2],
+        ["GB","previous",2,1,2],
+        ["IR","current",2,0,2],
+        ["IT","current",2,0,2],
+        ["(not set)","current",1,0,1],
+        ["(not set)","previous",1,0,1],
+        ["DK","previous",1,0,1],
+        ["FI","current",1,0,1],
+        ["FI","previous",1,0,1],
+        ["FR","previous",1,1,1],
+        ["ID","previous",1,1,1],
+        ["IE","previous",1,1,1],
+        ["IN","current",1,0,1],
+        ["JP","current",1,1,1],
+        ["KR","current",1,0,1],
+        ["NL","previous",1,1,1],
+        ["PT","current",1,1,1],
+        ["PT","previous",1,1,1],
+        ["SG","previous",1,0,1],
+        ["TW","current",1,0,1],
+        ["AT","previous",0,0,0],
+        ["CZ","previous",0,0,0],
+        ["DE","previous",0,0,0],
+        ["DK","current",0,0,0],
+        ["ES","current",0,0,0],
+        ["FR","current",0,0,0],
+        ["GB","current",0,0,0],
+        ["ID","current",0,0,0],
+        ["IE","current",0,0,0],
+        ["IN","previous",0,0,0],
+        ["IR","previous",0,0,0],
+        ["IT","previous",0,0,0],
+        ["JP","previous",0,0,0],
+        ["KR","previous",0,0,0],
+        ["NL","current",0,0,0],
+        ["PL","previous",0,0,0],
+        ["SE","previous",0,0,0],
+        ["TW","previous",0,0,0]
+      ]
+    }
+  },
+  "languages": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-24",
+          "name": "current"
+        },
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-10-27",
+          "name": "previous"
+        }
+      ],
+      "dimensions": [
+        "languageCode"
+      ],
+      "metrics": [
+        "sessions",
+        "engagedSessions",
+        "screenPageViews"
+      ],
+      "dimension_filter": {
+        "filter": {
+          "field_name": "hostName",
+          "in_list_filter": {
+            "values": [
+              "indicadoreseconomicoshoje.com.br",
+              "www.indicadoreseconomicoshoje.com.br"
+            ],
+            "case_sensitive": false
+          }
+        }
+      },
+      "limit": 1000
+    },
+    "response": {
+      "dimensions": [
+        "languageCode",
+        "dateRange"
+      ],
+      "metrics": [
+        "sessions",
+        "engagedSessions",
+        "screenPageViews"
+      ],
+      "rowCount": 7,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["pt-br","current",339,212,404],
+        ["pt-br","previous",299,193,325],
+        ["en-us","current",144,11,147],
+        ["en-us","previous",57,23,67],
+        ["zh-cn","current",23,1,23],
+        ["zh-cn","previous",20,1,20],
+        ["pt-pt","current",8,5,11],
+        ["pt-pt","previous",5,5,5],
+        ["en-us@posix","current",3,0,3],
+        ["pt","current",2,1,2],
+        ["pt","previous",2,1,3],
+        ["en-gb","current",1,0,1],
+        ["en-us@posix","previous",1,0,1],
+        ["en-gb","previous",0,0,0]
+      ]
+    }
+  },
+  "country-pages": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-24",
+          "name": "current"
+        },
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-10-27",
+          "name": "previous"
+        }
+      ],
+      "dimensions": [
+        "countryId",
+        "pagePath"
+      ],
+      "metrics": [
+        "screenPageViews"
+      ],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {
+              "filter": {
+                "field_name": "hostName",
+                "in_list_filter": {
+                  "values": [
+                    "indicadoreseconomicoshoje.com.br",
+                    "www.indicadoreseconomicoshoje.com.br"
+                  ],
+                  "case_sensitive": false
+                }
+              }
+            },
+            {
+              "filter": {
+                "field_name": "countryId",
+                "in_list_filter": {
+                  "values": [
+                    "US",
+                    "GB",
+                    "CA",
+                    "AU",
+                    "IE",
+                    "NZ",
+                    "ES",
+                    "MX",
+                    "AR",
+                    "CO",
+                    "CL",
+                    "PE",
+                    "UY",
+                    "PY",
+                    "BO",
+                    "EC",
+                    "VE"
+                  ],
+                  "case_sensitive": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      "limit": 1000
+    },
+    "response": {
+      "dimensions": [
+        "countryId",
+        "pagePath",
+        "dateRange"
+      ],
+      "metrics": [
+        "screenPageViews"
+      ],
+      "rowCount": 25,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["US","/","current",52],
+        ["US","/","previous",16],
+        ["US","/selic/","previous",9],
+        ["US","/cdi/","current",6],
+        ["US","/construcao-civil/","previous",5],
+        ["US","/correcao-monetaria/","previous",5],
+        ["US","/selic/","current",5],
+        ["US","/cdi/","previous",2],
+        ["US","/inpc/","current",2],
+        ["US","/selic","current",2],
+        ["US","/selic-acumulada/","current",2],
+        ["US","/selic-acumulada/","previous",2],
+        ["US","/tr/","previous",2],
+        ["ES","/calendario/","previous",1],
+        ["ES","/selic/","previous",1],
+        ["GB","/","previous",1],
+        ["GB","/ivg-r/","previous",1],
+        ["IE","/selic-acumulada/","previous",1],
+        ["US","/calendario/","current",1],
+        ["US","/calendario/","previous",1],
+        ["US","/comparar/construcao-civil/","current",1],
+        ["US","/comparar/indices-fgv/","current",1],
+        ["US","/comparar/inflacao-oficial/","current",1],
+        ["US","/comparar/poupanca-e-credito-imobiliario/","current",1],
+        ["US","/comparar/precos-e-custo-imobiliario/","current",1],
+        ["US","/construcao-civil/","current",1],
+        ["US","/correcao-monetaria/","current",1],
+        ["US","/igp-di/","current",1],
+        ["US","/ipca-15/","current",1],
+        ["US","/ipca/","current",1],
+        ["US","/ipca/","previous",1],
+        ["US","/juros/","current",1],
+        ["US","/poupanca-rentabilidade/","current",1],
+        ["US","/poupanca-rentabilidade/","previous",1],
+        ["ES","/calendario/","current",0],
+        ["ES","/selic/","current",0],
+        ["GB","/","current",0],
+        ["GB","/ivg-r/","current",0],
+        ["IE","/selic-acumulada/","current",0],
+        ["US","/comparar/construcao-civil/","previous",0],
+        ["US","/comparar/indices-fgv/","previous",0],
+        ["US","/comparar/inflacao-oficial/","previous",0],
+        ["US","/comparar/poupanca-e-credito-imobiliario/","previous",0],
+        ["US","/comparar/precos-e-custo-imobiliario/","previous",0],
+        ["US","/igp-di/","previous",0],
+        ["US","/inpc/","previous",0],
+        ["US","/ipca-15/","previous",0],
+        ["US","/juros/","previous",0],
+        ["US","/selic","previous",0],
+        ["US","/tr/","current",0]
+      ]
+    }
+  },
+  "language-pages": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-24",
+          "name": "current"
+        },
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-10-27",
+          "name": "previous"
+        }
+      ],
+      "dimensions": [
+        "languageCode",
+        "pagePath"
+      ],
+      "metrics": [
+        "screenPageViews"
+      ],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {
+              "filter": {
+                "field_name": "hostName",
+                "in_list_filter": {
+                  "values": [
+                    "indicadoreseconomicoshoje.com.br",
+                    "www.indicadoreseconomicoshoje.com.br"
+                  ],
+                  "case_sensitive": false
+                }
+              }
+            },
+            {
+              "filter": {
+                "field_name": "languageCode",
+                "string_filter": {
+                  "value": "^(en|es)([-_].*)?$",
+                  "match_type": 5,
+                  "case_sensitive": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      "limit": 1000
+    },
+    "response": {
+      "dimensions": [
+        "languageCode",
+        "pagePath",
+        "dateRange"
+      ],
+      "metrics": [
+        "screenPageViews"
+      ],
+      "rowCount": 28,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["en-us","/","current",85],
+        ["en-us","/","previous",25],
+        ["en-us","/selic-acumulada/","current",15],
+        ["en-us","/selic/","previous",10],
+        ["en-us","/cdi/","current",8],
+        ["en-us","/selic/","current",8],
+        ["en-us","/cdi/","previous",6],
+        ["en-us","/inpc/","current",6],
+        ["en-us","/construcao-civil/","previous",5],
+        ["en-us","/correcao-monetaria/","previous",5],
+        ["en-us","/selic-acumulada/","previous",5],
+        ["en-us","/igp-di/","current",3],
+        ["en-us","/ipca-15/","current",3],
+        ["en-us","/ipca/","current",3],
+        ["en-us","/tr/","previous",3],
+        ["en-us","/calendario/","current",2],
+        ["en-us","/calendario/","previous",2],
+        ["en-us","/poupanca-rentabilidade/","current",2],
+        ["en-us","/selic","current",2],
+        ["en-us@posix","/","current",2],
+        ["en-gb","/cdi/","current",1],
+        ["en-us","/comparar/construcao-civil/","current",1],
+        ["en-us","/comparar/indices-fgv/","current",1],
+        ["en-us","/comparar/inflacao-oficial/","current",1],
+        ["en-us","/comparar/inflacao-oficial/","previous",1],
+        ["en-us","/comparar/poupanca-e-credito-imobiliario","previous",1],
+        ["en-us","/comparar/poupanca-e-credito-imobiliario/","current",1],
+        ["en-us","/comparar/precos-e-custo-imobiliario/","current",1],
+        ["en-us","/construcao-civil/","current",1],
+        ["en-us","/correcao-monetaria/","current",1],
+        ["en-us","/igp-m/","previous",1],
+        ["en-us","/inflacao/","current",1],
+        ["en-us","/inpc/","previous",1],
+        ["en-us","/ipca/","previous",1],
+        ["en-us","/ivg-r/","previous",1],
+        ["en-us","/juros/","current",1],
+        ["en-us","/mercado-imobiliario/","current",1],
+        ["en-us@posix","/","previous",1],
+        ["en-us@posix","/poupanca-saldo/","current",1],
+        ["en-gb","/cdi/","previous",0],
+        ["en-us","/comparar/construcao-civil/","previous",0],
+        ["en-us","/comparar/indices-fgv/","previous",0],
+        ["en-us","/comparar/poupanca-e-credito-imobiliario","current",0],
+        ["en-us","/comparar/poupanca-e-credito-imobiliario/","previous",0],
+        ["en-us","/comparar/precos-e-custo-imobiliario/","previous",0],
+        ["en-us","/igp-di/","previous",0],
+        ["en-us","/igp-m/","current",0],
+        ["en-us","/inflacao/","previous",0],
+        ["en-us","/ipca-15/","previous",0],
+        ["en-us","/ivg-r/","current",0],
+        ["en-us","/juros/","previous",0],
+        ["en-us","/mercado-imobiliario/","previous",0],
+        ["en-us","/poupanca-rentabilidade/","previous",0],
+        ["en-us","/selic","previous",0],
+        ["en-us","/tr/","current",0],
+        ["en-us@posix","/poupanca-saldo/","previous",0]
+      ]
+    }
+  },
+  "country-channel": {
+    "request": {
+      "property_id": 257513458,
+      "date_ranges": [
+        {
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-24",
+          "name": "current"
+        },
+        {
+          "start_date": "2026-09-30",
+          "end_date": "2026-10-27",
+          "name": "previous"
+        }
+      ],
+      "dimensions": [
+        "countryId",
+        "sessionDefaultChannelGroup"
+      ],
+      "metrics": [
+        "sessions"
+      ],
+      "dimension_filter": {
+        "and_group": {
+          "expressions": [
+            {
+              "filter": {
+                "field_name": "hostName",
+                "in_list_filter": {
+                  "values": [
+                    "indicadoreseconomicoshoje.com.br",
+                    "www.indicadoreseconomicoshoje.com.br"
+                  ],
+                  "case_sensitive": false
+                }
+              }
+            },
+            {
+              "filter": {
+                "field_name": "countryId",
+                "in_list_filter": {
+                  "values": [
+                    "US",
+                    "GB",
+                    "CA",
+                    "AU",
+                    "IE",
+                    "NZ",
+                    "ES",
+                    "MX",
+                    "AR",
+                    "CO",
+                    "CL",
+                    "PE",
+                    "UY",
+                    "PY",
+                    "BO",
+                    "EC",
+                    "VE"
+                  ],
+                  "case_sensitive": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      "limit": 1000
+    },
+    "response": {
+      "dimensions": [
+        "countryId",
+        "sessionDefaultChannelGroup",
+        "dateRange"
+      ],
+      "metrics": [
+        "sessions"
+      ],
+      "rowCount": 7,
+      "metadata": {
+        "currency_code": "BRL",
+        "time_zone": "America/Sao_Paulo",
+        "data_loss_from_other_row": false,
+        "sampling_metadatas": [],
+        "data_truncation_reasons": []
+      },
+      "rows": [
+        ["US","Direct","current",77],
+        ["US","Direct","previous",33],
+        ["ES","Organic Search","previous",2],
+        ["US","Organic Search","current",2],
+        ["US","Organic Search","previous",2],
+        ["ES","Direct","previous",1],
+        ["GB","Direct","previous",1],
+        ["GB","Organic Search","previous",1],
+        ["IE","Direct","previous",1],
+        ["ES","Direct","current",0],
+        ["ES","Organic Search","current",0],
+        ["GB","Direct","current",0],
+        ["GB","Organic Search","current",0],
+        ["IE","Direct","current",0]
+      ]
+    }
+  }
+}

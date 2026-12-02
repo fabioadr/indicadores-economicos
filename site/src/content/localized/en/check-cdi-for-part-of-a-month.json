@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-conferir-o-cdi-de-uma-aplicacao-que-comecou-no-meio-do-mes",
+  "locale": "en",
+  "path": "/en/guides/check-cdi-for-part-of-a-month/",
+  "originalPath": "/artigos/como-conferir-o-cdi-de-uma-aplicacao-que-comecou-no-meio-do-mes/",
+  "title": "How to check CDI interest for part of a month",
+  "body": "Use the CDI rates for the business days on which your investment earned interest. If it began partway through the month, the full-month CDI includes days before your investment started. Check your statement for the dates, then check the product terms for the percentage of CDI and the rules for which days count.\n\nSuppose a BRL 5,000 investment earns 100% of CDI over five eligible business days, with an illustrative daily CDI rate of 0.04% on each day. Multiply BRL 5,000 by 1.0004 raised to the fifth power. The hypothetical gross balance is BRL 5,010.01, rounded to cents.\n\nWhen checking a real statement, reproduce the gross amount first. Then check for taxes, fees or other entries the institution lists. Banco Central do Brasil’s calculator accepts the start date, end date and percentage of CDI. Enter the dates in day/month/year order and keep the inputs with your statement so you can tell whether the difference comes from the dates or from charges.\n\n[BCB’s CDI calculator (in Portuguese)](https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormCorrecaoValores.do?aba=5&method=exibirFormCorrecaoValores) · [Monthly DI rate (CDI)](/en/cdi/)",
+  "meta": {
+    "title": "How to check CDI interest for part of a month",
+    "description": "Check interest on a Brazilian investment that starts mid-month using the eligible business days, the agreed percentage of CDI and the BCB calculator."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

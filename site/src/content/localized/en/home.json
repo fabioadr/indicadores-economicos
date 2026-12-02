@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "home",
+  "locale": "en",
+  "path": "/en/",
+  "originalPath": "/",
+  "title": "Brazilian economic indicators",
+  "body": "Find historical data on Brazil’s consumer prices and interest rates. The tables use data published by Banco Central do Brasil (BCB), including the price index compiled by the Brazilian Institute of Geography and Statistics (IBGE).\n\n- [Inflation](/en/inflation/) — Follow the [IPCA](/en/ipca/), Brazil’s headline consumer price index, and see how prices changed over the month and over 12 months.\n- [Interest rates](/en/interest-rates/) — Look up the annualized [effective Selic rate](/en/selic/) and the [monthly DI rate (CDI)](/en/cdi/), a benchmark for Brazilian fixed-income investments.",
+  "meta": {
+    "title": "Brazilian economic indicators | IPCA, Selic and CDI",
+    "description": "Explore Brazil’s inflation and interest rates. Find historical tables and explanations for the IPCA consumer price index, the effective Selic rate and monthly CDI."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

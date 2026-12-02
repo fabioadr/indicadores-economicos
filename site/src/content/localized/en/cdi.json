@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "CDI",
+  "locale": "en",
+  "path": "/en/cdi/",
+  "originalPath": "/cdi/",
+  "name": "CDI - Monthly DI rate",
+  "shortDescription": "The DI rate, commonly called the CDI rate, is Brazil’s overnight interbank deposit benchmark. This table shows the rate compounded over each reference month.",
+  "longDescription": "## What the DI rate measures\n\nCDI is the Portuguese abbreviation for interbank deposit certificate. B3 calculates and publishes the overnight DI rate using eligible fixed-rate interbank deposits. Its methodology uses the daily effective Selic rate when eligible trades fall short of the criteria for volume or number of transactions. [B3 DI rate methodology](https://www.b3.com.br/en_us/market-data-and-indices/indices/indices-de-segmentos-e-setoriais/di/di-rate-calculation-criteria/)\n\n## How to read the table\n\nThe values come from [SGS series 4391](https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?hdOidSeriesSelecionadas=4391&method=consultarGraficoPorId) from Banco Central do Brasil. Each value is expressed as the **percentage accumulated during the reference month**. The year-to-date and 12-month figures compound the monthly rates over their respective periods.\n\nBrazilian fixed-income products such as bank deposit certificates (CDBs) may quote their interest as a percentage of CDI. The terms of the product specify how it applies the benchmark.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil’s monthly CDI | DI rate historical data",
+    "description": "Find Brazil’s monthly CDI and historical rates. Learn how the DI benchmark is linked to overnight interbank deposits and used in fixed income."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

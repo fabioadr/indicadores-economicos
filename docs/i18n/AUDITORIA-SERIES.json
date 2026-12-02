@@ -1,0 +1,46 @@
+{
+  "series": [
+    {
+      "code": "IPCA",
+      "series_id": 433,
+      "configured_start": "1980-01-01",
+      "first_stored_date": "1986-01-01",
+      "latest_reference_date": "2026-10-01",
+      "latest_collected_at": "2026-11-12 20:00:04",
+      "points": 490,
+      "json_matches_database": true,
+      "recent_snapshots_collected_before_close": []
+    },
+    {
+      "code": "SELIC",
+      "series_id": 4189,
+      "configured_start": "1986-06-01",
+      "first_stored_date": "1986-08-01",
+      "latest_reference_date": "2026-11-01",
+      "latest_collected_at": "2026-11-05 23:52:13",
+      "points": 484,
+      "json_matches_database": true,
+      "recent_snapshots_collected_before_close": [
+        "2026-09-01",
+        "2026-10-01",
+        "2026-11-01"
+      ]
+    },
+    {
+      "code": "CDI",
+      "series_id": 4391,
+      "configured_start": "1986-08-01",
+      "first_stored_date": "1986-08-01",
+      "latest_reference_date": "2026-11-01",
+      "latest_collected_at": "2026-11-24 12:00:03",
+      "points": 484,
+      "json_matches_database": true,
+      "recent_snapshots_collected_before_close": [
+        "2026-09-01",
+        "2026-10-01",
+        "2026-11-01"
+      ]
+    }
+  ],
+  "interpretation": "Pre-close collection timestamps require official verification; they do not prove an incorrect value."
+}

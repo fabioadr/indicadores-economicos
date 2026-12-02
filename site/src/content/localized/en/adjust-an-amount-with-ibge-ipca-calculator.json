@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-atualizar-um-valor-antigo-pelo-ipca-na-calculadora-do-ibge",
+  "locale": "en",
+  "path": "/en/guides/adjust-an-amount-with-ibge-ipca-calculator/",
+  "originalPath": "/artigos/como-atualizar-um-valor-antigo-pelo-ipca-na-calculadora-do-ibge/",
+  "title": "How to adjust an amount for inflation with IBGE’s IPCA calculator",
+  "body": "Enter the original amount, the first month of the adjustment and the last month in IBGE’s IPCA calculator. Enter the dates as month/year. The calculator covers the period from the first day of the starting month to the last day of the ending month, so it includes inflation in both months.\n\nSuppose you want to adjust BRL 500 for two hypothetical months in which prices rose by 1% and 2%. Multiply BRL 500 by 1.01 to get BRL 505, then multiply by 1.02 to get BRL 515.10. If your BRL 500 is already in prices at the end of the first month, enter the second month as the start and end. Only the factor of 1.02 then applies, giving BRL 510.\n\nRecord the months you used when sharing the result, especially if you are comparing budgets from different dates. The calculation estimates how much money would buy the same basket of goods and services tracked by the IPCA. The price of an individual item may have changed at a different rate.\n\n[IBGE’s calculator and methodology (in Portuguese)](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-ipca.html) · [IPCA historical data](/en/ipca/)",
+  "meta": {
+    "title": "How to adjust an amount with IBGE’s IPCA calculator",
+    "description": "Adjust an old amount for Brazilian inflation with IBGE’s IPCA calculator. See how the choice of starting and ending months affects the result."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

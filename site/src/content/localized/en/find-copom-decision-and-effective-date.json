@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "onde-conferir-a-decisao-do-copom-e-a-partir-de-quando-ela-vale",
+  "locale": "en",
+  "path": "/en/guides/find-copom-decision-and-effective-date/",
+  "originalPath": "/artigos/onde-conferir-a-decisao-do-copom-e-a-partir-de-quando-ela-vale/",
+  "title": "Where to find a Copom decision and its effective date",
+  "body": "To find the Selic target that applied on a particular day, open Banco Central do Brasil’s history of interest rate decisions. In the ‘Validity period’ column, find the date range that includes your date. That row shows the annual Selic target set by Brazil’s Monetary Policy Committee (Copom).\n\nAt its 281st meeting, Copom announced its decision on September 16, 2026. The [official notice (in Portuguese)](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=45963&tipo=Comunicado) says the new target took effect on September 17. For September 16, look at the previous row. A news report published on the day of a decision may quote a target that takes effect the following day.\n\nRead the [Copom statement](https://www.bcb.gov.br/en/monetarypolicy/copomstatements/cronologicos) for the decision and the minutes for the committee’s discussion and assessment of risks. For the rate based on overnight market transactions, see the [annualized effective Selic rate by month](/en/selic/).\n\n[BCB history of interest rate decisions](https://www.bcb.gov.br/en/monetarypolicy/interestrates) · [BCB history in Portuguese](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros) · [Minutes of the 281st meeting](https://aprendervalor.bcb.gov.br/content/copom/copomminutes/Ata_281_final.pdf)",
+  "meta": {
+    "title": "How to find a Copom decision and its effective date",
+    "description": "Use Banco Central do Brasil’s decision history to check which Selic target applied on a given day and when Copom’s decision took effect."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

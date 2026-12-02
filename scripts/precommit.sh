@@ -40,7 +40,7 @@ node site/tests/localized-content.test.mjs
 node site/tests/localized-publication.test.mjs
 node site/tests/localized-routes.test.mjs
 node site/tests/i18n-components.test.mjs
-.venv/bin/pytest scripts/tests/test_validate_i18n.py -q
+.venv/bin/pytest scripts/tests/test_validate_i18n.py scripts/tests/test_i18n_series_audit.py -q
 
 step "site build"
 if (cd site && pnpm build >/tmp/astro-build.log 2>&1); then

@@ -202,3 +202,29 @@ Próximo lote: atualizar e registrar o baseline da etapa 0, preparar glossário 
 do piloto em inglês para revisão humana. Os PNGs portugueses não serão usados como tradução;
 os templates mostram indisponibilidade até receberem gráficos localizados. A publicação
 editorial continua condicionada à revisão e aos critérios do piloto, não ao término dos testes.
+
+## Implementação — sexto lote (2026-12-02)
+
+- Baseline recente com duas janelas de 28 dias, filtros e agregados GA4/GSC arquivados em
+  `BASELINE.md` e `baseline/`. O corte conservador é 24/11, última linha de sessões no GA4;
+  isso não prova falha ou ausência de atividade depois da data. O GSC usa dados finais.
+- Glossário EN candidato com fontes primárias e distinções entre IPCA, Selic efetiva
+  anualizada (4189), meta Selic (432) e CDI mensal (4391), em `GLOSSARIO-EN.md`.
+- Nove textos candidatos em `site/src/content/localized/en/`: inicial, duas categorias,
+  três indicadores e três guias. Todos permanecem `draft`; o manifesto continua vazio.
+  A ficha `REVISAO-PILOTO-EN.md` identifica URLs, fontes, responsáveis a designar e pendências.
+- Os guias foram escolhidos por perguntas observadas nas páginas dos indicadores. São
+  novos no acervo e posteriores à janela; não têm desempenho próprio demonstrado no baseline.
+- `scripts/i18n_series_audit.py` confere datas, cobertura e igualdade de valores SQLite/JSON
+  em leitura. Snapshot em `AUDITORIA-SERIES.json`; testes integrados ao pré-commit.
+
+A auditoria confirma a igualdade local dos valores, mas identifica observações recentes
+Selic/CDI coletadas antes do fechamento. Isso requer confronto com a fonte oficial, sem
+provar isoladamente valor incorreto. O código incremental inicia depois do último mês
+armazenado e não revisita esse mês para revisões. A cobertura local do IPCA começa em 1986,
+diferente da data inicial configurada. Nenhum dado, configuração operacional ou tracking
+foi alterado neste lote.
+
+Antes do piloto: resolver o risco de parciais/revisões da coleta, confirmar fechamentos e
+acumulados, preparar ativos/preview, conferir metadados e obter revisão econômica e de inglês
+com nomes e datas reais. A revisão humana e a habilitação pública continuam pendentes.
