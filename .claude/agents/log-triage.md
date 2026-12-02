@@ -49,7 +49,7 @@ Opcional: código de indicador (ex: "IPCA"), janela de horas (default 24), ou na
    - `mountpoint -q /mnt/wsl/dev && echo mounted`
    - `.venv/bin/python -c "import dotenv, httpx, telegram" && echo venv-ok`
    - `systemctl --user is-active indicadores-bot`
-   - `journalctl --user -u indicadores-bot -n 40 --no-pager | grep -E 'ERROR|Traceback|Error' | tail -10`
+   - Não imprima journal bruto: mensagens podem conter tokens em URLs. Prefira logs do banco.
 
 ## Saída esperada
 

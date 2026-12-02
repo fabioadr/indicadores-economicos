@@ -12,6 +12,7 @@ import respx
 
 from pipeline.connectors.bcb import BCB_BASE_URL
 from pipeline.core import scheduler
+from pipeline.db import connection
 from pipeline.db.connection import (
     Indicator,
     apply_pending_migrations,
@@ -156,6 +157,17 @@ def test_should_collect_monthly_retries_until_value_arrives(db_conn):
     )
 
 
+@pytest.mark.parametrize("code", ["CDI", "SELIC", "SELICAC"])
+def test_revisable_monthly_rates_collect_on_first_local_day_after_close(db_conn, code):
+    indicator = get_indicator_by_code(db_conn, code)
+    indicator.last_collected_at = "2026-11-30T23:00:00Z"
+    before_close = datetime(2026, 12, 1, 2, tzinfo=UTC)
+    after_close = datetime(2026, 12, 1, 10, tzinfo=UTC)
+
+    assert not scheduler.should_collect(indicator, conn=db_conn, now=before_close)
+    assert scheduler.should_collect(indicator, conn=db_conn, now=after_close)
+
+
 # ---------------------------------------------------------------------------
 # collect_single / backfill_indicator / run_all
 # ---------------------------------------------------------------------------
@@ -230,12 +242,101 @@ def test_collect_single_idempotent_second_run(db_conn):
     assert first.added == 1
 
     # Segunda execução: get_last_value_date avança o `since`, e o BCB devolve nada novo.
-    respx.get(SERIES_URL).mock(return_value=httpx.Response(200, json=[]))
+    route = respx.get(SERIES_URL).mock(return_value=httpx.Response(200, json=[]))
     refreshed = get_indicator_by_code(db_conn, "X1")
     second = scheduler.collect_single(db_conn, refreshed, triggered_by="cli")
     assert second.added == 0
     assert second.updated == 0
     assert second.ok
+    assert route.calls.last.request.url.params["dataInicial"] == "01/02/2024"
+
+
+@pytest.mark.parametrize(("code", "series_id"), [("CDI", 4391), ("SELIC", 4189), ("SELICAC", 4390)])
+@respx.mock
+def test_collect_single_revises_recent_months_and_skips_unchanged_points(
+    db_conn, monkeypatch, code, series_id
+):
+    class DecemberDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 2, 10, tzinfo=UTC).astimezone(tz)
+
+    monkeypatch.setattr(scheduler, "datetime", DecemberDatetime)
+    monkeypatch.setattr(connection, "_utc_now_iso", lambda: "2026-12-02T10:00:00Z")
+    indicator = get_indicator_by_code(db_conn, code)
+    url = BCB_BASE_URL.format(series_id=series_id)
+    initial_payload = [
+        {"data": "01/12/2024", "valor": "0.80"},
+        {"data": "01/10/2026", "valor": "0.82"},
+        {"data": "01/11/2026", "valor": "0.52"},
+    ]
+    respx.get(url).mock(return_value=httpx.Response(200, json=initial_payload))
+    first = scheduler.collect_single(db_conn, indicator)
+    assert (first.added, first.updated) == (3, 0)
+    initial_values = list_values(db_conn, indicator.id)
+
+    revised_payload = [
+        initial_payload[0],
+        {"data": "01/10/2026", "valor": "1.01"},
+        {"data": "01/11/2026", "valor": "1.12"},
+        {"data": "01/12/2026", "valor": "0.20"},
+    ]
+    route = respx.get(url).mock(return_value=httpx.Response(200, json=revised_payload))
+    second = scheduler.collect_single(db_conn, indicator)
+    assert (second.added, second.updated) == (1, 2)
+    assert route.calls.last.request.url.params["dataInicial"] == "01/12/2024"
+    values = list_values(db_conn, indicator.id)
+    assert [(value.reference_date, value.value) for value in values] == [
+        (date(2024, 12, 1), 0.80),
+        (date(2026, 10, 1), 1.01),
+        (date(2026, 11, 1), 1.12),
+        (date(2026, 12, 1), 0.20),
+    ]
+    assert [value.id for value in values[:3]] == [value.id for value in initial_values]
+    if code != "SELIC":
+        assert values[2].ytd == pytest.approx((1.0101 * 1.0112 - 1) * 100)
+
+    last_collected = get_indicator_by_code(db_conn, code).last_collected_at
+    monkeypatch.setattr(connection, "_utc_now_iso", lambda: "2026-12-03T10:00:00Z")
+    third = scheduler.collect_single(db_conn, indicator)
+    assert third.ok and (third.added, third.updated) == (0, 0)
+    assert list_values(db_conn, indicator.id) == values
+    assert get_indicator_by_code(db_conn, code).last_collected_at == last_collected
+    indicator = get_indicator_by_code(db_conn, code)
+    assert not scheduler.should_collect(
+        indicator, conn=db_conn, now=datetime(2026, 12, 3, 11, tzinfo=UTC)
+    )
+    assert scheduler.should_collect(
+        indicator, conn=db_conn, now=datetime(2026, 12, 4, 11, tzinfo=UTC)
+    )
+
+
+@respx.mock
+def test_collect_single_can_retry_revision_after_aggregation_failure(db_conn, monkeypatch):
+    indicator = get_indicator_by_code(db_conn, "CDI")
+    url = BCB_BASE_URL.format(series_id=4391)
+    initial_payload = [{"data": "01/11/2026", "valor": "0.52"}]
+    respx.get(url).mock(return_value=httpx.Response(200, json=initial_payload))
+    assert scheduler.collect_single(db_conn, indicator).ok
+    initial_values = list_values(db_conn, indicator.id)
+    last_collected = get_indicator_by_code(db_conn, "CDI").last_collected_at
+
+    revised_payload = [{"data": "01/11/2026", "valor": "1.12"}]
+    respx.get(url).mock(return_value=httpx.Response(200, json=revised_payload))
+
+    def fail_aggregation(_conn, _indicator_id):
+        raise RuntimeError("aggregation failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(scheduler, "recompute_aggregations", fail_aggregation)
+        patch.setattr("pipeline.bot.notifications.send_collect_error", lambda *_: None)
+        assert not scheduler.collect_single(db_conn, indicator).ok
+
+    assert list_values(db_conn, indicator.id) == initial_values
+    assert get_indicator_by_code(db_conn, "CDI").last_collected_at == last_collected
+    retried = scheduler.collect_single(db_conn, indicator)
+    assert retried.ok and (retried.added, retried.updated) == (0, 1)
+    assert list_values(db_conn, indicator.id)[0].value == 1.12
 
 
 @respx.mock

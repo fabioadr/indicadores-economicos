@@ -12,6 +12,7 @@ import logging
 import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
+from zoneinfo import ZoneInfo
 
 from dateutil.relativedelta import relativedelta
 
@@ -30,6 +31,9 @@ from pipeline.db.connection import (
 )
 
 logger = logging.getLogger(__name__)
+SP_TZ = ZoneInfo("America/Sao_Paulo")
+MONTHLY_ACCUMULATED_RATES = frozenset({"CDI", "SELIC", "SELICAC"})
+REVISION_LOOKBACK_MONTHS = 24
 
 
 @dataclass
@@ -66,6 +70,29 @@ def _has_value_for_month(
     return row is not None
 
 
+def _can_revise_monthly_accumulation(indicator: Indicator) -> bool:
+    return (
+        indicator.frequency == "monthly"
+        and indicator.connector_type == "bcb_sgs"
+        and indicator.code in MONTHLY_ACCUMULATED_RATES
+    )
+
+
+def _has_successful_collection_today(
+    conn: sqlite3.Connection, indicator_id: str, now: datetime
+) -> bool:
+    local_midnight = now.astimezone(SP_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
+    return fetch_one(
+        conn,
+        """
+        SELECT 1 FROM collection_logs
+         WHERE indicator_id = ? AND status = 'success' AND started_at >= ?
+         LIMIT 1
+        """,
+        (indicator_id, local_midnight.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")),
+    ) is not None
+
+
 def should_collect(
     indicator: Indicator,
     *,
@@ -74,18 +101,25 @@ def should_collect(
 ) -> bool:
     """Replica a regra documentada em docs/fase-01/05-pipeline.md.
 
-    `conn` só é necessário para indicadores `monthly` (consulta valor do mês
-    anterior). Para `daily`/`biweekly` o argumento é ignorado.
+    `conn` permite consultar o valor do mês anterior e as recoletas de hoje.
+    Para `daily`/`biweekly` o argumento é ignorado.
     """
     now = now or datetime.now(tz=UTC)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=UTC)
+    revisable_monthly = _can_revise_monthly_accumulation(indicator)
+    if (
+        revisable_monthly
+        and conn is not None
+        and _has_successful_collection_today(conn, indicator.id, now)
+    ):
+        return False
     if indicator.last_collected_at is None:
         return True
 
     last = _parse_iso_datetime(indicator.last_collected_at)
     if last.tzinfo is None:
         last = last.replace(tzinfo=UTC)
-    if now.tzinfo is None:
-        now = now.replace(tzinfo=UTC)
     elapsed_hours = (now - last).total_seconds() / 3600
 
     freq = indicator.frequency
@@ -94,6 +128,9 @@ def should_collect(
     if freq == "biweekly":
         return elapsed_hours >= 24 * 14
     if freq == "monthly":
+        if revisable_monthly:
+            # BCB publishes partial accumulations before the month closes.
+            return last.astimezone(SP_TZ).date() < now.astimezone(SP_TZ).date()
         if elapsed_hours < 24:
             return False
         if conn is None:
@@ -111,6 +148,11 @@ def _next_since(
     last = get_last_value_date(conn, indicator.id)
     if last is None:
         return None
+    if _can_revise_monthly_accumulation(indicator):
+        current_month = datetime.now(tz=SP_TZ).date().replace(day=1)
+        lookback_start = current_month - relativedelta(months=REVISION_LOOKBACK_MONTHS)
+        # Include the last observed month even when a long outage predates the window.
+        return max(indicator.inception_date, min(last.replace(day=1), lookback_start))
     return last + relativedelta(months=1)
 
 
@@ -120,6 +162,7 @@ def _run_collection(
     triggered_by: str,
     *,
     since: date | None,
+    skip_unchanged: bool = False,
 ) -> CollectResult:
     log_id = start_collection_log(conn, indicator.id, triggered_by)
     try:
@@ -129,24 +172,28 @@ def _run_collection(
 
         added = 0
         updated = 0
-        for point in points:
-            existed = upsert_value(conn, indicator.id, point)
-            if existed:
-                updated += 1
-            else:
-                added += 1
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+            for point in points:
+                existed = upsert_value(conn, indicator.id, point, skip_unchanged=skip_unchanged)
+                if existed is None:
+                    continue
+                if existed:
+                    updated += 1
+                else:
+                    added += 1
 
-        if added or updated:
-            recompute_aggregations(conn, indicator.id)
-            update_indicator_last_collected_at(
-                conn,
-                indicator.id,
-                datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            if added or updated:
+                recompute_aggregations(conn, indicator.id)
+                update_indicator_last_collected_at(
+                    conn,
+                    indicator.id,
+                    datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                )
+
+            finish_collection_log(
+                conn, log_id, status="success", added=added, updated=updated
             )
-
-        finish_collection_log(
-            conn, log_id, status="success", added=added, updated=updated
-        )
         logger.info(
             "collect %s ok: added=%d updated=%d (since=%s)",
             indicator.code,
@@ -178,7 +225,11 @@ def collect_single(
     triggered_by: str = "cli",
 ) -> CollectResult:
     return _run_collection(
-        conn, indicator, triggered_by, since=_next_since(conn, indicator)
+        conn,
+        indicator,
+        triggered_by,
+        since=_next_since(conn, indicator),
+        skip_unchanged=_can_revise_monthly_accumulation(indicator),
     )
 
 

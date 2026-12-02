@@ -27,3 +27,12 @@ Preparado em 2 de dezembro de 2026. Os nove textos estão em `draft`. A seleçã
 - [ ] Conferir o HTML em preview isolada. Pontos de atenção incluem o rótulo `today` num dado com mês de referência, a diferença entre frequência mensal e unidade anual na Selic, os campos de acumulado sem valor nesse indicador e os rótulos de data estimada. Os templates do piloto exibem mensagem de indisponibilidade dos gráficos em inglês. Conferir a apresentação e eventuais ativos localizados antes de habilitar o lote. [Critérios do piloto](PLANO.md#critérios-do-piloto).
 - [ ] Validar links, metadados e dados estruturados das nove páginas. No lote de habilitação, conferir o canonical próprio, alternates recíprocos, `x-default` para o original PT e sitemap. Os links internos escritos em Markdown usam os caminhos explícitos candidatos e dependem dos respectivos destinos habilitados. [Fluxo de habilitação](CONTEUDO.md#habilitação-controlada).
 - [ ] Registrar os responsáveis pela revisão econômica e de inglês, ainda a designar. Após leitura e aprovação humana dos textos, registrar `review.by` e `review.date` em cada arquivo com `review.status` igual a `reviewed`. [Registro da revisão](CONTEUDO.md#revisão-e-build).
+
+## Comparação oficial — 02/12/2026
+
+Consulta somente de leitura ao SGS para dezembro/2024 a novembro/2026 identificou três
+valores divergentes na Selic (junho, agosto e setembro/2026) e oito no CDI (abril a
+novembro/2026). Para novembro, CDI acumulado local/oficial: ano 11,29%/12,77%,
+12 meses 12,65%/14,14% e 24 meses 28,42%/30,13%. A correção dos dados e a validação
+após recoleta continuam necessárias antes do piloto. Fontes: [SGS 4189](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4189/dados?formato=json&dataInicial=01/12/2024)
+e [SGS 4391](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4391/dados?formato=json&dataInicial=01/12/2024).

@@ -10,6 +10,7 @@ from __future__ import annotations
 import sqlite3
 import uuid
 from collections.abc import Iterable
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -77,40 +78,35 @@ def upsert_value(
     conn: sqlite3.Connection,
     indicator_id: str,
     point: RawDataPoint,
-) -> bool:
+    *,
+    skip_unchanged: bool = False,
+) -> bool | None:
     """Insert or update a value for `(indicator_id, reference_date)`.
 
-    Returns True when a row already existed (i.e. the call was an update),
-    False when a new row was inserted.
+    Returns True for an update, False for an insert, and None when an
+    identical row was skipped.
     """
-    ref = point.reference_date.isoformat()
-    existing = fetch_one(
-        conn,
-        "SELECT id FROM indicator_values WHERE indicator_id = ? AND reference_date = ?",
-        (indicator_id, ref),
-    )
-    with conn:
-        if existing is None:
-            conn.execute(
-                """
-                INSERT INTO indicator_values (
-                    id, indicator_id, reference_date, value, raw_value
-                ) VALUES (?, ?, ?, ?, ?)
-                """,
-                (str(uuid.uuid4()), indicator_id, ref, point.value, point.raw_value),
-            )
-            return False
-        conn.execute(
+    new_id = str(uuid.uuid4())
+    with nullcontext() if conn.in_transaction else conn:
+        row = conn.execute(
             """
-            UPDATE indicator_values
-               SET value        = ?,
-                   raw_value    = ?,
+            INSERT INTO indicator_values (id, indicator_id, reference_date, value, raw_value)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT (indicator_id, reference_date) DO UPDATE
+               SET value        = excluded.value,
+                   raw_value    = excluded.raw_value,
                    collected_at = datetime('now')
-             WHERE id = ?
+             WHERE NOT ?
+                OR indicator_values.value IS NOT excluded.value
+                OR indicator_values.raw_value IS NOT excluded.raw_value
+            RETURNING id
             """,
-            (point.value, point.raw_value, existing["id"]),
-        )
-        return True
+            (
+                new_id, indicator_id, point.reference_date.isoformat(),
+                point.value, point.raw_value, skip_unchanged,
+            ),
+        ).fetchone()
+        return None if row is None else row["id"] != new_id
 
 
 def list_values(
@@ -173,7 +169,7 @@ def batch_update_aggregations(
     if not updates:
         return
     payload = [(ytd, l12, l24, si, vid) for (vid, ytd, l12, l24, si) in updates]
-    with conn:
+    with nullcontext() if conn.in_transaction else conn:
         conn.executemany(
             """
             UPDATE indicator_values
@@ -270,7 +266,7 @@ def get_indicator_by_code(
 def update_indicator_last_collected_at(
     conn: sqlite3.Connection, indicator_id: str, ts: str
 ) -> None:
-    with conn:
+    with nullcontext() if conn.in_transaction else conn:
         conn.execute(
             "UPDATE indicators SET last_collected_at = ?, updated_at = datetime('now') WHERE id = ?",
             (ts, indicator_id),
@@ -309,7 +305,7 @@ def finish_collection_log(
     error_message: str | None = None,
     raw_response: str | None = None,
 ) -> None:
-    with conn:
+    with nullcontext() if conn.in_transaction else conn:
         conn.execute(
             """
             UPDATE collection_logs

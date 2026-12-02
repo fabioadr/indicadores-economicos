@@ -14,7 +14,7 @@ Para volume de saída grande, prefira delegar aos subagents `log-triage` e `conn
 0. **Ambiente primeiro** (falhas de ambiente não aparecem em `collection_logs`):
    - `mountpoint -q /mnt/wsl/dev` (disco do repo montado?)
    - `.venv/bin/python -c "import dotenv, httpx, telegram"` (venv saudável?)
-   - `systemctl --user is-active indicadores-bot` e `journalctl --user -u indicadores-bot -n 30 --no-pager`
+   - `systemctl --user is-active indicadores-bot`; não imprima journal bruto, pois pode conter tokens em URLs
    - `schedule_overrides.last_run_at`: se parado há mais de 1 dia, o cron não está coletando. O
      `scheduled-collect` recupera o horário perdido na primeira hora cheia após o logon (`is_due` em
      `pipeline/core/cron.py`); parado mesmo assim indica cron/WSL/venv com problema.
