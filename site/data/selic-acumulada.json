@@ -16,11 +16,11 @@
     "description": "Selic acumulada no mês hoje: {value}% em {month_name}/{year}. Acumulado em 12 meses: {last_12m}%. Tabela e histórico da Selic mensal desde 1986."
   },
   "latest": {
-    "reference_date": "2026-11-01",
-    "value": 0.71,
-    "ytd": 11.631948140957116,
-    "last_12m": 12.993857908276741,
-    "last_24m": 28.81885983977588
+    "reference_date": "2026-12-01",
+    "value": 0.05,
+    "ytd": 12.821695011220013,
+    "last_12m": 12.821695011220013,
+    "last_24m": 28.992153715726808
   },
   "values": [
     {
@@ -3849,61 +3849,69 @@
     },
     {
       "reference_date": "2026-06-01",
-      "value": 1.07,
-      "ytd": 6.784039902360828,
-      "last_12m": 14.717992128203662,
-      "last_24m": 28.66608208654009,
-      "since_inception": 6595192448324.21
+      "value": 1.12,
+      "ytd": 6.836866675835829,
+      "last_12m": 14.774743880518004,
+      "last_24m": 28.7297340515577,
+      "since_inception": 6598455133813.685
     },
     {
       "reference_date": "2026-07-01",
-      "value": 1.06,
-      "ytd": 7.915950725325849,
-      "last_12m": 14.468802176898365,
-      "last_24m": 28.8573407557799,
-      "since_inception": 6665101488277.506
+      "value": 1.22,
+      "ytd": 8.140276449281014,
+      "last_12m": 14.706749364001158,
+      "last_24m": 29.12519750964899,
+      "since_inception": 6678956286447.432
     },
     {
       "reference_date": "2026-08-01",
-      "value": 0.94,
-      "ytd": 8.930360662143922,
-      "last_12m": 14.219858558087385,
-      "last_24m": 28.946762921467407,
-      "since_inception": 6727753442268.255
+      "value": 1.09,
+      "ytd": 9.319005462578179,
+      "last_12m": 14.62737537768759,
+      "last_24m": 29.406822804108334,
+      "since_inception": 6751756909970.799
     },
     {
       "reference_date": "2026-09-01",
-      "value": 0.93,
-      "ytd": 9.94341301630186,
-      "last_12m": 13.89261335968941,
-      "last_24m": 29.061848290992742,
-      "since_inception": 6790321549282.28
+      "value": 1.08,
+      "ytd": 10.499650721574017,
+      "last_12m": 14.468831290028273,
+      "last_24m": 29.714812069013053,
+      "since_inception": 6824675884599.5625
     },
     {
       "reference_date": "2026-10-01",
-      "value": 0.82,
-      "ytd": 10.844949003035541,
-      "last_12m": 13.375328583371715,
-      "last_24m": 28.921188394906295,
-      "since_inception": 6846002185987.215
+      "value": 1.07,
+      "ytd": 11.681996984294841,
+      "last_12m": 14.231484779651993,
+      "last_24m": 29.89473948097836,
+      "since_inception": 6897699916565.848
     },
     {
       "reference_date": "2026-11-01",
-      "value": 0.71,
-      "ytd": 11.631948140957116,
-      "last_12m": 12.993857908276741,
-      "last_24m": 28.81885983977588,
-      "since_inception": 6894608801508.436
+      "value": 0.97,
+      "ytd": 12.765312355042502,
+      "last_12m": 14.141049165773989,
+      "last_24m": 30.12671738658974,
+      "since_inception": 6964607605757.508
+    },
+    {
+      "reference_date": "2026-12-01",
+      "value": 0.05,
+      "ytd": 12.821695011220013,
+      "last_12m": 12.821695011220013,
+      "last_24m": 28.992153715726808,
+      "since_inception": 6968089909560.436
     }
   ],
   "charts": {
     "current_year": "/charts/selic-acumulada-2026.png",
     "history": "/charts/selic-acumulada-history.png"
   },
-  "last_collected_at": "2026-11-24T12:00:04Z",
+  "last_collected_at": "2026-12-02T19:01:01Z",
   "next_release": {
-    "date": "2027-01-01",
+    "date": "2027-02-01",
     "source": "estimated"
   },
-  "last_built_at": "2026-11-30T08:00:04-03:00"
+  "last_built_at": "2026-12-02T16:01:06-03:00"
 }

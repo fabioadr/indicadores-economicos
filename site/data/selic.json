@@ -16,7 +16,7 @@
     "description": "SELIC hoje: {value}% ao ano em {month_name}/{year}. Taxa básica de juros do Banco Central (base 252). Tabela atualizada e histórico da Selic desde 1986."
   },
   "latest": {
-    "reference_date": "2026-11-01",
+    "reference_date": "2026-12-01",
     "value": 13.65,
     "ytd": null,
     "last_12m": null,
@@ -3849,7 +3849,7 @@
     },
     {
       "reference_date": "2026-06-01",
-      "value": 14.4,
+      "value": 14.29,
       "ytd": null,
       "last_12m": null,
       "last_24m": null,
@@ -3865,7 +3865,7 @@
     },
     {
       "reference_date": "2026-08-01",
-      "value": 14.15,
+      "value": 13.94,
       "ytd": null,
       "last_12m": null,
       "last_24m": null,
@@ -3873,7 +3873,7 @@
     },
     {
       "reference_date": "2026-09-01",
-      "value": 13.9,
+      "value": 13.78,
       "ytd": null,
       "last_12m": null,
       "last_24m": null,
@@ -3894,16 +3894,24 @@
       "last_12m": null,
       "last_24m": null,
       "since_inception": null
+    },
+    {
+      "reference_date": "2026-12-01",
+      "value": 13.65,
+      "ytd": null,
+      "last_12m": null,
+      "last_24m": null,
+      "since_inception": null
     }
   ],
   "charts": {
     "current_year": "/charts/selic-2026.png",
     "history": "/charts/selic-history.png"
   },
-  "last_collected_at": "2026-11-05T23:52:14Z",
+  "last_collected_at": "2026-12-02T19:01:00Z",
   "next_release": {
-    "date": "2027-01-01",
+    "date": "2027-02-01",
     "source": "estimated"
   },
-  "last_built_at": "2026-11-30T08:00:04-03:00"
+  "last_built_at": "2026-12-02T16:01:06-03:00"
 }

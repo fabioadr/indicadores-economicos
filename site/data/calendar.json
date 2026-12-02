@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T08:00:04-03:00",
+  "generated_at": "2026-12-02T16:01:06-03:00",
   "calendar": [
     {
       "code": "IGPDI",
@@ -119,19 +119,6 @@
       }
     },
     {
-      "code": "CDI",
-      "slug": "cdi",
-      "name": "CDI - Certificado de Depósito Interbancário",
-      "category": "juros",
-      "frequency": "monthly",
-      "reference_date": "2026-11-01",
-      "last_collected_at": "2026-11-24T12:00:03Z",
-      "next_release": {
-        "date": "2027-01-01",
-        "source": "estimated"
-      }
-    },
-    {
       "code": "POUPREN",
       "slug": "poupanca-rentabilidade",
       "name": "Poupança - Rentabilidade (depósitos a partir de 04/05/2012)",
@@ -139,32 +126,6 @@
       "frequency": "daily",
       "reference_date": "2026-11-17",
       "last_collected_at": "2026-11-18T12:07:08Z",
-      "next_release": {
-        "date": "2027-01-01",
-        "source": "estimated"
-      }
-    },
-    {
-      "code": "SELIC",
-      "slug": "selic",
-      "name": "SELIC - Taxa Básica de Juros (anualizada)",
-      "category": "juros",
-      "frequency": "monthly",
-      "reference_date": "2026-11-01",
-      "last_collected_at": "2026-11-05T23:52:14Z",
-      "next_release": {
-        "date": "2027-01-01",
-        "source": "estimated"
-      }
-    },
-    {
-      "code": "SELICAC",
-      "slug": "selic-acumulada",
-      "name": "Selic acumulada no mês",
-      "category": "juros",
-      "frequency": "monthly",
-      "reference_date": "2026-11-01",
-      "last_collected_at": "2026-11-24T12:00:04Z",
       "next_release": {
         "date": "2027-01-01",
         "source": "estimated"
@@ -193,6 +154,45 @@
       "last_collected_at": "2026-11-30T11:00:02Z",
       "next_release": {
         "date": "2027-01-30",
+        "source": "estimated"
+      }
+    },
+    {
+      "code": "CDI",
+      "slug": "cdi",
+      "name": "CDI - Certificado de Depósito Interbancário",
+      "category": "juros",
+      "frequency": "monthly",
+      "reference_date": "2026-12-01",
+      "last_collected_at": "2026-12-02T19:00:59Z",
+      "next_release": {
+        "date": "2027-02-01",
+        "source": "estimated"
+      }
+    },
+    {
+      "code": "SELIC",
+      "slug": "selic",
+      "name": "SELIC - Taxa Básica de Juros (anualizada)",
+      "category": "juros",
+      "frequency": "monthly",
+      "reference_date": "2026-12-01",
+      "last_collected_at": "2026-12-02T19:01:00Z",
+      "next_release": {
+        "date": "2027-02-01",
+        "source": "estimated"
+      }
+    },
+    {
+      "code": "SELICAC",
+      "slug": "selic-acumulada",
+      "name": "Selic acumulada no mês",
+      "category": "juros",
+      "frequency": "monthly",
+      "reference_date": "2026-12-01",
+      "last_collected_at": "2026-12-02T19:01:01Z",
+      "next_release": {
+        "date": "2027-02-01",
         "source": "estimated"
       }
     }
