@@ -33,6 +33,7 @@ Rodar as 4 primeiras etapas em paralelo onde possível. Capturar exit codes; mos
 
 5. **I18n e build do site**: `node site/tests/i18n.test.mjs`,
    `node site/tests/i18n-components.test.mjs`, `node site/tests/localized-content.test.mjs`,
+   `node site/tests/localized-publication.test.mjs`, `node site/tests/localized-routes.test.mjs`,
    `.venv/bin/pytest scripts/tests/test_validate_i18n.py -q`, `cd site && pnpm build`,
    `.venv/bin/python scripts/validate_i18n.py` (da raiz).
    - Execute o validador após o build, para verificar artefatos atuais.

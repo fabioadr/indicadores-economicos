@@ -1,3 +1,6 @@
+import type { LocalizedContent, ReviewedLocalizedContent } from './localized-content';
+import { publishedPageTranslations } from './localized-publication.ts';
+
 export const locales = ['pt-BR', 'en', 'es'] as const;
 export type Locale = typeof locales[number];
 export const defaultLocale: Locale = 'pt-BR';
@@ -28,7 +31,7 @@ export type PageTranslations = Partial<Record<Locale, string>>;
 type PageAlternate = { locale: Locale; path: string };
 
 /** Register only reviewed, generated pages. No inferred slug or language fallback. */
-export const translatedPages: readonly PageTranslations[] = [];
+export const translatedPages: readonly PageTranslations[] = publishedPageTranslations;
 
 export function indexTranslations(
   pages: readonly PageTranslations[] = translatedPages,
@@ -71,4 +74,42 @@ export function pageAlternates(
 
 export function navigationPath(path: string, locale: Locale): string {
   return pageAlternates(path).find((entry) => entry.locale === locale)?.path ?? path;
+}
+
+function isReviewed(content: LocalizedContent | undefined): content is ReviewedLocalizedContent {
+  return content?.review.status === 'reviewed';
+}
+
+export function selectPublishedLocalizedContent(
+  reviewed: readonly LocalizedContent[],
+  groups: readonly PageTranslations[] = translatedPages,
+): ReviewedLocalizedContent[] {
+  const enabled = indexTranslations(groups);
+  const candidatesByPath = new Map<string, LocalizedContent>();
+  for (const candidate of reviewed) {
+    if (!enabled.has(candidate.path)) continue;
+    if (candidatesByPath.has(candidate.path)) {
+      throw new Error(`Duplicate localized content for enabled path: ${candidate.path}`);
+    }
+    candidatesByPath.set(candidate.path, candidate);
+  }
+
+  const selected: ReviewedLocalizedContent[] = [];
+  for (const [path, alternates] of enabled) {
+    const locale = localeFromPath(path);
+    if (locale === defaultLocale) continue;
+    const original = alternates.find((alternate) => alternate.locale === defaultLocale);
+    if (!original) throw new Error(`Expected a Portuguese original for enabled path: ${path}`);
+
+    const content = candidatesByPath.get(path);
+    if (!isReviewed(content)) throw new Error(`No reviewed localized content for enabled path: ${path}`);
+    if (content.locale !== locale || content.originalPath !== original.path) {
+      throw new Error(
+        `Localized content for ${path} must have locale ${locale} and original path ${original.path}`
+        + ` (found ${content.locale} and ${content.originalPath})`,
+      );
+    }
+    selected.push(content);
+  }
+  return selected;
 }

@@ -1,0 +1,214 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclaimer from '../ui/Disclaimer.astro';
+import CategoryOverview from './CategoryOverview.astro';
+import IndicatorCard from './IndicatorCard.astro';
+import IndicatorChart from './IndicatorChart.astro';
+import IndicatorHero from './IndicatorHero.astro';
+import IndicatorTableHistory from './IndicatorTableHistory.astro';
+import IndicatorTableSteps from './IndicatorTableSteps.astro';
+import IndicatorTableYear from './IndicatorTableYear.astro';
+import IndicatorWageHighlights from './IndicatorWageHighlights.astro';
+import LocalizedArticleLinks from './LocalizedArticleLinks.astro';
+import { loadDetail, loadIndex } from '../../lib/data';
+import { formatDateLong, formatMonthYear } from '../../lib/format';
+import type { ReviewedLocalizedContent } from '../../lib/localized-content';
+import { localizedPageMessages } from '../../lib/localized-page-messages';
+import { renderMarkdown } from '../../lib/markdown';
+import { translatedCategoryLabels } from '../../lib/messages';
+
+interface Props {
+  content: ReviewedLocalizedContent;
+  published: readonly ReviewedLocalizedContent[];
+  articles: CollectionEntry<'articles'>[];
+}
+
+const { content, published, articles } = Astro.props;
+const { locale, meta } = content;
+const labels = localizedPageMessages[locale];
+const translations = published.filter((entry) => entry.locale === locale);
+const catalog = loadIndex().indicators;
+const originalArticles = new Map(articles.map(({ id, data }) => [id, data]));
+const originalArticle = content.kind === 'article' ? originalArticles.get(content.articleId) : undefined;
+if (content.kind === 'article' && !originalArticle) {
+  throw new Error(`Missing original article ${content.articleId} for ${content.path}`);
+}
+
+const indicatorCode = content.kind === 'indicator' ? content.code : originalArticle?.indicator;
+const series = catalog.find(({ code }) => code === indicatorCode);
+if (indicatorCode && !series) {
+  throw new Error(`Missing indicator ${indicatorCode} for ${content.path}`);
+}
+
+const category = content.kind === 'category' ? content.category : series?.category;
+const categorySeries = catalog.filter((item) => item.category === category);
+const categoryCodes = new Set(categorySeries.map(({ code }) => code));
+const localizedIndicators = new Map(
+  translations.filter((entry) => entry.kind === 'indicator').map((entry) => [entry.code, entry]),
+);
+const translatedSeries = categorySeries.filter(({ code }) =>
+  localizedIndicators.has(code) && (content.kind !== 'indicator' || code !== content.code)
+);
+const localizedNames = Object.fromEntries(
+  Array.from(localizedIndicators, ([code, entry]) => [code, entry.name]),
+);
+const categoryOverview = content.kind === 'category' ? {
+  locale,
+  label: content.label,
+  description: content.description,
+  indicators: translatedSeries,
+  localizedNames,
+} : undefined;
+const relatedArticles = translations.flatMap((entry) => {
+  if (entry.kind !== 'article' || (content.kind === 'article' && entry.articleId === content.articleId)) return [];
+  const data = originalArticles.get(entry.articleId);
+  if (!data || !categoryCodes.has(data.indicator) || (series && data.indicator !== series.code)) return [];
+  return [{ path: entry.path, title: entry.title, data }];
+});
+
+const detail = content.kind === 'indicator' && series ? loadDetail(series.slug) : undefined;
+const showSteps = Boolean(detail?.steps?.length);
+const articleIndicator = originalArticle ? localizedIndicators.get(originalArticle.indicator) : undefined;
+const localizedCategory = translations.filter((entry) => entry.kind === 'category')
+  .find((entry) => entry.category === category);
+const articleSection = originalArticle && series
+  ? localizedCategory?.label ?? translatedCategoryLabels[locale][series.category]
+  : undefined;
+const url = new URL(content.path, Astro.site).href;
+const commonJsonLd = { url, description: meta.description, inLanguage: locale };
+let jsonLd: Record<string, unknown>;
+
+if (content.kind === 'indicator' && detail) {
+  const first = detail.values[0]?.reference_date ?? detail.latest.reference_date;
+  const units: Readonly<Record<string, string>> = labels.units;
+  jsonLd = {
+    ...commonJsonLd,
+    '@type': 'Dataset',
+    name: content.name,
+    description: content.shortDescription,
+    creator: { '@type': 'Organization', name: content.sourceName, url: detail.source.url },
+    temporalCoverage: `${first}/${detail.latest.reference_date}`,
+    variableMeasured: { '@type': 'PropertyValue', name: content.name, unitText: units[detail.unit] },
+    isAccessibleForFree: true,
+  };
+} else if (content.kind === 'article' && originalArticle) {
+  const { kind, indicator, edition, published: datePublished, modified: dateModified } = originalArticle;
+  jsonLd = {
+    ...commonJsonLd,
+    '@type': kind === 'noticia' ? 'NewsArticle' : 'Article',
+    '@id': `${url}#article`,
+    headline: content.title,
+    articleSection,
+    about: {
+      '@type': 'Thing',
+      identifier: indicator,
+      name: articleIndicator?.name,
+      url: articleIndicator && new URL(articleIndicator.path, Astro.site).href,
+    },
+    datePublished,
+    dateModified,
+    isPartOf: { '@type': 'PublicationIssue', issueNumber: edition },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    publisher: { '@id': `${new URL('/', Astro.site).href}#organization` },
+  };
+} else {
+  jsonLd = {
+    ...commonJsonLd,
+    '@type': content.kind === 'category' ? 'CollectionPage' : 'WebPage',
+    name: content.kind === 'category' ? content.label : content.kind === 'indicator' ? content.name : content.title,
+  };
+}
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  jsonLd={jsonLd}
+  ogType={originalArticle ? 'article' : 'website'}
+  socialTitle={content.kind === 'article' ? content.title : undefined}
+  publishedTime={originalArticle?.published}
+  modifiedTime={originalArticle?.modified}
+  articleSection={articleSection}
+>
+  {content.kind === 'page' && (
+    <article class="max-w-3xl space-y-6">
+      <h1 class="font-display text-3xl font-semibold text-ink md:text-4xl">{content.title}</h1>
+      <div class="prose text-ink-muted" set:html={renderMarkdown(content.body)} />
+    </article>
+  )}
+
+  {categoryOverview && (relatedArticles.length > 0 ? (
+    <CategoryOverview {...categoryOverview}>
+      <LocalizedArticleLinks slot="related-articles" locale={locale} articles={relatedArticles} />
+    </CategoryOverview>
+  ) : (
+    <CategoryOverview {...categoryOverview} />
+  ))}
+
+  {content.kind === 'indicator' && detail && (
+    <div class="space-y-12">
+      <div class="space-y-3">
+        <IndicatorHero indicator={detail} locale={locale} localizedContent={content} />
+        {relatedArticles.length > 0 && (
+          <a class="inline-block text-sm font-medium" href="#artigos-relacionados">{labels.relatedArticles}</a>
+        )}
+      </div>
+
+      {showSteps && detail.highlights && <IndicatorWageHighlights highlights={detail.highlights} locale={locale} />}
+      {!showSteps && <IndicatorTableYear indicator={detail} locale={locale} />}
+      {showSteps ? (
+        <IndicatorTableSteps indicator={detail} locale={locale} localizedName={content.name} />
+      ) : (
+        <IndicatorTableHistory indicator={detail} locale={locale} />
+      )}
+      <IndicatorChart locale={locale} />
+
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-semibold text-ink">{labels.aboutIndicator}</h2>
+        <div class="prose max-w-3xl text-ink-muted" set:html={renderMarkdown(content.longDescription)} />
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-xl font-semibold text-ink">{labels.source}</h2>
+        <a class="text-sm text-ink hover:opacity-80" href={detail.source.url} rel="external nofollow">{content.sourceName}</a>
+      </section>
+
+      {relatedArticles.length > 0 && <LocalizedArticleLinks locale={locale} articles={relatedArticles} />}
+      {translatedSeries.length > 0 && (
+        <section class="space-y-4">
+          <h2 class="font-display text-xl font-semibold text-ink">{labels.relatedIndicators}</h2>
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {translatedSeries.map((indicator) => (
+              <IndicatorCard indicator={indicator} locale={locale} localizedName={localizedNames[indicator.code]} />
+            ))}
+          </div>
+        </section>
+      )}
+      <Disclaimer variant="card" locale={locale} />
+    </div>
+  )}
+
+  {content.kind === 'article' && originalArticle && (
+    <article class="max-w-3xl">
+      <p class="mb-3 text-xs text-ink-faint">{originalArticle.kind === 'noticia' ? labels.news : labels.guide}</p>
+      <h1 class="font-display text-3xl font-semibold text-ink md:text-4xl">{content.title}</h1>
+      <p class="mt-4 mb-8 text-sm text-ink-muted">
+        {labels.edition} <time datetime={originalArticle.edition}>{formatMonthYear(`${originalArticle.edition}-01`, locale)}</time>
+        · {labels.published} <time datetime={originalArticle.published}>{formatDateLong(originalArticle.published, locale)}</time>
+        {originalArticle.modified && (
+          <> · {labels.updated} <time datetime={originalArticle.modified}>{formatDateLong(originalArticle.modified, locale)}</time></>
+        )}
+      </p>
+      <div class="prose text-ink-muted" set:html={renderMarkdown(content.body)} />
+      {(relatedArticles.length > 0 || articleIndicator) && (
+        <footer class="mt-8 space-y-4 border-t border-border pt-4">
+          {relatedArticles.length > 0 && <LocalizedArticleLinks locale={locale} articles={relatedArticles} limit={3} />}
+          {articleIndicator && (
+            <a class="inline-block text-sm font-medium" href={articleIndicator.path}>{articleIndicator.name}</a>
+          )}
+        </footer>
+      )}
+    </article>
+  )}
+</BaseLayout>

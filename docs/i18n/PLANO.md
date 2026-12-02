@@ -1,6 +1,6 @@
 # Plano de internacionalização
 
-**Status:** implementação iniciada — primeiro lote da fundação técnica (etapa 1)
+**Status:** templates e habilitação controlada implementados; piloto editorial ainda desativado
 **Decisão inicial:** português continua no caminho atual; inglês é o primeiro idioma adicional; espanhol vem depois.  
 **Revisão dos dados:** 2026-12-01
 
@@ -178,3 +178,27 @@ validação i18n completos. São 132 páginas canônicas em português e o 404 n
 Próximo lote: montar templates de páginas traduzidas e conectar candidatos revisados,
 rotas e equivalências sob habilitação explícita, sem antecipar o piloto. Baseline, glossário
 e revisão humana da etapa 0 continuam necessários para habilitar conteúdo editorial público.
+
+## Implementação — quinto lote (2026-12-02)
+
+- `LocalizedPage.astro` monta páginas institucionais/inicial, categorias, indicadores e
+  artigos com texto revisado, metadados próprios e dados numéricos compartilhados.
+- Indicadores incluem Dataset localizado; artigos usam título e corpo traduzidos e herdam
+  do original a associação com o indicador, o tipo, a edição e as datas. Cards e listas
+  relacionados só exibem traduções habilitadas no mesmo idioma.
+- O manifesto `localized-publication.ts` alimenta tanto o registro de equivalências quanto
+  as rotas estáticas `[locale]/[...path]`. O seletor exige candidato revisado e associação
+  exata ao original. O manifesto continua vazio na produção.
+- Testes determinísticos fazem três builds temporários: revisados sem habilitação não
+  geram URLs; habilitados geram páginas EN/ES com alternates recíprocos e sitemap; habilitar
+  rascunho interrompe o build. São testados os quatro tipos de conteúdo, JSON-LD,
+  metadados sociais, links, valores e datas. Nenhuma fixture é publicada no site.
+
+A fundação técnica passa a oferecer o caminho completo entre conteúdo, habilitação e
+renderização estática. O build público permanece com 132 páginas canônicas portuguesas
+mais o erro 404 não indexável. Nenhuma tradução editorial foi habilitada.
+
+Próximo lote: atualizar e registrar o baseline da etapa 0, preparar glossário e textos/ativos
+do piloto em inglês para revisão humana. Os PNGs portugueses não serão usados como tradução;
+os templates mostram indisponibilidade até receberem gráficos localizados. A publicação
+editorial continua condicionada à revisão e aos critérios do piloto, não ao término dos testes.

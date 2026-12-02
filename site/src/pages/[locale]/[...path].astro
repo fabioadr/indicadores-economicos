@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import LocalizedPage from '../../components/domain/LocalizedPage.astro';
+import { loadIndex } from '../../lib/data';
+import { translatedPages, selectPublishedLocalizedContent } from '../../lib/i18n';
+import { loadReviewedLocalizedContent } from '../../lib/localized-content-loader';
+import type { ReviewedLocalizedContent } from '../../lib/localized-content';
+
+export const getStaticPaths = (async () => {
+  const articles = await getCollection('articles');
+  const reviewed = loadReviewedLocalizedContent(
+    pathToFileURL(resolve('src/content/localized') + sep),
+    loadIndex(),
+    articles.map(({ id }) => id),
+  );
+  const published = selectPublishedLocalizedContent(reviewed, translatedPages);
+  return published.map((content) => {
+    const [locale, ...segments] = content.path.slice(1, -1).split('/');
+    return {
+      params: { locale, path: segments.length ? segments.join('/') : undefined },
+      props: { content, published, articles },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  content: ReviewedLocalizedContent;
+  published: readonly ReviewedLocalizedContent[];
+  articles: CollectionEntry<'articles'>[];
+}
+---
+
+<LocalizedPage {...Astro.props} />

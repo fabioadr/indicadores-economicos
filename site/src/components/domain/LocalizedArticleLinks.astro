@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { ReviewedLocalizedContent } from '../../lib/localized-content';
+import { localizedPageMessages } from '../../lib/localized-page-messages';
+
+interface Props {
+  locale: ReviewedLocalizedContent['locale'];
+  articles: readonly {
+    path: string;
+    title: string;
+    data: CollectionEntry<'articles'>['data'];
+  }[];
+  limit?: number;
+}
+
+const { articles, locale, limit = articles.length } = Astro.props;
+const labels = localizedPageMessages[locale];
+const links = articles.toSorted((a, b) =>
+  Number(b.data.kind === 'noticia') - Number(a.data.kind === 'noticia') ||
+  b.data.edition.localeCompare(a.data.edition) ||
+  a.title.localeCompare(b.title, locale)
+).slice(0, limit);
+---
+
+<section id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
+  <h2 id="related-articles-heading" class="font-display text-xl font-semibold">{labels.relatedArticles}</h2>
+  <ul class="space-y-3 text-sm">
+    {links.map(({ path, title, data }) => (
+      <li>
+        <span class="block text-xs text-ink-faint">{data.kind === 'noticia' ? labels.news : labels.guide}</span>
+        <a class="font-medium hover:text-ink-muted" href={path}>{title}</a>
+      </li>
+    ))}
+  </ul>
+</section>

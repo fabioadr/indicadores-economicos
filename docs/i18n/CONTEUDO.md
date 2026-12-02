@@ -41,3 +41,24 @@ cada rota e o registro da equivalência acontecem no lote editorial corresponden
 de validar a página renderizada.
 
 Rode `node site/tests/localized-content.test.mjs` para testar os contratos e a validação no build.
+
+## Habilitação controlada
+
+O manifesto `site/src/lib/localized-publication.ts` exporta `publishedPageTranslations`.
+Cada grupo contém o caminho `pt-BR` original e os caminhos explícitos `en` e/ou `es`
+das traduções que serão habilitadas. O manifesto começa vazio; não o preencha antes
+da revisão humana e dos critérios do piloto em `PLANO.md`.
+
+A rota estática `src/pages/[locale]/[...path].astro` carrega os candidatos revisados e
+seleciona somente os caminhos do manifesto com `selectPublishedLocalizedContent`.
+Habilitar uma tradução ausente, em rascunho ou associada a outro original faz o build falhar.
+O mesmo manifesto produz os alternates nas versões portuguesas e traduzidas.
+
+Os templates de `LocalizedPage.astro` usam o dado numérico compartilhado e o texto localizado.
+Cards e links editoriais relacionados usam somente traduções do mesmo idioma já habilitadas.
+Gráficos em português não são reutilizados como tradução.
+
+Antes de habilitar um lote, rode `node site/tests/localized-publication.test.mjs` e
+`node site/tests/localized-routes.test.mjs`, além do release-check. Esses testes usam
+conteúdo sintético e manifesto habilitado em diretório temporário. A publicação continua
+exigindo conteúdo real revisado, baseline e glossário; o teste não substitui a revisão.

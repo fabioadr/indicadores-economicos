@@ -1,0 +1,26 @@
+export const localizedPageMessages = {
+  en: {
+    aboutIndicator: 'About the indicator',
+    source: 'Source',
+    relatedArticles: 'Related articles',
+    relatedIndicators: 'Related indicators',
+    guide: 'Guide',
+    news: 'News',
+    edition: 'Edition',
+    published: 'Published',
+    updated: 'Updated',
+    units: { brl: 'BRL', brl_millions: 'millions of BRL', index: 'index', percent: 'percent' },
+  },
+  es: {
+    aboutIndicator: 'Sobre el indicador',
+    source: 'Fuente',
+    relatedArticles: 'Artículos relacionados',
+    relatedIndicators: 'Indicadores relacionados',
+    guide: 'Guía',
+    news: 'Noticia',
+    edition: 'Edición',
+    published: 'Publicado el',
+    updated: 'Actualizado el',
+    units: { brl: 'BRL', brl_millions: 'millones de BRL', index: 'índice', percent: 'porcentaje' },
+  },
+} as const;

@@ -18,17 +18,24 @@ sem publicar traduções; o piloto público depende do baseline e da revisão ed
 - Para conteúdo editorial versionado, leia `docs/i18n/CONTEUDO.md`. Arquivos EN/ES ficam
   em `site/src/content/localized/<locale>/`; o loader valida referências e revisão no build.
   Rascunhos não são candidatos revisados; revisão não habilita publicação nem cria rotas.
+  O manifesto `site/src/lib/localized-publication.ts` habilita grupos com original PT e caminhos
+  EN/ES. Ele alimenta rotas e alternates conjuntamente; mantenha-o vazio antes do piloto.
+  `selectPublishedLocalizedContent` exige candidato revisado para cada caminho habilitado.
 - Localize conteúdo visível, navegação, acessibilidade, datas, unidades, gráficos e metadados.
   Não publique texto português sob URL inglesa/espanhola como fallback.
 - Cada página traduzida mantém canonical próprio. Alternates recíprocos incluem a própria
   página; `x-default` só aponta para o equivalente português registrado.
 
 Validação determinística: `node site/tests/i18n.test.mjs`,
-`node site/tests/localized-content.test.mjs`, `pnpm astro check` e `pnpm build`
+`node site/tests/localized-content.test.mjs`,
+`node site/tests/localized-publication.test.mjs`, `node site/tests/localized-routes.test.mjs`,
+`pnpm astro check` e `pnpm build`
 (dentro de `site/`), `.venv/bin/python scripts/validate_i18n.py` e os testes do validador.
 O validador verifica o build local, sem rede, incluindo 404 não indexável e fora do sitemap. O smoke de componentes é
 `node site/tests/i18n-components.test.mjs`: gera fixtures PT/EN/ES em diretório temporário,
-com dependências locais, sem criar rotas públicas ou instalar pacotes. Use-o ao alterar
+com dependências locais, sem criar rotas públicas ou instalar pacotes. O teste `localized-routes` gera um site temporário
+com os quatro templates habilitados e verifica alternates, JSON-LD, sitemap e os bloqueios
+quando a revisão está ausente; fixtures editoriais permanecem somente nos testes. Use-o ao alterar
 componentes localizados; o pré-commit também o executa. Nomes e descrições de indicadores
 em EN/ES são explícitos; gráficos só recebem asset localizado declarado, sem reutilizar PNG PT. Antes de commit/push, siga `release-check`;
 respeite a autorização vigente do usuário. Após publicar traduções, use `gsc-publication`

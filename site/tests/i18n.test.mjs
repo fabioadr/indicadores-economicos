@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { extname } from 'node:path';
 import { test } from 'node:test';
-import ts from 'typescript';
 
-// Load the build-time TypeScript helpers without adding a test runner dependency.
-function moduleUrl(path, replacements = {}) {
-  let source = readFileSync(new URL(path, import.meta.url), 'utf8');
-  for (const [from, to] of Object.entries(replacements)) source = source.replace(from, to);
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
-  });
-  return `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`;
-}
-const i18nUrl = moduleUrl('../src/lib/i18n.ts');
-const { indexTranslations, localizedPath, localeFromPath, navigationPath, pageAlternates } = await import(i18nUrl);
-const format = await import(moduleUrl('../src/lib/format.ts', { "'./i18n'": JSON.stringify(i18nUrl) }));
+const lib = new URL('../src/lib/', import.meta.url).href;
+const hooks = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (context.parentURL?.startsWith(lib) && specifier.startsWith('./') && !extname(specifier)) {
+      return nextResolve(`${specifier}.ts`, context);
+    }
+    return nextResolve(specifier, context);
+  },
+});
+const { indexTranslations, localizedPath, localeFromPath, navigationPath, pageAlternates } = await import('../src/lib/i18n.ts');
+const format = await import('../src/lib/format.ts');
+hooks.deregister();
 
 test('URLs preserve Portuguese and reject unsafe or already prefixed paths', () => {
   assert.equal(localizedPath('/ipca/', 'pt-BR'), '/ipca/');
