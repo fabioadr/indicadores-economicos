@@ -1,0 +1,132 @@
+# Plano de internacionalização
+
+**Status:** implementação iniciada — primeiro lote da fundação técnica (etapa 1)
+**Decisão inicial:** português continua no caminho atual; inglês é o primeiro idioma adicional; espanhol vem depois.  
+**Revisão dos dados:** 2026-12-01
+
+## Objetivo
+
+Permitir que pessoas fora do Brasil encontrem e usem dados socioeconômicos brasileiros em inglês e espanhol. O site continuará estático, com indicadores e valores como fonte única; interfaces, metadados e conteúdo editorial serão localizados por idioma. A expansão será gradual, com apuração e revisão humana.
+
+## Evidências e decisão de idioma
+
+A análise de GA4 cobriu 2026-09-01 a 2026-11-28, com filtro para os hosts públicos do site. Foram registradas 313 sessões com idioma do navegador em inglês e 1 em espanhol. Por país, os Estados Unidos tiveram 172 sessões; China, 57; Singapura, 28. Nas sessões dos EUA, 7 vieram da busca orgânica. O GSC registrou, no mesmo período, 2.182 impressões e 4 cliques dos EUA, além de 100 impressões e 1 clique do Reino Unido. Argentina e México tiveram impressões, sem cliques no recorte consultado.
+
+Os sinais favorecem um piloto em inglês: idioma do navegador e tráfego dos EUA/UK são compatíveis com demanda em inglês, enquanto o GSC confirma impressões ainda sem muitos cliques. Não provam nacionalidade, idioma preferido ou demanda por país. Geolocalização e idioma do navegador são aproximações; tráfego automatizado, baixo volume e limites do GSC podem afetar os totais. O sinal de espanhol permanece insuficiente para priorizá-lo antes do inglês, mas justifica mantê-lo como segunda etapa, especialmente pelo público latino-americano potencial.
+
+As páginas de indicadores mais visitadas por usuários dos EUA foram `/selic/`, `/cdi/` e `/ipca/`. Elas, junto de uma página inicial e uma categoria, formam uma base adequada para um piloto pequeno. Antes de ampliar a cobertura, atualizar a extração com janela recente comparável e conferir a cobertura local.
+
+## Decisões de produto e SEO
+
+- Usar subdiretórios: `/en/` para inglês e `/es/` para espanhol; manter todas as URLs existentes em português sem prefixo e sem redirecionamento.
+- Não redirecionar visitantes automaticamente por país ou `Accept-Language`. Oferecer seletor explícito e links entre equivalentes quando houver tradução.
+- Cada versão terá canonical autorreferente, `lang` correto, metadados Open Graph/Twitter, JSON-LD localizado e `hreflang` recíproco somente entre traduções reais. Usar `x-default` apontando para o equivalente português quando fizer sentido.
+- Gerar sitemap com URLs canônicas por idioma; não indexar páginas de idioma sem tradução completa. Preservar o site estático e evitar fallback que exiba conteúdo português sob URL inglesa ou espanhola.
+- Tradução será localizada editorialmente, não tradução automática publicada sem revisão. Unidades, nomes oficiais brasileiros e conceitos sem equivalente direto terão explicação consistente e glossário.
+- Valores econômicos continuam compartilhados entre idiomas. Rótulos, separadores, datas, descrições, legendas de gráficos e fontes serão localizados e validados contra a mesma série.
+- Não traduzir URLs portuguesas existentes nem alterar seus canonicals. Slugs novos serão escolhidos por idioma e intenção de busca.
+
+Google recomenda anotar versões localizadas com `hreflang`, referências recíprocas e URLs acessíveis; o canonical de cada página deve apontar para a versão preferida no mesmo idioma. Astro oferece roteamento i18n estático e permite prefixar apenas idiomas adicionais. Consulte [Google: versões localizadas](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google: sites multilíngues](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) e [Astro: roteamento i18n](https://docs.astro.build/en/guides/internationalization/).
+
+## Etapas de implementação
+
+### Etapa 0 — Preparação e baseline
+
+1. Atualizar GA4 e GSC para janela comum recente, registrar cobertura e filtros e guardar linha de base por país, idioma, página, consultas, cliques, impressões, CTR e posição.
+2. Confirmar páginas prioritárias, estado de indexação e consultas em inglês/espanhol.
+3. Confirmar catálogo, datas, fontes e qualidade das séries que serão expostas no piloto.
+4. Aprovar glossário inicial e revisão humana para termos brasileiros como IPCA, Selic, CDI, inflação, taxa básica e rendimento.
+
+**Saída:** baseline reproduzível, URLs do piloto e glossário com responsáveis editoriais.
+
+### Etapa 1 — Fundação técnica sem publicar traduções
+
+1. Especificar a representação de traduções de páginas institucionais, categorias, indicadores e artigos. Preferir arquivos versionados por locale, mantendo SQLite como fonte dos dados numéricos e evitando migration apenas para texto traduzido.
+2. Implementar rotas estáticas `pt-BR` (default sem prefixo), `en` e `es`, helpers de URL, dicionários de interface e formatadores `Intl` por locale.
+3. Tornar `BaseLayout` locale-aware para `html lang`, canonical, hreflang, Open Graph, Twitter Cards e JSON-LD. Incluir seletor de idioma e caminhos seguros.
+4. Localizar navegação, rodapé, acessibilidade, páginas de erro, categorias, calendários, títulos de gráfico e textos de interface.
+5. Adaptar sitemap e validação automática para só emitir URLs e alternates de páginas localizadas existentes.
+
+**Saída:** infraestrutura validada sem duplicar ou modificar páginas portuguesas.
+
+### Etapa 2 — Piloto editorial em inglês
+
+Publicar em inglês um conjunto curto e coerente: página inicial, categorias de inflação e juros, indicadores IPCA, Selic e CDI, além de três guias atemporais selecionados por dúvidas verificadas no GSC/GA4. Cada página terá tradução revisada, explicação do contexto brasileiro, fonte, unidades e metadados próprios. Notícias só entram quando houver apuração e revisão do período correspondente.
+
+**Saída:** piloto público em `/en/`, sitemap e hreflang corretos, envio do sitemap ao GSC e monitoramento separado das URLs inglesas.
+
+### Etapa 3 — Avaliação do piloto
+
+Após 30 e 90 dias, comparar indexação, impressões, consultas, CTR, cliques e sessões engajadas das páginas inglesas. Separar país, idioma do navegador e canal; considerar sazonalidade e evitar atribuir causalidade a pequenas variações. Corrigir traduções, navegação e títulos a partir das consultas reais. Expandir inglês quando qualidade e indexação estiverem adequadas.
+
+**Saída:** decisão registrada: expandir inglês, revisar o piloto ou interromper a expansão.
+
+### Etapa 4 — Piloto em espanhol
+
+Localizar a base validada para `/es/` e priorizar conteúdos com demanda observada em países hispanófonos, validando termos e convenções com revisão nativa. Repetir os critérios de indexação e medição usados em inglês.
+
+**Saída:** decisão baseada em dados sobre a expansão para o catálogo espanhol.
+
+### Etapa 5 — Expansão e operação contínua
+
+Expandir indicadores, páginas institucionais, guias e notícias por prioridade de demanda e capacidade de revisão. Atualizar o fluxo `add-indicator`, as skills editoriais e as validações para incluir idiomas suportados, glossário, revisão, canonical/hreflang e aviso ao GSC após a publicação. Manter relatório recorrente de cobertura e desempenho por locale.
+
+**Saída:** política sustentável de publicação multilíngue e fila editorial priorizada por evidência, não tradução em massa.
+
+## Critérios do piloto
+
+- URLs traduzidas são estáticas e têm conteúdo editorialmente revisado.
+- Cada página inclui `lang`, canonical próprio, alternates recíprocos, metadados sociais e JSON-LD coerentes com o texto visível.
+- Sitemap lista apenas páginas localizadas e canônicas; páginas sem tradução não recebem alternate fictício.
+- Valores, datas, separadores, unidades, gráficos e fontes coincidem com os dados em português.
+- Navegação funciona sem JavaScript e preserva o idioma equivalente quando houver tradução.
+- GA4 e GSC permitem segmentar rotas por locale contra o baseline.
+- Após publicar o lote, a skill de publicação informa URLs/sitemap ao GSC.
+
+## Fora do escopo do piloto
+
+- Alterar caminhos, idioma padrão ou conteúdo das páginas portuguesas.
+- Criar domínios por país, SSR, detecção/redirecionamento automático de idioma.
+- Traduzir o catálogo inteiro de uma vez ou publicar tradução automática sem revisão.
+- Fazer previsões ou afirmações econômicas sem sustentação em dados e fontes identificadas.
+
+## Implementação — primeiro lote (2026-12-01)
+
+- Configuração Astro com `pt-BR` sem prefixo, `en` e `es`, sem fallback ou redirecionamento.
+- Helpers de caminhos internos, registro explícito de equivalências e seletor sem JavaScript.
+- Layout com idioma, Open Graph e idioma do WebSite no JSON-LD derivados do caminho;
+  canonical continua autorreferente. Alternates e seletor só aparecem para equivalências registradas.
+- Formatadores recebem locale opcional, preservando a saída portuguesa existente.
+- Registro `site/src/lib/i18n.ts` começa vazio: nenhuma tradução ou URL adicional publicada.
+- Testes: `cd site && node tests/i18n.test.mjs`.
+
+Representação adotada: textos editoriais traduzidos ficarão em arquivos versionados por
+locale; indicadores usarão o código da série como identidade, categorias sua chave estável,
+e artigos/páginas uma identidade comum entre versões. Slugs serão explícitos por locale.
+O registro de equivalências deve conter apenas páginas revisadas que o build realmente gera.
+SQLite continua responsável pelos valores compartilhados, sem duplicação por idioma.
+
+Próximos lotes: baseline e glossário da etapa 0; schemas dos conteúdos traduzidos,
+dicionários completos, navegação, rodapé, acessibilidade, categorias, calendário e gráficos;
+validação entre registro, arquivos gerados e sitemap antes de habilitar o piloto.
+A etapa 1 ainda não está concluída.
+
+## Implementação — segundo lote (2026-12-02)
+
+- Dicionários tipados `messages.ts` para cabeçalho, rodapé, avisos e categorias.
+- Componentes de layout recebem locale e preservam links reais em português quando não
+  existe equivalente traduzido, com indicação `hreflang` no link.
+- Registro validado rejeita idiomas desconhecidos, caminhos inválidos e equivalências ambíguas.
+- `scripts/validate_i18n.py` confere HTML, idioma, canonical, alternates recíprocos,
+  arquivos efetivamente gerados e cobertura do sitemap, sem rede.
+- Pré-commit incorpora testes i18n, build e validador. Foram corrigidos em commit separado
+  os apontamentos históricos de lint que impediam o release-check.
+- Workflow reutilizável em `.agents/skills/localize-site/SKILL.md`.
+
+Validação: 196 testes do pipeline, 8 fixtures do validador, 4 testes dos helpers,
+Ruff sem apontamentos, Astro sem diagnósticos e build com 132 páginas portuguesas.
+Nenhuma tradução editorial foi publicada; o registro de traduções permanece vazio.
+
+Ainda pendentes na etapa 1: schemas/arquivos dos conteúdos localizados, páginas de erro,
+interface das páginas de categoria e calendário, componentes de indicadores e gráficos.
+Baseline, glossário e revisão humana da etapa 0 continuam necessários antes do piloto público.

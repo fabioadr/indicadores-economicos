@@ -1,5 +1,17 @@
 ---
 import Disclaimer from '../ui/Disclaimer.astro';
+import { localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
+import { messages } from '../../lib/messages';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const labels = messages[locale].footer;
+const navItems = [
+  { path: '/sobre/', label: labels.about },
+  { path: '/politica-de-privacidade/', label: labels.privacy },
+  { path: '/contato/', label: labels.contact },
+];
 
 const year = new Date().getFullYear();
 ---
@@ -10,13 +22,18 @@ const year = new Date().getFullYear();
       <p class="font-display text-lg font-semibold text-ink">
         Indicadores Econômicos Hoje
       </p>
-      <Disclaimer variant="inline" />
+      <Disclaimer variant="inline" locale={locale} />
     </div>
-    <nav aria-label="Rodapé">
+    <nav aria-label={labels.menu}>
       <ul class="space-y-2 text-sm">
-        <li><a class="text-ink-muted hover:text-ink no-underline" href="/sobre/">Sobre</a></li>
-        <li><a class="text-ink-muted hover:text-ink no-underline" href="/politica-de-privacidade/">Política de privacidade</a></li>
-        <li><a class="text-ink-muted hover:text-ink no-underline" href="/contato/">Contato</a></li>
+        {navItems.map(({ path, label }) => {
+          const href = navigationPath(path, locale);
+          const targetLocale = localeFromPath(href);
+          return (
+            <li><a class="text-ink-muted hover:text-ink no-underline" href={href}
+              hreflang={targetLocale === locale ? undefined : targetLocale}>{label}</a></li>
+          );
+        })}
       </ul>
     </nav>
   </div>

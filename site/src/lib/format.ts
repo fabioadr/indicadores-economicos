@@ -1,3 +1,4 @@
+import { defaultLocale, type Locale } from './i18n';
 import type { CategoryKey, IndicatorUnit, IndicatorValue } from './data';
 
 const MONTHS_PT = [
@@ -15,9 +16,9 @@ function parseISO(iso: string): { year: number; month: number; day: number } {
   return { year: y, month: m, day: d };
 }
 
-export function formatPercent(n: number | null | undefined, fractionDigits = 2): string {
+export function formatPercent(n: number | null | undefined, fractionDigits = 2, locale: Locale = defaultLocale): string {
   if (n === null || n === undefined || Number.isNaN(n)) return '—';
-  return `${n.toLocaleString('pt-BR', {
+  return `${n.toLocaleString(locale, {
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
   })}%`;
@@ -32,6 +33,7 @@ export function formatValue(
   n: number | null | undefined,
   unit: IndicatorUnit = 'percent',
   fractionDigits = 2,
+  locale: Locale = defaultLocale,
 ): string {
   if (n === null || n === undefined || Number.isNaN(n)) return '—';
 
@@ -39,68 +41,72 @@ export function formatValue(
     // Valor persistido em R$ milhões. Escala: mi / bi / tri.
     const abs = Math.abs(n);
     if (abs >= 1_000_000) {
-      return `R$ ${(n / 1_000_000).toLocaleString('pt-BR', {
+      return `R$ ${(n / 1_000_000).toLocaleString(locale, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
-      })} tri`;
+      })} ${locale === 'en' ? 'trillion' : locale === 'es' ? 'billones' : 'tri'}`;
     }
     if (abs >= 1_000) {
-      return `R$ ${(n / 1_000).toLocaleString('pt-BR', {
+      return `R$ ${(n / 1_000).toLocaleString(locale, {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1,
-      })} bi`;
+      })} ${locale === 'en' ? 'billion' : locale === 'es' ? 'mil millones' : 'bi'}`;
     }
-    return `R$ ${n.toLocaleString('pt-BR', {
+    return `R$ ${n.toLocaleString(locale, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
-    })} mi`;
+    })} ${locale === 'en' ? 'million' : locale === 'es' ? 'millones' : 'mi'}`;
   }
 
   if (unit === 'brl') {
-    return `R$ ${n.toLocaleString('pt-BR', {
+    return `R$ ${n.toLocaleString(locale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
   }
 
   if (unit === 'index') {
-    return n.toLocaleString('pt-BR', {
+    return n.toLocaleString(locale, {
       minimumFractionDigits: fractionDigits,
       maximumFractionDigits: fractionDigits,
     });
   }
 
   if (unit === 'raw') {
-    return n.toLocaleString('pt-BR', {
+    return n.toLocaleString(locale, {
       minimumFractionDigits: fractionDigits,
       maximumFractionDigits: fractionDigits,
     });
   }
 
-  return formatPercent(n, fractionDigits);
+  return formatPercent(n, fractionDigits, locale);
 }
 
 export function isLevelUnit(unit: IndicatorUnit | undefined): boolean {
   return unit === 'brl' || unit === 'brl_millions' || unit === 'index';
 }
 
-export function formatMonthYear(iso: string): string {
+export function formatMonthYear(iso: string, locale: Locale = defaultLocale): string {
   const { year, month } = parseISO(iso);
+  if (locale !== defaultLocale) return localizedDate(iso, locale, { month: 'long', year: 'numeric' });
   return `${MONTHS_PT[month - 1]}/${year}`;
 }
 
-export function formatMonthShort(iso: string): string {
+export function formatMonthShort(iso: string, locale: Locale = defaultLocale): string {
   const { month } = parseISO(iso);
+  if (locale !== defaultLocale) return localizedDate(iso, locale, { month: 'short' });
   return MONTHS_PT_SHORT[month - 1];
 }
 
-export function formatDateLong(iso: string): string {
+export function formatDateLong(iso: string, locale: Locale = defaultLocale): string {
   const { year, month, day } = parseISO(iso);
+  if (locale !== defaultLocale) return localizedDate(iso, locale, { dateStyle: 'long' });
   return `${day} de ${MONTHS_PT[month - 1]} de ${year}`;
 }
 
-export function formatDateShort(iso: string): string {
+export function formatDateShort(iso: string, locale: Locale = defaultLocale): string {
   const { year, month, day } = parseISO(iso);
+  if (locale !== defaultLocale) return localizedDate(iso, locale, { year: 'numeric', month: '2-digit', day: '2-digit' });
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${pad(day)}/${pad(month)}/${year}`;
 }
@@ -185,4 +191,10 @@ export function groupByYearDesc(values: IndicatorValue[]): Array<{ year: number;
   return Array.from(byYear.entries())
     .sort((a, b) => b[0] - a[0])
     .map(([year, vs]) => ({ year, values: vs }));
+}
+
+function localizedDate(iso: string, locale: Locale, options: Intl.DateTimeFormatOptions): string {
+  const { year, month, day } = parseISO(iso);
+  return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' })
+    .format(new Date(Date.UTC(year, month - 1, day)));
 }

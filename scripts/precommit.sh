@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pre-commit / release smoke check: ruff + validate-build + pnpm check.
+# Pre-commit / release smoke check: lint, artifacts, site and i18n.
 # Pytest fica fora deste wrapper porque pode ser longo — rode em paralelo via:
 #   .venv/bin/pytest pipeline/ -q  (em outro terminal ou run_in_background)
 #
@@ -33,6 +33,21 @@ else
   echo "✗ astro check falhou (log: /tmp/astro-check.log)"
   exit 1
 fi
+
+step "i18n helper tests"
+(cd site && node tests/i18n.test.mjs)
+.venv/bin/pytest scripts/tests/test_validate_i18n.py -q
+
+step "site build"
+if (cd site && pnpm build >/tmp/astro-build.log 2>&1); then
+  echo "✓ site build ok"
+else
+  tail -20 /tmp/astro-build.log
+  exit 1
+fi
+
+step "validate i18n"
+.venv/bin/python scripts/validate_i18n.py
 
 echo
 echo "✓ Pre-commit OK. Pytest separado: .venv/bin/pytest pipeline/ -q"

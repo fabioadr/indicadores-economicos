@@ -2,6 +2,7 @@
 # fast: executar um procedimento. balanced: interpretar fontes e resultados.
 # reasoning: reconciliar evidências e decisões entre vários componentes.
 [skills]
+localize-site = { model_class = "balanced", effort = "medium" }
 add-comparison-group = { model_class = "balanced", effort = "medium" }
 add-indicator = { model_class = "reasoning", effort = "high" }
 debug-collection = { model_class = "reasoning", effort = "high" }

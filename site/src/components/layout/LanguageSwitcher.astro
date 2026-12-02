@@ -1,0 +1,18 @@
+---
+import { localeInfo, type Locale, pageAlternates } from '../../lib/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const alternates = pageAlternates(Astro.url.pathname);
+---
+
+{alternates.length > 1 && (
+  <nav aria-label={localeInfo[locale].languageMenu} class="mx-auto max-w-[1100px] px-6 pt-4">
+    <ul class="flex gap-4 text-sm">
+      {alternates.map(({ locale: language, path }) => (
+        <li><a href={path} lang={language} hreflang={language}
+          aria-current={language === locale ? 'page' : undefined}>{localeInfo[language].name}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}

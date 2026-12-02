@@ -1,0 +1,31 @@
+---
+name: localize-site
+description: Implementa ou revisa localização do site, equivalências de páginas e SEO multilíngue. Use para ampliar a infraestrutura i18n ou preparar um lote traduzido; apuração editorial segue as skills de notícias e guias.
+metadata:
+  routing-file: .agents/routing.toml
+---
+
+# Localização do site
+
+Leia `docs/i18n/PLANO.md` e identifique o lote solicitado. Fundação técnica pode avançar
+sem publicar traduções; o piloto público depende do baseline e da revisão editorial previstos no plano.
+
+- Preserve URLs portuguesas, valores compartilhados e o site estático. Não altere tracking.
+- Use `site/src/lib/i18n.ts` para locale, caminhos e equivalências; dicionários ficam em
+  `site/src/lib/`. Registre somente páginas completas, revisadas e realmente geradas.
+- Links sem equivalente podem apontar para a página portuguesa real, identificada por
+  `hreflang`. Nunca sintetize uma URL traduzida a partir do slug português.
+- Localize conteúdo visível, navegação, acessibilidade, datas, unidades, gráficos e metadados.
+  Não publique texto português sob URL inglesa/espanhola como fallback.
+- Cada página traduzida mantém canonical próprio. Alternates recíprocos incluem a própria
+  página; `x-default` só aponta para o equivalente português registrado.
+
+Validação determinística: `node site/tests/i18n.test.mjs`, `pnpm astro check` e `pnpm build`
+(dentro de `site/`), `.venv/bin/python scripts/validate_i18n.py` e os testes do validador.
+O validador verifica o build local, sem rede. Antes de commit/push, siga `release-check`;
+respeite a autorização vigente do usuário. Após publicar traduções, use `gsc-publication`
+quando houver autorização e acompanhe as rotas por idioma conforme o plano.
+
+Ao delegar, separe interface, validação e conteúdo por arquivos. Use a classe de modelo
+em `.agents/routing.toml`; execução de checks pode usar fast/low. Reporte apenas lote,
+checks, limitações relevantes e próximo passo. Mantenha o status do plano atualizado.

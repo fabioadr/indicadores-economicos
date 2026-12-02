@@ -188,6 +188,7 @@ junto do procedimento. Execute os comandos a partir da raiz do repositório.
 | Adicionar indicador | [add-indicator](.agents/skills/add-indicator/SKILL.md) |
 | Adicionar grupo de comparação | [add-comparison-group](.agents/skills/add-comparison-group/SKILL.md) |
 | Investigar erro de coleta | [debug-collection](.agents/skills/debug-collection/SKILL.md) (scripts em `scripts/debug/`) |
+| Implementar localização do site | [localize-site](.agents/skills/localize-site/SKILL.md) |
 | Checagem antes de commit/push | [release-check](.agents/skills/release-check/SKILL.md) |
 | Smoke test de milestone | [smoke-test-milestone](.agents/skills/smoke-test-milestone/SKILL.md) |
 | Consultar ou atualizar GA4, comparar com GSC | [ga4-analytics](.agents/skills/ga4-analytics/SKILL.md) |
@@ -198,6 +199,20 @@ junto do procedimento. Execute os comandos a partir da raiz do repositório.
 | Definir linha editorial e fazer curadoria | [editorial-strategy](.agents/skills/editorial-strategy/SKILL.md) |
 | Escrever explicativo ou guia | [write-indicator-guide](.agents/skills/write-indicator-guide/SKILL.md) |
 | Apurar notícia de indicador | [write-indicator-news](.agents/skills/write-indicator-news/SKILL.md) |
+
+### Autonomia e orquestração
+
+Durante a implementação da internacionalização, o usuário autorizou commits e pushes em lotes
+validados; o orquestrador decide quando enviar. Preserve alterações alheias a cada lote.
+Resolva decisões rotineiras e reversíveis (criticidade 1 e 2); consulte o usuário apenas em
+criticidade 3, quando faltar uma decisão indispensável que o agente não possa tomar com segurança.
+Permissões técnicas do ambiente continuam valendo.
+
+Delegue tarefas delimitadas quando útil, com modelo e esforço adequados conforme o roteamento;
+não eleve o custo sem necessidade. Dê a cada agente um escopo de arquivos e peça resposta sucinta.
+Concentre a suíte completa e o build final no orquestrador para evitar checks duplicados;
+subagentes validam apenas seu escopo. Mantenha comunicações com o usuário curtas. Transforme trabalho determinístico recorrente em scripts
+e fluxos recorrentes sem procedimento adequado em skills, registradas e sincronizadas nesta seção.
 
 ### Perfis de trabalho
 

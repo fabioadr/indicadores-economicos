@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { localeFromPath, localeInfo, pageAlternates } from '../lib/i18n';
+import LanguageSwitcher from '../components/layout/LanguageSwitcher.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -22,6 +24,9 @@ const {
   socialImage, publishedTime, modifiedTime, articleSection,
 } = Astro.props;
 
+const locale = localeFromPath(Astro.url.pathname);
+const alternates = pageAlternates(Astro.url.pathname);
+const defaultAlternate = alternates.find((entry) => entry.locale === 'pt-BR');
 const SITE_NAME = 'Indicadores Econômicos Hoje';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
@@ -37,7 +42,7 @@ const structuredData = {
     },
     {
       '@type': 'WebSite', '@id': origin + '#website',
-      name: SITE_NAME, url: origin, inLanguage: 'pt-BR',
+      name: SITE_NAME, url: origin, inLanguage: locale,
       publisher: { '@id': origin + '#organization' },
     },
     ...pageNodes,
@@ -51,7 +56,7 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,12 +64,14 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((entry) => <link rel="alternate" hreflang={entry.locale} href={new URL(entry.path, Astro.site).href} />)}
+    {defaultAlternate && <link rel="alternate" hreflang="x-default" href={new URL(defaultAlternate.path, Astro.site).href} />}
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={localeInfo[locale].og} />
     {socialImage && (
       <>
         <meta property="og:image" content={imageUrl} />
@@ -134,11 +141,12 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
         src={`https://www.facebook.com/tr?id=${FB_PIXEL_ID}&ev=PageView&noscript=1`}
       />
     </noscript>
-    <Header />
+    <Header locale={locale} />
+    <LanguageSwitcher locale={locale} />
     <main class="max-w-[1100px] mx-auto px-6 py-12 md:py-16">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
     <style is:global>
       a { text-decoration: underline; text-underline-offset: 3px; }
       a.no-underline { text-decoration: none; }
