@@ -1,0 +1,77 @@
+---
+import Card from '../ui/Card.astro';
+import CategoryPill from '../ui/CategoryPill.astro';
+import Disclaimer from '../ui/Disclaimer.astro';
+import { calendarIndicatorName, calendarMessages } from '../../lib/calendar-messages';
+import type { CalendarEntry } from '../../lib/data';
+import { formatDateLong, formatMonthYear } from '../../lib/format';
+import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
+
+interface Props {
+  calendar: readonly CalendarEntry[];
+  locale?: Locale;
+}
+
+const { calendar, locale = defaultLocale } = Astro.props;
+const labels = calendarMessages[locale];
+---
+
+<div class="space-y-10">
+  <header class="space-y-4">
+    <p class="text-xs uppercase tracking-wide text-ink-faint">{labels.eyebrow}</p>
+    <h1 id="release-calendar-title" class="font-display text-4xl font-semibold text-ink">{labels.title}</h1>
+    <p class="text-base text-ink-muted leading-relaxed max-w-2xl">{labels.intro}</p>
+  </header>
+
+  {calendar.length > 0 ? (
+    <Card class="p-0 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table aria-labelledby="release-calendar-title" class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border text-left text-ink-faint">
+              <th scope="col" class="px-4 py-3 font-medium uppercase tracking-wide text-xs">{labels.columns.date}</th>
+              <th scope="col" class="px-4 py-3 font-medium uppercase tracking-wide text-xs">{labels.columns.indicator}</th>
+              <th scope="col" class="px-4 py-3 font-medium uppercase tracking-wide text-xs">{labels.columns.category}</th>
+              <th scope="col" class="px-4 py-3 font-medium uppercase tracking-wide text-xs">{labels.columns.reference}</th>
+              <th scope="col" class="px-4 py-3 font-medium uppercase tracking-wide text-xs">{labels.columns.source}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {calendar.map((entry) => {
+              const href = navigationPath(`/${entry.slug}/`, locale);
+              const targetLocale = localeFromPath(href);
+              return (
+                <tr class="border-b border-border last:border-0 hover:bg-bg-elevated">
+                  <td class="px-4 py-3 text-ink whitespace-nowrap">
+                    <time datetime={entry.next_release.date}>{formatDateLong(entry.next_release.date, locale)}</time>
+                  </td>
+                  <td class="px-4 py-3">
+                    <a href={href} hreflang={targetLocale === locale ? undefined : targetLocale} class="no-underline hover:text-ink">
+                      <span class="font-medium text-ink">{entry.code}</span>
+                      <span class="text-ink-faint"> — {calendarIndicatorName(entry, locale)}</span>
+                    </a>
+                  </td>
+                  <td class="px-4 py-3">
+                    <CategoryPill category={entry.category} locale={locale} />
+                  </td>
+                  <td class="px-4 py-3 text-ink-muted whitespace-nowrap">
+                    {entry.reference_date ? (
+                      <time datetime={entry.reference_date.slice(0, 7)}>{formatMonthYear(entry.reference_date, locale)}</time>
+                    ) : '—'}
+                  </td>
+                  <td class="px-4 py-3 text-ink-muted whitespace-nowrap">
+                    {labels.source[entry.next_release.source]}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+  ) : (
+    <p class="text-sm text-ink-muted">{labels.empty}</p>
+  )}
+
+  <Disclaimer variant="card" locale={locale} />
+</div>

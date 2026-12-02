@@ -2,8 +2,7 @@
 import { getCollection } from 'astro:content';
 import ArticleLinks from '../../components/domain/ArticleLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import IndicatorCard from '../../components/domain/IndicatorCard.astro';
-import Disclaimer from '../../components/ui/Disclaimer.astro';
+import CategoryOverview from '../../components/domain/CategoryOverview.astro';
 import { loadIndex } from '../../lib/data';
 import type { CategoryKey } from '../../lib/data';
 import { categoryLabel, categorySlug } from '../../lib/format';
@@ -56,26 +55,9 @@ const meta = {
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
-  <div class="space-y-10">
-    <header class="space-y-4">
-      <p class="text-xs uppercase tracking-wide text-ink-faint">Categoria</p>
-      <h1 class="font-display text-4xl font-semibold text-ink">{label}</h1>
-      <p class="text-base text-ink-muted leading-relaxed max-w-2xl">{description}</p>
-      {articleGroups.length > 0 && (
-        <a class="inline-block text-sm font-medium" href="#artigos-relacionados">Ver artigos sobre {label.toLocaleLowerCase('pt-BR')}</a>
-      )}
-    </header>
-
-    {indicators.length > 0 ? (
-      <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {indicators.map((ind) => <IndicatorCard indicator={ind} />)}
-      </section>
-    ) : (
-      <p class="text-sm text-ink-muted">Sem indicadores nesta categoria ainda.</p>
-    )}
-
+  <CategoryOverview label={label} description={description} indicators={indicators}>
     {articleGroups.length > 0 && (
-      <section id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
+      <section slot="related-articles" id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
         <h2 id="related-articles-heading" class="font-display text-2xl font-semibold">Artigos relacionados</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {articleGroups.map(({ indicator, articles: group }) => (
@@ -90,6 +72,5 @@ const meta = {
       </section>
     )}
 
-    <Disclaimer variant="card" />
-  </div>
+  </CategoryOverview>
 </BaseLayout>

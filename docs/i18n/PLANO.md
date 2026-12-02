@@ -130,3 +130,29 @@ Nenhuma tradução editorial foi publicada; o registro de traduções permanece 
 Ainda pendentes na etapa 1: schemas/arquivos dos conteúdos localizados, páginas de erro,
 interface das páginas de categoria e calendário, componentes de indicadores e gráficos.
 Baseline, glossário e revisão humana da etapa 0 continuam necessários antes do piloto público.
+
+## Implementação — terceiro lote (2026-12-02)
+
+- Sete componentes de indicadores recebem locale: cards, resumo, tabelas históricas e
+  anuais, vigências, destaques salariais e gráficos. Formatação e rótulos usam o mesmo dado.
+- Nomes e descrições de indicadores em EN/ES são entradas editoriais explícitas; a ausência
+  gera erro no build em vez de exibir automaticamente o texto português.
+- Gráficos estrangeiros exigem `localizedChart` explícito; sem ele o componente mostra
+  uma mensagem no idioma solicitado, sem reutilizar o PNG português.
+- `CategoryOverview` e `ReleaseCalendar` tornam a interface reutilizável por idioma.
+  As páginas portuguesas os utilizam e preservam dados, textos, URLs e metadados.
+- Badges de categoria, valores e filtros de período recebem locale. Links sem tradução
+  mantêm destino português real com `hreflang` correspondente.
+- `calendar-messages.ts` contém nomes candidatos em EN/ES para os códigos atuais.
+  São preparação técnica, sujeitos à revisão humana/glossário antes do piloto público.
+- `node site/tests/i18n-components.test.mjs` gera e valida fixtures PT/EN/ES num build
+  temporário sem conteúdo editorial, instalação ou rotas novas no checkout. O smoke está
+  integrado ao pré-commit e ao workflow de localização.
+
+Validação: 196 testes do pipeline, 8 do validador, 4 de helpers e smoke dos componentes
+nos três idiomas; Ruff, Astro check, build estático e validação de sitemap/alternates.
+O registro de traduções permanece vazio e nenhuma rota EN/ES foi publicada.
+
+Próximo lote: schemas/arquivos de conteúdo localizado, páginas de erro e montagem das
+páginas a partir do conteúdo revisado. A etapa 1 ainda está em andamento. Baseline,
+glossário e revisão humana da etapa 0 continuam condicionando o piloto público.

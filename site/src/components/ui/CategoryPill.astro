@@ -1,13 +1,16 @@
 ---
 import type { CategoryKey } from '../../lib/data';
 import { categoryLabel, categorySlug } from '../../lib/format';
+import { defaultLocale, navigationPath, localeFromPath, type Locale } from '../../lib/i18n';
+import { translatedCategoryLabels } from '../../lib/messages';
 
 interface Props {
   category: CategoryKey;
   asLink?: boolean;
+  locale?: Locale;
 }
 
-const { category, asLink = false } = Astro.props;
+const { category, asLink = false, locale = defaultLocale } = Astro.props;
 
 const colorClass: Record<CategoryKey, string> = {
   inflacao: 'bg-cat-inflacao/10 text-cat-inflacao border-cat-inflacao/20',
@@ -20,13 +23,14 @@ const colorClass: Record<CategoryKey, string> = {
 };
 
 const baseClass = `inline-flex items-center gap-1 px-2 py-1 text-xs font-medium border rounded-full uppercase tracking-wide ${colorClass[category]}`;
-const label = categoryLabel(category);
-const href = `/${categorySlug(category)}/`;
+const label = locale === 'pt-BR' ? categoryLabel(category) : translatedCategoryLabels[locale][category];
+const href = navigationPath(`/${categorySlug(category)}/`, locale);
+const targetLocale = localeFromPath(href);
 ---
 
 {
   asLink ? (
-    <a href={href} class={baseClass}>{label}</a>
+    <a href={href} hreflang={targetLocale === locale ? undefined : targetLocale} class={baseClass}>{label}</a>
   ) : (
     <span class={baseClass}>{label}</span>
   )

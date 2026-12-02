@@ -1,8 +1,10 @@
 ---
 import type { IndicatorUnit } from '../../lib/data';
 import { formatValue } from '../../lib/format';
+import { defaultLocale, type Locale } from '../../lib/i18n';
 
 interface Props {
+  locale?: Locale;
   value: number | null | undefined;
   unit?: IndicatorUnit | 'raw';
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -12,6 +14,7 @@ interface Props {
 
 const {
   value,
+  locale = defaultLocale,
   unit = 'percent',
   size = 'md',
   fractionDigits = 2,
@@ -25,7 +28,7 @@ const sizeClass = {
   xl: 'text-6xl',
 }[size];
 
-const formatted = formatValue(value, unit, fractionDigits);
+const formatted = formatValue(value, unit, fractionDigits, locale);
 ---
 
 <span class={`font-display font-semibold tabular-nums ${sizeClass} ${extraClass}`}>

@@ -1,0 +1,175 @@
+---
+import CategoryOverview from '../../src/components/domain/CategoryOverview.astro';
+import IndicatorCard from '../../src/components/domain/IndicatorCard.astro';
+import IndicatorChart from '../../src/components/domain/IndicatorChart.astro';
+import IndicatorHero from '../../src/components/domain/IndicatorHero.astro';
+import IndicatorTableHistory from '../../src/components/domain/IndicatorTableHistory.astro';
+import IndicatorTableSteps from '../../src/components/domain/IndicatorTableSteps.astro';
+import IndicatorTableYear from '../../src/components/domain/IndicatorTableYear.astro';
+import IndicatorWageHighlights from '../../src/components/domain/IndicatorWageHighlights.astro';
+import ReleaseCalendar from '../../src/components/domain/ReleaseCalendar.astro';
+import type { CalendarEntry, IndicatorDetail, WageHighlights } from '../../src/lib/data';
+import type { Locale } from '../../src/lib/i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'pt-BR' }, props: { locale: 'pt-BR' } },
+    { params: { locale: 'en' }, props: { locale: 'en' } },
+    { params: { locale: 'es' }, props: { locale: 'es' } },
+    { params: { locale: 'default' }, props: {} },
+  ];
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale } = Astro.props;
+const localization = {
+  'pt-BR': undefined,
+  en: {
+    name: 'Example rate',
+    shortDescription: 'English test description.',
+    category: 'Interest rates',
+    chart: {
+      src: '/charts/en/example.png',
+      alt: 'English chart labels',
+      caption: 'English chart caption',
+    },
+  },
+  es: {
+    name: 'Tasa de ejemplo',
+    shortDescription: 'Descripción de prueba en español.',
+    category: 'Tasas de interés',
+    chart: {
+      src: '/charts/es/example.png',
+      alt: 'Etiquetas del gráfico en español',
+      caption: 'Leyenda del gráfico en español',
+    },
+  },
+}[locale ?? 'pt-BR'];
+const category = {
+  label: localization?.category ?? 'Juros',
+  description: localization?.shortDescription ?? 'Descrição de teste em português.',
+  localizedNames: localization ? { FIXTURE: localization.name } : undefined,
+};
+
+const originalChart = {
+  src: '/charts/example.png',
+  alt: 'Rótulos do gráfico em português',
+  caption: 'Legenda do gráfico em português',
+};
+const localized = locale === 'en' || locale === 'es';
+const chartProps = localized
+  ? { ...originalChart, locale, localizedChart: localization?.chart }
+  : { ...originalChart, locale };
+const latest = {
+  reference_date: '2026-12-01',
+  value: 1234.5,
+  ytd: 6.75,
+  last_12m: null,
+  last_24m: 14.5,
+};
+const indicator: IndicatorDetail = {
+  code: 'FIXTURE',
+  slug: 'fixture-rate',
+  name: 'Taxa de exemplo',
+  short_description: 'Descrição de teste em português.',
+  long_description: '',
+  category: 'juros',
+  unit: 'percent',
+  frequency: 'monthly',
+  source: { name: 'Fixture', url: 'https://example.com' },
+  meta: { title: '', description: '' },
+  latest,
+  values: [
+    { ...latest, since_inception: null },
+    { ...latest, reference_date: '2025-12-01', value: 1000.25, since_inception: null },
+  ],
+  charts: { current_year: originalChart.src, history: originalChart.src },
+  last_collected_at: '2026-12-02',
+  next_release: { date: '2027-01-15', source: 'estimated' },
+  last_built_at: '2026-12-02',
+  steps: [
+    { from: '2026-01-01', until: '2026-12-01', value: 1600.5, change_brl: 100.5, change_pct: 6.7 },
+  ],
+};
+const highlights: WageHighlights = {
+  monthly: 1600.5,
+  daily: 53.35,
+  hourly: 7.28,
+  day_divisor: 30,
+  hour_divisor: 220,
+  previous_value: 1500,
+  adjustment_brl: 100.5,
+  adjustment_pct: 6.7,
+};
+const calendar: CalendarEntry[] = [
+  {
+    code: 'IPCA',
+    slug: 'fixture-ipca',
+    name: 'IPCA - Índice Nacional de Preços ao Consumidor Amplo',
+    category: 'inflacao',
+    frequency: 'monthly',
+    last_collected_at: null,
+    reference_date: '2026-12-01',
+    next_release: { date: '2027-01-14', source: 'official' },
+  },
+  {
+    code: 'INPC',
+    slug: 'fixture-inpc',
+    name: 'INPC - Índice Nacional de Preços ao Consumidor',
+    category: 'inflacao',
+    frequency: 'monthly',
+    last_collected_at: null,
+    reference_date: null,
+    next_release: { date: '2027-01-15', source: 'estimated' },
+  },
+];
+---
+
+<!doctype html>
+<html lang={locale ?? 'pt-BR'}>
+  <head><meta charset="utf-8" /><title>Localization smoke test</title></head>
+  <body>
+    <main>
+      <div data-fixture="card">
+        <IndicatorCard {indicator} {locale} localizedName={localization?.name} />
+      </div>
+      <div data-fixture="hero">
+        <IndicatorHero {indicator} {locale} localizedContent={localization} />
+      </div>
+      <div data-fixture="history">
+        <IndicatorTableHistory {indicator} {locale} />
+      </div>
+      <div data-fixture="year">
+        <IndicatorTableYear {indicator} {locale} />
+      </div>
+      <div data-fixture="steps">
+        <IndicatorTableSteps {indicator} {locale} localizedName={localization?.name} />
+      </div>
+      <div data-fixture="wage">
+        <IndicatorWageHighlights {highlights} {locale} />
+      </div>
+      <div data-fixture="chart">
+        <IndicatorChart {...chartProps} />
+      </div>
+      {localized && (
+        <div data-fixture="missing-chart">
+          <IndicatorChart {...originalChart} {locale} />
+        </div>
+      )}
+      <div data-fixture="calendar">
+        <ReleaseCalendar {calendar} {locale} />
+      </div>
+      <div data-fixture="category">
+        <CategoryOverview {...category} {locale} indicators={[indicator]}>
+          <div id="artigos-relacionados" slot="related-articles">{category.label}</div>
+        </CategoryOverview>
+      </div>
+      <div data-fixture="empty-category">
+        <CategoryOverview {...category} {locale} indicators={[]} />
+      </div>
+    </main>
+  </body>
+</html>

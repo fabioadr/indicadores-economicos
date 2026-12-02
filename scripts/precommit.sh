@@ -36,6 +36,7 @@ fi
 
 step "i18n helper tests"
 (cd site && node tests/i18n.test.mjs)
+node site/tests/i18n-components.test.mjs
 .venv/bin/pytest scripts/tests/test_validate_i18n.py -q
 
 step "site build"

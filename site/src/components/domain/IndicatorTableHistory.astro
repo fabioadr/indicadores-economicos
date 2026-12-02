@@ -10,13 +10,17 @@ import {
   reduceToMonthly,
   yearOf,
 } from '../../lib/format';
+import { defaultLocale, type Locale } from '../../lib/i18n';
+import { indicatorMessages } from '../../lib/indicator-messages';
 
 interface Props {
   indicator: IndicatorDetail;
+  locale?: Locale;
 }
 
-const { indicator } = Astro.props;
+const { indicator, locale = defaultLocale } = Astro.props;
 const unit = indicator.unit;
+const messages = indicatorMessages[locale];
 
 const monthlyValues = reduceToMonthly(indicator.values);
 
@@ -32,10 +36,10 @@ const monthIndexByDate = new Map<string, number>();
 
 <section class="space-y-3">
   <header class="flex items-baseline justify-between">
-    <h2 class="font-display text-xl font-semibold text-ink">Tabela histórica</h2>
-    <p class="text-xs text-ink-faint">Selecione um ano para abrir</p>
+    <h2 class="font-display text-xl font-semibold text-ink">{messages.table.history}</h2>
+    <p class="text-xs text-ink-faint">{messages.table.selectYear}</p>
   </header>
-  <PeriodFilter slug={indicator.slug} totalRows={monthlyValues.length} />
+  <PeriodFilter slug={indicator.slug} totalRows={monthlyValues.length} locale={locale} />
   <div class="space-y-2" data-history-root data-slug={indicator.slug}>
     {groups.map((group) => (
       <details
@@ -45,28 +49,28 @@ const monthIndexByDate = new Map<string, number>();
       >
         <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between font-medium text-ink hover:bg-bg">
           <span>{group.year}</span>
-          <span class="text-xs text-ink-faint group-open:hidden">+ ver mês a mês</span>
-          <span class="text-xs text-ink-faint hidden group-open:inline">– recolher</span>
+          <span class="text-xs text-ink-faint group-open:hidden">{messages.table.expand}</span>
+          <span class="text-xs text-ink-faint hidden group-open:inline">{messages.table.collapse}</span>
         </summary>
         <div class="border-t border-border">
-          <DataTable caption={`Valores de ${indicator.code} em ${group.year}`}>
+          <DataTable caption={messages.table.values(indicator.code, group.year)}>
             <thead>
               <tr>
-                <th scope="col">Mês</th>
-                <th scope="col">Valor</th>
-                <th scope="col">Acum. ano</th>
-                <th scope="col">12 meses</th>
+                <th scope="col">{messages.table.month}</th>
+                <th scope="col">{messages.table.value}</th>
+                <th scope="col">{messages.yearToDateShort}</th>
+                <th scope="col">{messages.months12}</th>
               </tr>
             </thead>
             <tbody>
               {group.values.map((row) => (
                 <tr data-month-index={monthIndexByDate.get(row.reference_date) ?? ''}>
                   <th scope="row" class="capitalize">
-                    {formatMonthShort(row.reference_date)}
+                    {formatMonthShort(row.reference_date, locale)}
                   </th>
-                  <td>{formatValue(row.value, unit)}</td>
-                  <td>{formatPercent(row.ytd)}</td>
-                  <td>{formatPercent(row.last_12m)}</td>
+                  <td>{formatValue(row.value, unit, 2, locale)}</td>
+                  <td>{formatPercent(row.ytd, 2, locale)}</td>
+                  <td>{formatPercent(row.last_12m, 2, locale)}</td>
                 </tr>
               ))}
             </tbody>

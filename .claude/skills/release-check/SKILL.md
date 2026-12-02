@@ -36,6 +36,7 @@ Rodar as 4 primeiras etapas em paralelo onde possível. Capturar exit codes; mos
    - FAIL: primeira linha de erro
 
 5. **I18n e build do site**: `node site/tests/i18n.test.mjs`,
+   `node site/tests/i18n-components.test.mjs`,
    `.venv/bin/pytest scripts/tests/test_validate_i18n.py -q`, `cd site && pnpm build`,
    `.venv/bin/python scripts/validate_i18n.py` (da raiz).
    - Execute o validador após o build, para verificar artefatos atuais.

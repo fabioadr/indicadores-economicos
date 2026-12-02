@@ -1,17 +1,22 @@
 ---
+import { defaultLocale, type Locale } from '../../lib/i18n';
+import { uiMessages } from '../../lib/ui-messages';
+
 interface Props {
   slug: string;
+  locale?: Locale;
   totalRows: number;
 }
 
-const { slug, totalRows } = Astro.props;
+const { slug, totalRows, locale = defaultLocale } = Astro.props;
 
+const labels = uiMessages[locale].periodFilter;
 const buttons = [
-  { period: '12', label: '12 meses' },
-  { period: '24', label: '24 meses' },
-  { period: '60', label: '5 anos' },
-  { period: '120', label: '10 anos' },
-  { period: 'all', label: 'Tudo' },
+  { period: '12', label: labels.months12 },
+  { period: '24', label: labels.months24 },
+  { period: '60', label: labels.years5 },
+  { period: '120', label: labels.years10 },
+  { period: 'all', label: labels.all },
 ] as const;
 ---
 
@@ -20,7 +25,7 @@ const buttons = [
   data-slug={slug}
   data-total={totalRows}
   role="group"
-  aria-label="Filtrar período da tabela histórica"
+  aria-label={labels.label}
 >
   {buttons.map((btn, i) => (
     <button

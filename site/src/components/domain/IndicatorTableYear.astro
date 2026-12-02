@@ -8,13 +8,17 @@ import {
   reduceToMonthly,
   yearOf,
 } from '../../lib/format';
+import { defaultLocale, type Locale } from '../../lib/i18n';
+import { indicatorMessages } from '../../lib/indicator-messages';
 
 interface Props {
   indicator: IndicatorDetail;
+  locale?: Locale;
 }
 
-const { indicator } = Astro.props;
+const { indicator, locale = defaultLocale } = Astro.props;
 const unit = indicator.unit;
+const messages = indicatorMessages[locale];
 
 const monthlyValues = reduceToMonthly(indicator.values);
 
@@ -28,26 +32,26 @@ const yearRows = monthlyValues
 <section class="space-y-3">
   <header class="flex items-baseline justify-between">
     <h2 class="font-display text-xl font-semibold text-ink">
-      Tabela {targetYear}
+      {messages.table.year(targetYear)}
     </h2>
-    <p class="text-xs text-ink-faint">Mensal</p>
+    <p class="text-xs text-ink-faint">{messages.table.monthly}</p>
   </header>
-  <DataTable caption={`Valores de ${indicator.code} em ${targetYear}`}>
+  <DataTable caption={messages.table.values(indicator.code, targetYear)}>
     <thead>
       <tr>
-        <th scope="col">Mês</th>
-        <th scope="col">Valor</th>
-        <th scope="col">Acum. ano</th>
-        <th scope="col">12 meses</th>
+        <th scope="col">{messages.table.month}</th>
+        <th scope="col">{messages.table.value}</th>
+        <th scope="col">{messages.yearToDateShort}</th>
+        <th scope="col">{messages.months12}</th>
       </tr>
     </thead>
     <tbody>
       {yearRows.map((row) => (
         <tr>
-          <th scope="row" class="capitalize">{formatMonthShort(row.reference_date)}</th>
-          <td>{formatValue(row.value, unit)}</td>
-          <td>{formatPercent(row.ytd)}</td>
-          <td>{formatPercent(row.last_12m)}</td>
+          <th scope="row" class="capitalize">{formatMonthShort(row.reference_date, locale)}</th>
+          <td>{formatValue(row.value, unit, 2, locale)}</td>
+          <td>{formatPercent(row.ytd, 2, locale)}</td>
+          <td>{formatPercent(row.last_12m, 2, locale)}</td>
         </tr>
       ))}
     </tbody>

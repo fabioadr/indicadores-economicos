@@ -26,7 +26,11 @@ sem publicar traduções; o piloto público depende do baseline e da revisão ed
 
 Validação determinística: `node site/tests/i18n.test.mjs`, `pnpm astro check` e `pnpm build`
 (dentro de `site/`), `.venv/bin/python scripts/validate_i18n.py` e os testes do validador.
-O validador verifica o build local, sem rede. Antes de commit/push, siga `release-check`;
+O validador verifica o build local, sem rede. O smoke de componentes é
+`node site/tests/i18n-components.test.mjs`: gera fixtures PT/EN/ES em diretório temporário,
+com dependências locais, sem criar rotas públicas ou instalar pacotes. Use-o ao alterar
+componentes localizados; o pré-commit também o executa. Nomes e descrições de indicadores
+em EN/ES são explícitos; gráficos só recebem asset localizado declarado, sem reutilizar PNG PT. Antes de commit/push, siga `release-check`;
 respeite a autorização vigente do usuário. Após publicar traduções, use `gsc-publication`
 quando houver autorização e acompanhe as rotas por idioma conforme o plano.
 

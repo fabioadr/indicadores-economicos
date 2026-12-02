@@ -1,46 +1,50 @@
 ---
 import type { WageHighlights } from '../../lib/data';
 import { formatPercent, formatValue } from '../../lib/format';
+import { defaultLocale, type Locale } from '../../lib/i18n';
+import { indicatorMessages } from '../../lib/indicator-messages';
 
 interface Props {
   highlights: WageHighlights;
+  locale?: Locale;
 }
 
-const { highlights } = Astro.props;
+const { highlights, locale = defaultLocale } = Astro.props;
+const { wage: messages } = indicatorMessages[locale];
 const adjustment = formatAdjustment(highlights.adjustment_brl, highlights.adjustment_pct);
 const previous =
   highlights.previous_value === null
     ? null
-    : formatValue(highlights.previous_value, 'brl');
+    : formatValue(highlights.previous_value, 'brl', 2, locale);
 
 function formatAdjustment(brl: number | null, pct: number | null): string {
   if (brl === null || pct === null) return '—';
   const sign = brl > 0 ? '+' : '';
-  return `${sign}${formatValue(brl, 'brl')} (${sign}${formatPercent(pct)})`;
+  return `${sign}${formatValue(brl, 'brl', 2, locale)} (${sign}${formatPercent(pct, 2, locale)})`;
 }
 ---
 
 <section class="space-y-3">
-  <h2 class="font-display text-xl font-semibold text-ink">Valor vigente</h2>
+  <h2 class="font-display text-xl font-semibold text-ink">{messages.currentValue}</h2>
   <dl class="grid grid-cols-2 md:grid-cols-4 gap-4">
     <div class="bg-bg-elevated border border-border rounded-lg p-4">
-      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">Mensal</dt>
-      <dd class="font-mono tabular-nums text-ink text-lg">{formatValue(highlights.monthly, 'brl')}</dd>
+      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.monthly}</dt>
+      <dd class="font-mono tabular-nums text-ink text-lg">{formatValue(highlights.monthly, 'brl', 2, locale)}</dd>
     </div>
     <div class="bg-bg-elevated border border-border rounded-lg p-4">
-      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">Diário</dt>
-      <dd class="font-mono tabular-nums text-ink text-lg">{formatValue(highlights.daily, 'brl')}</dd>
-      <p class="text-xs text-ink-faint mt-1">base {highlights.day_divisor} dias</p>
+      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.daily}</dt>
+      <dd class="font-mono tabular-nums text-ink text-lg">{formatValue(highlights.daily, 'brl', 2, locale)}</dd>
+      <p class="text-xs text-ink-faint mt-1">{messages.dayBasis(highlights.day_divisor)}</p>
     </div>
     <div class="bg-bg-elevated border border-border rounded-lg p-4">
-      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">Por hora</dt>
-      <dd class="font-mono tabular-nums text-ink text-lg">{formatValue(highlights.hourly, 'brl')}</dd>
-      <p class="text-xs text-ink-faint mt-1">base {highlights.hour_divisor} horas</p>
+      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.hourly}</dt>
+      <dd class="font-mono tabular-nums text-ink text-lg">{formatValue(highlights.hourly, 'brl', 2, locale)}</dd>
+      <p class="text-xs text-ink-faint mt-1">{messages.hourBasis(highlights.hour_divisor)}</p>
     </div>
     <div class="bg-bg-elevated border border-border rounded-lg p-4">
-      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">Reajuste do último degrau</dt>
+      <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.adjustment}</dt>
       <dd class="font-mono tabular-nums text-ink text-lg">{adjustment}</dd>
-      {previous && <p class="text-xs text-ink-faint mt-1">sobre {previous}</p>}
+      {previous && <p class="text-xs text-ink-faint mt-1">{messages.previousValue(previous)}</p>}
     </div>
   </dl>
 </section>

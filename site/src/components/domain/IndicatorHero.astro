@@ -3,62 +3,69 @@ import type { IndicatorDetail } from '../../lib/data';
 import CategoryPill from '../ui/CategoryPill.astro';
 import ValueDisplay from '../ui/ValueDisplay.astro';
 import { formatDateLong, formatMonthYear, formatPercent, formatValue } from '../../lib/format';
+import { defaultLocale, type Locale } from '../../lib/i18n';
+import { indicatorMessages, indicatorText } from '../../lib/indicator-messages';
 
 interface Props {
   indicator: IndicatorDetail;
+  locale?: Locale;
+  localizedContent?: { name: string; shortDescription: string };
 }
 
-const { indicator } = Astro.props;
+const { indicator, locale = defaultLocale, localizedContent } = Astro.props;
 const { latest, frequency, last_collected_at, next_release, unit } = indicator;
+const messages = indicatorMessages[locale];
+const name = indicatorText(locale, indicator.code, 'name', indicator.name, localizedContent?.name);
+const description = indicatorText(
+  locale, indicator.code, 'shortDescription', indicator.short_description, localizedContent?.shortDescription,
+);
 const refLabel = frequency === 'monthly'
-  ? formatMonthYear(latest.reference_date)
-  : formatDateLong(latest.reference_date);
-// Rótulo curto e legível derivado do nome ("CDI - Certificado..." -> "CDI",
-// "Selic acumulada no mês" -> idem). Usado na linha-líder "X hoje", que responde
-// à intenção de busca "<indicador> hoje" logo no topo (ver docs/SEO.md).
-const shortLabel = indicator.name.split(' - ')[0];
-const nextReleaseLabel = next_release ? formatDateLong(next_release.date) : null;
+  ? formatMonthYear(latest.reference_date, locale)
+  : formatDateLong(latest.reference_date, locale);
+// Keep the short name before the expansion of an acronym when the title includes one.
+const shortLabel = name.split(' - ')[0];
+const nextReleaseLabel = next_release ? formatDateLong(next_release.date, locale) : null;
 const isEstimated = next_release?.source === 'estimated';
 ---
 
 <section class="space-y-6">
   <div class="flex flex-wrap items-center gap-3">
-    <CategoryPill category={indicator.category} asLink />
+    <CategoryPill category={indicator.category} locale={locale} asLink />
     <span class="text-xs uppercase tracking-wide text-ink-faint font-mono">
       {indicator.code}
     </span>
   </div>
   <h1 class="font-display text-3xl md:text-4xl font-semibold text-ink leading-tight">
-    {indicator.name}
+    {name}
   </h1>
   <p class="text-lg text-ink-muted max-w-3xl">
-    <strong class="text-ink">{shortLabel} hoje</strong> ({refLabel}):
-    <span class="font-mono tabular-nums text-ink">{formatValue(latest.value, unit)}</span>
+    <strong class="text-ink">{messages.hero.today(shortLabel)}</strong> ({refLabel}):
+    <span class="font-mono tabular-nums text-ink">{formatValue(latest.value, unit, 2, locale)}</span>
   </p>
   <p class="text-base text-ink-muted leading-relaxed max-w-3xl">
-    {indicator.short_description}
+    {description}
   </p>
 
   <div class="bg-bg-elevated border border-border rounded-lg p-6 md:p-8 grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
     <div>
       <p class="text-xs uppercase tracking-wide text-ink-faint mb-2">
-        Último valor — {refLabel}
+        {messages.hero.latest(refLabel)}
       </p>
-      <ValueDisplay value={latest.value} unit={unit} size="xl" />
+      <ValueDisplay value={latest.value} unit={unit} size="xl" locale={locale} />
     </div>
     <dl class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 text-sm md:border-l md:border-border md:pl-8">
       <div>
-        <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">Acumulado no ano</dt>
-        <dd class="font-mono tabular-nums text-ink text-base">{formatPercent(latest.ytd)}</dd>
+        <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.hero.yearToDate}</dt>
+        <dd class="font-mono tabular-nums text-ink text-base">{formatPercent(latest.ytd, 2, locale)}</dd>
       </div>
       <div>
-        <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">12 meses</dt>
-        <dd class="font-mono tabular-nums text-ink text-base">{formatPercent(latest.last_12m)}</dd>
+        <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.months12}</dt>
+        <dd class="font-mono tabular-nums text-ink text-base">{formatPercent(latest.last_12m, 2, locale)}</dd>
       </div>
       {latest.last_24m !== undefined && latest.last_24m !== null && (
         <div>
-          <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">24 meses</dt>
-          <dd class="font-mono tabular-nums text-ink text-base">{formatPercent(latest.last_24m)}</dd>
+          <dt class="uppercase tracking-wide text-ink-faint text-xs mb-1">{messages.months24}</dt>
+          <dd class="font-mono tabular-nums text-ink text-base">{formatPercent(latest.last_24m, 2, locale)}</dd>
         </div>
       )}
     </dl>
@@ -68,16 +75,16 @@ const isEstimated = next_release?.source === 'estimated';
     <dl class="flex flex-wrap gap-x-8 gap-y-2 text-sm">
       {last_collected_at && (
         <div class="flex items-baseline gap-2">
-          <dt class="text-ink-faint">Atualizado em</dt>
-          <dd class="text-ink-muted">{formatDateLong(last_collected_at)}</dd>
+          <dt class="text-ink-faint">{messages.hero.updated}</dt>
+          <dd class="text-ink-muted">{formatDateLong(last_collected_at, locale)}</dd>
         </div>
       )}
       {nextReleaseLabel && (
         <div class="flex items-baseline gap-2">
-          <dt class="text-ink-faint">Próxima divulgação</dt>
+          <dt class="text-ink-faint">{messages.hero.nextRelease}</dt>
           <dd class="text-ink-muted">
             {nextReleaseLabel}
-            {isEstimated && <span class="text-ink-faint"> (estimativa)</span>}
+            {isEstimated && <span class="text-ink-faint">{messages.hero.estimated}</span>}
           </dd>
         </div>
       )}

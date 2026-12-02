@@ -4,43 +4,51 @@ import Card from '../ui/Card.astro';
 import CategoryPill from '../ui/CategoryPill.astro';
 import ValueDisplay from '../ui/ValueDisplay.astro';
 import { formatDateShort, formatMonthYear, formatPercent } from '../../lib/format';
+import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
+import { indicatorMessages, indicatorText } from '../../lib/indicator-messages';
 
 interface Props {
   indicator: IndicatorSummary;
+  locale?: Locale;
+  localizedName?: string;
 }
 
-const { indicator } = Astro.props;
+const { indicator, locale = defaultLocale, localizedName } = Astro.props;
 const { latest, next_release } = indicator;
 const unit = indicator.unit ?? 'percent';
+const messages = indicatorMessages[locale];
+const name = indicatorText(locale, indicator.code, 'name', indicator.name, localizedName);
+const href = navigationPath(`/${indicator.slug}/`, locale);
+const destinationLocale = localeFromPath(href);
 ---
 
 <Card as="article" class="hover:border-ink/30 transition-colors">
-  <a href={`/${indicator.slug}/`} class="no-underline block space-y-4">
+  <a href={href} hreflang={destinationLocale === locale ? undefined : destinationLocale} class="no-underline block space-y-4">
     <div class="flex items-center justify-between gap-2">
       <span class="font-display text-lg font-semibold text-ink">
         {indicator.code}
       </span>
-      <CategoryPill category={indicator.category} />
+      <CategoryPill category={indicator.category} locale={locale} />
     </div>
-    <p class="text-sm text-ink-muted leading-snug">{indicator.name}</p>
+    <p class="text-sm text-ink-muted leading-snug">{name}</p>
     <div class="flex items-baseline gap-2">
-      <ValueDisplay value={latest.value} unit={unit} size="lg" />
-      <span class="text-xs text-ink-faint">{formatMonthYear(latest.reference_date)}</span>
+      <ValueDisplay value={latest.value} unit={unit} size="lg" locale={locale} />
+      <span class="text-xs text-ink-faint">{formatMonthYear(latest.reference_date, locale)}</span>
     </div>
     <dl class="grid grid-cols-2 gap-2 text-xs text-ink-muted">
       <div>
-        <dt class="uppercase tracking-wide text-ink-faint">Acum. ano</dt>
-        <dd class="font-mono tabular-nums text-ink">{formatPercent(latest.ytd)}</dd>
+        <dt class="uppercase tracking-wide text-ink-faint">{messages.yearToDateShort}</dt>
+        <dd class="font-mono tabular-nums text-ink">{formatPercent(latest.ytd, 2, locale)}</dd>
       </div>
       <div>
-        <dt class="uppercase tracking-wide text-ink-faint">12 meses</dt>
-        <dd class="font-mono tabular-nums text-ink">{formatPercent(latest.last_12m)}</dd>
+        <dt class="uppercase tracking-wide text-ink-faint">{messages.months12}</dt>
+        <dd class="font-mono tabular-nums text-ink">{formatPercent(latest.last_12m, 2, locale)}</dd>
       </div>
     </dl>
     {next_release && (
       <p class="text-xs text-ink-faint">
-        Próxima: {formatDateShort(next_release.date)}
-        {next_release.source === 'estimated' && ' (est.)'}
+        {messages.card.nextRelease} {formatDateShort(next_release.date, locale)}
+        {next_release.source === 'estimated' && messages.card.estimated}
       </p>
     )}
   </a>
