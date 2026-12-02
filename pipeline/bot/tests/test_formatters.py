@@ -5,8 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-import pytest
-
 from pipeline.bot import formatters
 from pipeline.core.builder import BuildResult, DeployResult
 from pipeline.core.scheduler import CollectResult

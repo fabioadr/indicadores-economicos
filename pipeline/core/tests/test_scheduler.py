@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -40,20 +40,20 @@ def db_conn(tmp_path):
 
 
 def _ind(**overrides) -> Indicator:
-    base = dict(
-        id="i-1",
-        code="TEST",
-        slug="test",
-        name="Test",
-        category="inflacao",
-        frequency="monthly",
-        connector_type="bcb_sgs",
-        connector_config='{"series_id": 999}',
-        inception_date=__import__("datetime").date(2020, 1, 1),
-        expected_release_day=10,
-        active=True,
-        last_collected_at=None,
-    )
+    base = {
+        "id": "i-1",
+        "code": "TEST",
+        "slug": "test",
+        "name": "Test",
+        "category": "inflacao",
+        "frequency": "monthly",
+        "connector_type": "bcb_sgs",
+        "connector_config": '{"series_id": 999}',
+        "inception_date": date(2020, 1, 1),
+        "expected_release_day": 10,
+        "active": True,
+        "last_collected_at": None,
+    }
     base.update(overrides)
     return Indicator(**base)
 
@@ -68,7 +68,7 @@ def test_should_collect_true_when_never_collected():
 
 
 def test_should_collect_daily_threshold():
-    now = datetime(2025, 1, 10, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2025, 1, 10, 12, 0, tzinfo=UTC)
     fresh = (now - timedelta(hours=10)).isoformat()
     stale = (now - timedelta(hours=21)).isoformat()
     assert (
@@ -86,7 +86,7 @@ def test_should_collect_daily_threshold():
 
 
 def test_should_collect_biweekly_threshold():
-    now = datetime(2025, 1, 30, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2025, 1, 30, 12, 0, tzinfo=UTC)
     recent = (now - timedelta(days=10)).isoformat()
     old = (now - timedelta(days=15)).isoformat()
     assert (
@@ -104,7 +104,7 @@ def test_should_collect_biweekly_threshold():
 
 
 def test_should_collect_monthly_recent_returns_false():
-    now = datetime(2025, 4, 15, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2025, 4, 15, 12, 0, tzinfo=UTC)
     last = (now - timedelta(hours=12)).isoformat()
     # Sem precisar de conn: <24h sempre False.
     assert (
@@ -133,7 +133,7 @@ def test_should_collect_monthly_retries_until_value_arrives(db_conn):
     db_conn.commit()
 
     indicator = get_indicator_by_code(db_conn, "MON")
-    now = datetime(2025, 4, 15, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2025, 4, 15, 12, 0, tzinfo=UTC)
     last = (now - timedelta(days=2)).isoformat()
     indicator.last_collected_at = last
 
@@ -268,7 +268,7 @@ def test_run_all_skips_recently_collected(db_conn):
     db_conn.execute(
         "UPDATE indicators SET last_collected_at = ? WHERE id = ?",
         (
-            (datetime.now(tz=timezone.utc) - timedelta(hours=1)).isoformat(),
+            (datetime.now(tz=UTC) - timedelta(hours=1)).isoformat(),
             fresh.id,
         ),
     )

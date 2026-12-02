@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from typing import Self
 from urllib.parse import quote
 
 import httpx
@@ -64,7 +65,7 @@ class GscClient:
             self._http.close()
             self._http = None
 
-    def __enter__(self) -> GscClient:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *args: object) -> None:

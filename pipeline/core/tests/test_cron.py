@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 
 import pytest
+from croniter import CroniterBadCronError
 
 from pipeline.core.cron import is_cron_match, is_due, next_run, validate_frequency
 
@@ -44,7 +45,7 @@ class TestIsCronMatch:
         assert is_cron_match("0 8,18 * * *", dt_12) is False
 
     def test_invalid_expression_raises(self):
-        with pytest.raises(Exception):
+        with pytest.raises(CroniterBadCronError):
             is_cron_match("not a cron", datetime.now())
 
 

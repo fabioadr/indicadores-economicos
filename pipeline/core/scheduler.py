@@ -11,7 +11,7 @@ import json
 import logging
 import sqlite3
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from dateutil.relativedelta import relativedelta
 
@@ -19,8 +19,8 @@ from pipeline.connectors.base import get_connector
 from pipeline.core.aggregations import recompute_aggregations
 from pipeline.db.connection import (
     Indicator,
-    finish_collection_log,
     fetch_one,
+    finish_collection_log,
     get_last_value_date,
     list_active_indicators,
     record_skipped_collection,
@@ -46,7 +46,7 @@ class CollectResult:
 
 def _parse_iso_datetime(value: str) -> datetime:
     if value.endswith("Z"):
-        return datetime.fromisoformat(value[:-1]).replace(tzinfo=timezone.utc)
+        return datetime.fromisoformat(value[:-1]).replace(tzinfo=UTC)
     return datetime.fromisoformat(value)
 
 
@@ -77,15 +77,15 @@ def should_collect(
     `conn` só é necessário para indicadores `monthly` (consulta valor do mês
     anterior). Para `daily`/`biweekly` o argumento é ignorado.
     """
-    now = now or datetime.now(tz=timezone.utc)
+    now = now or datetime.now(tz=UTC)
     if indicator.last_collected_at is None:
         return True
 
     last = _parse_iso_datetime(indicator.last_collected_at)
     if last.tzinfo is None:
-        last = last.replace(tzinfo=timezone.utc)
+        last = last.replace(tzinfo=UTC)
     if now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
+        now = now.replace(tzinfo=UTC)
     elapsed_hours = (now - last).total_seconds() / 3600
 
     freq = indicator.frequency
@@ -141,7 +141,7 @@ def _run_collection(
             update_indicator_last_collected_at(
                 conn,
                 indicator.id,
-                datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             )
 
         finish_collection_log(
@@ -165,7 +165,7 @@ def _run_collection(
             from pipeline.bot import notifications
 
             notifications.send_collect_error(indicator, message)
-        except Exception:  # noqa: BLE001 — notificação nunca derruba pipeline
+        except Exception:
             logger.exception("Falha ao notificar erro de coleta")
         return CollectResult(
             code=indicator.code, added=0, updated=0, error=message
@@ -202,7 +202,7 @@ def run_all(
         from pipeline.core import release_calendar
 
         release_calendar.refresh_official_dates(conn)
-    except Exception:  # noqa: BLE001
+    except Exception:
         logger.exception("Falha ao atualizar calendário de divulgação")
 
     results: list[CollectResult] = []
@@ -218,6 +218,6 @@ def run_all(
             from pipeline.bot import notifications
 
             notifications.send_collect_success(results)
-        except Exception:  # noqa: BLE001
+        except Exception:
             logger.exception("Falha ao notificar resumo de coleta")
     return results

@@ -8,8 +8,8 @@ import httpx
 import pytest
 import respx
 
-from pipeline.connectors.bcb import BCB_BASE_URL, MAX_FETCH_ATTEMPTS, BCBSGSConnector
 from pipeline.connectors.base import FetchError, ParseError, get_connector
+from pipeline.connectors.bcb import BCB_BASE_URL, MAX_FETCH_ATTEMPTS, BCBSGSConnector
 
 SERIES_ID = 433
 URL = BCB_BASE_URL.format(series_id=SERIES_ID)

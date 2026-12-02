@@ -5,7 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from pipeline.core.wage import DAY_DIVISOR, HOUR_DIVISOR, derive_highlights, derive_steps
+from pipeline.core.wage import (
+    DAY_DIVISOR,
+    HOUR_DIVISOR,
+    derive_highlights,
+    derive_steps,
+)
 
 
 @dataclass

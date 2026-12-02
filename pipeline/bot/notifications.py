@@ -71,7 +71,7 @@ def send_message(text: str) -> None:
         logger.warning("Telegram sendMessage erro: %s", exc)
 
 
-def send_collect_success(results: list["CollectResult"]) -> None:
+def send_collect_success(results: list[CollectResult]) -> None:
     """Resumo de uma rodada de coleta. Chamado pelo scheduler.run_all."""
     if not results:
         return
@@ -81,13 +81,13 @@ def send_collect_success(results: list["CollectResult"]) -> None:
     send_message(text)
 
 
-def send_collect_error(indicator: "Indicator", error: str) -> None:
+def send_collect_error(indicator: Indicator, error: str) -> None:
     from pipeline.bot import formatters
 
     send_message(formatters.collect_error_message(indicator, error))
 
 
-def send_build_success(result: "BuildResult") -> None:
+def send_build_success(result: BuildResult) -> None:
     from pipeline.bot import formatters
 
     if not result.changed:
@@ -102,7 +102,7 @@ def send_build_error(exc: BaseException) -> None:
 
 
 def send_deploy_success(
-    deploy_result: "DeployResult", build_result: "BuildResult"
+    deploy_result: DeployResult, build_result: BuildResult
 ) -> None:
     if deploy_result.status != "success":
         return
@@ -117,7 +117,7 @@ def send_deploy_error(exc: BaseException) -> None:
     send_message(formatters.deploy_error_message(exc))
 
 
-def send_gsc_collect_success(result: "GscCollectResult") -> None:
+def send_gsc_collect_success(result: GscCollectResult) -> None:
     if not result.ok:
         return
     from pipeline.bot import formatters
@@ -131,7 +131,7 @@ def send_gsc_collect_error(error: str) -> None:
     send_message(formatters.gsc_collect_error_message(error))
 
 
-def send_gsc_report(briefing: "GscBriefing") -> None:
+def send_gsc_report(briefing: GscBriefing) -> None:
     from pipeline.bot import formatters
 
     send_message(formatters.gsc_report_message(briefing))

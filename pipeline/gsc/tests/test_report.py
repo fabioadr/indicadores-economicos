@@ -3,7 +3,11 @@ from __future__ import annotations
 from datetime import date
 
 from pipeline.gsc.client import GscRow
-from pipeline.gsc.persist import upsert_page_daily, upsert_query_daily, upsert_query_page_daily
+from pipeline.gsc.persist import (
+    upsert_page_daily,
+    upsert_query_daily,
+    upsert_query_page_daily,
+)
 from pipeline.gsc.report import build_briefing
 
 

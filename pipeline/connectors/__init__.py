@@ -1,5 +1,9 @@
 """Connectors package — registry of data source adapters."""
 
+from . import (
+    bcb,  # noqa: F401  — populates CONNECTORS registry
+    ibge_sidra,  # noqa: F401  — populates CONNECTORS registry
+)
 from .base import (
     BaseConnector,
     ConnectorError,
@@ -9,8 +13,6 @@ from .base import (
     get_connector,
     register,
 )
-from . import bcb  # noqa: F401  — populates CONNECTORS registry
-from . import ibge_sidra  # noqa: F401  — populates CONNECTORS registry
 
 __all__ = [
     "BaseConnector",

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 import uuid
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from pipeline.db.connection import execute, fetch_all, fetch_one
 from pipeline.gsc.client import GscRow
@@ -178,7 +178,7 @@ def start_sync_log(
     end: date | None,
 ) -> str:
     log_id = str(uuid.uuid4())
-    now = datetime.now(tz=timezone.utc).isoformat()
+    now = datetime.now(tz=UTC).isoformat()
     execute(
         conn,
         """
@@ -211,7 +211,7 @@ def finish_sync_log(
     start: date | None = None,
     end: date | None = None,
 ) -> None:
-    now = datetime.now(tz=timezone.utc).isoformat()
+    now = datetime.now(tz=UTC).isoformat()
     execute(
         conn,
         """

@@ -7,7 +7,6 @@ from datetime import date
 from pipeline.core import charts
 from pipeline.db.connection import IndicatorValue
 
-
 PNG_HEADER = b"\x89PNG\r\n\x1a\n"
 
 

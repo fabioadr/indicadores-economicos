@@ -6,7 +6,7 @@ o Telegram (parse_mode=HTML — escape feito aqui).
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html import escape
 from typing import TYPE_CHECKING
 
@@ -69,7 +69,8 @@ def _fmt_iso_local(ts: str | None) -> str:
     if not ts:
         return "—"
     try:
-        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        # Keep the existing fallback for timestamps with an embedded Z.
+        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))  # noqa: FURB162
         return dt.strftime("%d/%m %H:%M")
     except ValueError:
         return ts
@@ -97,9 +98,9 @@ def help_message() -> str:
 def status_message(
     *,
     active_count: int,
-    last_build: "BuildLog | None",
+    last_build: BuildLog | None,
     errors_24h: int,
-    schedule: "ScheduleOverride | None" = None,
+    schedule: ScheduleOverride | None = None,
 ) -> str:
     if last_build and last_build.finished_at:
         last_build_str = _fmt_iso_local(last_build.finished_at)
@@ -127,7 +128,7 @@ def status_message(
     )
 
 
-def format_schedule(cfg: "ScheduleOverride") -> str:
+def format_schedule(cfg: ScheduleOverride) -> str:
     """Mensagem detalhada para /agendamento."""
     from pipeline.core.cron import next_run as _next_run
 
@@ -144,7 +145,8 @@ def format_schedule(cfg: "ScheduleOverride") -> str:
         try:
             nr = _next_run(cfg.cron_expression, datetime.now())
             parts.append(f"Próxima execução: {_fmt_iso_local(nr.isoformat())}")
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001, S110
+            # Keep the schedule response available if the preview fails.
             pass
     parts.extend([
         "",
@@ -155,8 +157,8 @@ def format_schedule(cfg: "ScheduleOverride") -> str:
 
 
 def indicators_message(
-    indicators: list["Indicator"],
-    latest_by_id: dict[str, "IndicatorValue | None"],
+    indicators: list[Indicator],
+    latest_by_id: dict[str, IndicatorValue | None],
 ) -> str:
     if not indicators:
         return "📋 Nenhum indicador ativo."
@@ -183,8 +185,8 @@ def collect_starting_message(code: str) -> str:
 
 
 def collect_result_message(
-    result: "CollectResult",
-    latest: "IndicatorValue | None",
+    result: CollectResult,
+    latest: IndicatorValue | None,
     unit: str = "percent",
 ) -> str:
     if not result.ok:
@@ -212,7 +214,7 @@ def collect_result_message(
     return "\n".join(parts)
 
 
-def collect_summary_message(results: list["CollectResult"]) -> str:
+def collect_summary_message(results: list[CollectResult]) -> str:
     if not results:
         return "ℹ️ Nada a coletar."
     lines = ["📥 <b>Coleta concluída</b>", ""]
@@ -239,8 +241,8 @@ def collect_summary_message(results: list["CollectResult"]) -> str:
     return "\n".join(lines)
 
 
-def collect_error_message(indicator: "Indicator", error: str) -> str:
-    now = datetime.now(tz=timezone.utc).strftime("%d/%m %H:%M UTC")
+def collect_error_message(indicator: Indicator, error: str) -> str:
+    now = datetime.now(tz=UTC).strftime("%d/%m %H:%M UTC")
     return (
         "❌ <b>ERRO na coleta</b>\n\n"
         f"Indicador: {escape(indicator.code)}\n"
@@ -250,7 +252,7 @@ def collect_error_message(indicator: "Indicator", error: str) -> str:
     )
 
 
-def build_success_message(result: "BuildResult") -> str:
+def build_success_message(result: BuildResult) -> str:
     codes = ", ".join(escape(c) for c in result.changed)
     return (
         "🛠 <b>Build concluído</b>\n\n"
@@ -267,7 +269,7 @@ def build_error_message(exc: BaseException) -> str:
 
 
 def deploy_success_message(
-    deploy_result: "DeployResult", build_result: "BuildResult"
+    deploy_result: DeployResult, build_result: BuildResult
 ) -> str:
     codes = ", ".join(escape(c) for c in build_result.changed) or "—"
     sha = (deploy_result.commit_sha or "")[:7]
@@ -289,7 +291,7 @@ def deploy_error_message(exc: BaseException) -> str:
 
 
 def publish_summary_message(
-    build_result: "BuildResult", deploy_result: "DeployResult | None"
+    build_result: BuildResult, deploy_result: DeployResult | None
 ) -> str:
     if build_result.status == "no_changes":
         return "ℹ️ Nenhum indicador precisava de rebuild."
@@ -304,7 +306,7 @@ def publish_summary_message(
     return deploy_success_message(deploy_result, build_result)
 
 
-def logs_message(logs: list["CollectionLog"]) -> str:
+def logs_message(logs: list[CollectionLog]) -> str:
     if not logs:
         return "📭 Sem logs ainda."
     lines = [f"📜 <b>Últimos {len(logs)} eventos</b>", ""]
@@ -323,7 +325,7 @@ def logs_message(logs: list["CollectionLog"]) -> str:
     return "\n".join(lines)
 
 
-def errors_message(logs: list["CollectionLog"]) -> str:
+def errors_message(logs: list[CollectionLog]) -> str:
     if not logs:
         return "✅ Sem erros nas últimas 24h."
     lines = [f"⚠️ <b>{len(logs)} erro(s) nas últimas 24h</b>", ""]
@@ -340,7 +342,7 @@ def unauthorized_message() -> str:
 
 
 def _fmt_int(value: float) -> str:
-    return f"{int(round(value)):,}".replace(",", ".")
+    return f"{round(value):,}".replace(",", ".")
 
 
 def _fmt_ctr_ratio(ctr: float) -> str:
@@ -359,7 +361,7 @@ def _fmt_delta(current: float, previous: float) -> str:
     return f"{sign}{pct:.0f}%".replace(".", ",")
 
 
-def _fmt_query_line(stat: "QueryStat") -> str:
+def _fmt_query_line(stat: QueryStat) -> str:
     q = escape(stat.query)
     if len(q) > 60:
         q = q[:57] + "…"
@@ -373,7 +375,7 @@ def _fmt_query_line(stat: "QueryStat") -> str:
 
 
 def gsc_collect_error_message(error: str) -> str:
-    now = datetime.now(tz=timezone.utc).strftime("%d/%m %H:%M UTC")
+    now = datetime.now(tz=UTC).strftime("%d/%m %H:%M UTC")
     return (
         "❌ <b>ERRO na coleta GSC</b>\n\n"
         f"Hora: {now}\n"
@@ -382,7 +384,7 @@ def gsc_collect_error_message(error: str) -> str:
     )
 
 
-def gsc_collect_success_message(result: "GscCollectResult") -> str:
+def gsc_collect_success_message(result: GscCollectResult) -> str:
     start = result.start.isoformat() if result.start else "—"
     end = result.end.isoformat() if result.end else "—"
     return (
@@ -394,7 +396,7 @@ def gsc_collect_success_message(result: "GscCollectResult") -> str:
     )
 
 
-def gsc_report_message(briefing: "GscBriefing") -> str:
+def gsc_report_message(briefing: GscBriefing) -> str:
     cur = briefing.current
     prev = briefing.previous
     start = briefing.window_start.strftime("%d/%m")

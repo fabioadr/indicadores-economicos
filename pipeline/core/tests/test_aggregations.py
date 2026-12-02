@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from datetime import date
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -172,7 +173,7 @@ def test_since_inception_matches_full_accumulate(db_conn):
     assert rows[-1].since_inception == pytest.approx(expected_last)
     # Monotonic growth for positive percentages.
     sis = [r.since_inception for r in rows]
-    assert all(b >= a for a, b in zip(sis, sis[1:]))
+    assert all(b >= a for a, b in pairwise(sis))
     # First row's since_inception equals its own value.
     assert rows[0].since_inception == pytest.approx(0.5)
 

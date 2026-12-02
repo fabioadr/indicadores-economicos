@@ -23,9 +23,9 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
-from pipeline.db.connection import IndicatorValue  # noqa: E402
+from pipeline.db.connection import IndicatorValue
 
 PALETTE = {
     "inflacao": "#b91c1c",

@@ -54,9 +54,9 @@ def validate_frequency(expression: str) -> bool:
     if not parts:
         return False
     minutes_field = parts[0]
-    if minutes_field == "*" or "/" in minutes_field or "," in minutes_field or "-" in minutes_field:
-        return False
-    return True
+    return not (
+        minutes_field == "*" or "/" in minutes_field or "," in minutes_field or "-" in minutes_field
+    )
 
 
 def next_run(expression: str, dt: datetime) -> datetime:

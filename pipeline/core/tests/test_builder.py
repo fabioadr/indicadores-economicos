@@ -18,10 +18,9 @@ from pipeline.db.connection import (
     get_connection,
     get_indicator_by_code,
     get_last_successful_build,
-    list_active_indicators,
     start_build_log,
-    update_indicator_last_collected_at,
     update_indicator_last_built_at,
+    update_indicator_last_collected_at,
     upsert_value,
 )
 
@@ -201,7 +200,7 @@ def test_build_commit_message_format():
 def _git_calls_recorder(porcelain_output: str, *, push_should_fail: bool = False):
     calls: list[list[str]] = []
 
-    def fake_run(args, cwd, check, capture_output, text):  # noqa: ARG001
+    def fake_run(args, cwd, check, capture_output, text):
         calls.append(list(args))
         cmd = args[1] if len(args) > 1 else ""
         if cmd == "status":

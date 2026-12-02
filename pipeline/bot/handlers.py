@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from telegram import Update
 from telegram.constants import ParseMode
@@ -18,7 +18,8 @@ from pipeline import config
 from pipeline.bot import formatters
 from pipeline.bot.auth import authorized_only
 from pipeline.core import builder, scheduler
-from pipeline.core.cron import next_run as _cron_next_run, validate_frequency
+from pipeline.core.cron import next_run as _cron_next_run
+from pipeline.core.cron import validate_frequency
 from pipeline.db.connection import (
     apply_pending_migrations,
     get_active_schedule,
@@ -60,7 +61,7 @@ async def cmd_status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         try:
             indicators = list_active_indicators(conn)
             last_build = get_last_successful_build(conn)
-            since = datetime.now(tz=timezone.utc) - timedelta(hours=24)
+            since = datetime.now(tz=UTC) - timedelta(hours=24)
             errors = list_recent_collection_errors(conn, since)
             schedule = get_active_schedule(conn)
             return formatters.status_message(
@@ -205,7 +206,7 @@ async def cmd_publicar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 
     try:
         build_result, deploy_result, deploy_exc = await asyncio.to_thread(work)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.exception("publicar falhou")
         await _reply(update, formatters.build_error_message(exc))
         return
@@ -259,7 +260,7 @@ async def cmd_erros(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     def work() -> str:
         conn = get_connection(config.DB_PATH)
         try:
-            since = datetime.now(tz=timezone.utc) - timedelta(hours=24)
+            since = datetime.now(tz=UTC) - timedelta(hours=24)
             errors = list_recent_collection_errors(conn, since)
             return formatters.errors_message(errors)
         finally:

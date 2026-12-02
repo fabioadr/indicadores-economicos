@@ -67,18 +67,16 @@ def test_query_paginates_and_maps_rows(monkeypatch):
 @respx.mock
 def test_query_403_is_auth_error():
     respx.post(QUERY_URL).mock(return_value=httpx.Response(403, json={"error": "forbidden"}))
-    with GscClient(SITE, token="tok") as client:
-        with pytest.raises(GscAuthError, match="service account"):
-            client.query(date(2026, 9, 1), date(2026, 9, 1), ("query",))
+    with GscClient(SITE, token="tok") as client, pytest.raises(GscAuthError, match="service account"):
+        client.query(date(2026, 9, 1), date(2026, 9, 1), ("query",))
 
 
 @respx.mock
 def test_query_500_exhausted_raises_fetch_error(monkeypatch):
     monkeypatch.setattr("pipeline.gsc.client.time.sleep", lambda *_: None)
     respx.post(QUERY_URL).mock(return_value=httpx.Response(500, text="boom"))
-    with GscClient(SITE, token="tok") as client:
-        with pytest.raises(GscFetchError, match="500"):
-            client.query(date(2026, 9, 1), date(2026, 9, 1), ("query",))
+    with GscClient(SITE, token="tok") as client, pytest.raises(GscFetchError, match="500"):
+        client.query(date(2026, 9, 1), date(2026, 9, 1), ("query",))
 
 
 @respx.mock

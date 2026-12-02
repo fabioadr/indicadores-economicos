@@ -197,7 +197,8 @@ def collect(
             status="success",
         )
         return result
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
+        # Record all collection failures for callers that handle the result.
         finish_sync_log(
             conn,
             log_id,

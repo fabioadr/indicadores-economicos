@@ -103,8 +103,8 @@ def _latest_detail(v: IndicatorValue) -> dict:
 
 
 def _parse_iso(ts: str) -> datetime:
-    # Accept both "...Z" (UTC) and offset-aware "...+HH:MM" forms.
-    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    # Keep Z as a UTC offset marker and reject it as a date/time separator.
+    return datetime.fromisoformat(ts.replace("Z", "+00:00"))  # noqa: FURB162
 
 
 def needs_rebuild(ind: Indicator) -> bool:
@@ -470,10 +470,10 @@ def build(
                 from pipeline.bot import notifications
 
                 notifications.send_build_success(result)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 logger.exception("Falha ao notificar sucesso de build")
         return result
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.exception("build failed")
         finish_build_log(
             conn, log_id, status="error", error_message=str(exc),
@@ -483,7 +483,7 @@ def build(
                 from pipeline.bot import notifications
 
                 notifications.send_build_error(exc)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 logger.exception("Falha ao notificar erro de build")
         raise
 
@@ -576,7 +576,7 @@ def deploy(
                 from pipeline.bot import notifications
 
                 notifications.send_deploy_success(result, build_result)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 logger.exception("Falha ao notificar sucesso de deploy")
         return result
     except subprocess.CalledProcessError as exc:
@@ -590,16 +590,16 @@ def deploy(
                     f"git {' '.join(exc.cmd[1:])} falhou: {stderr or exc}"
                 )
                 notifications.send_deploy_error(wrapped)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 logger.exception("Falha ao notificar erro de deploy")
         raise
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.exception("deploy failed")
         if triggered_by != "telegram":
             try:
                 from pipeline.bot import notifications
 
                 notifications.send_deploy_error(exc)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 logger.exception("Falha ao notificar erro de deploy")
         raise

@@ -16,7 +16,6 @@ from pipeline.connectors.ibge_sidra import (
     IBGESIDRAConnector,
 )
 
-
 TABELA = 3065
 VARIAVEL = 355
 
