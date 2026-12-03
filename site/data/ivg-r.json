@@ -2484,10 +2484,16 @@
     "current_year": "/charts/ivg-r-2026.png",
     "history": "/charts/ivg-r-history.png"
   },
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/ivg-r-2026.png",
+      "history": "/charts/en/ivg-r-history.png"
+    }
+  },
   "last_collected_at": "2026-11-12T20:00:04Z",
   "next_release": {
     "date": "2026-12-25",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-02T16:01:06-03:00"
+  "last_built_at": "2026-12-03T08:00:08-03:00"
 }

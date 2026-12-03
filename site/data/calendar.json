@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:01:06-03:00",
+  "generated_at": "2026-12-03T08:00:08-03:00",
   "calendar": [
     {
       "code": "IGPDI",
@@ -38,19 +38,6 @@
       "next_release": {
         "date": "2026-12-11",
         "source": "official"
-      }
-    },
-    {
-      "code": "POUPSAL",
-      "slug": "poupanca-saldo",
-      "name": "Poupança - Saldo de depósitos (SBPE e rural)",
-      "category": "poupanca",
-      "frequency": "monthly",
-      "reference_date": "2026-10-01",
-      "last_collected_at": "2026-11-05T23:52:13Z",
-      "next_release": {
-        "date": "2026-12-20",
-        "source": "estimated"
       }
     },
     {
@@ -145,6 +132,19 @@
       }
     },
     {
+      "code": "POUPSAL",
+      "slug": "poupanca-saldo",
+      "name": "Poupança - Saldo de depósitos (SBPE e rural)",
+      "category": "poupanca",
+      "frequency": "monthly",
+      "reference_date": "2026-11-01",
+      "last_collected_at": "2026-12-03T11:00:07Z",
+      "next_release": {
+        "date": "2027-01-20",
+        "source": "estimated"
+      }
+    },
+    {
       "code": "IGPM",
       "slug": "igp-m",
       "name": "IGP-M - Índice Geral de Preços do Mercado",
@@ -190,7 +190,7 @@
       "category": "juros",
       "frequency": "monthly",
       "reference_date": "2026-12-01",
-      "last_collected_at": "2026-12-02T19:01:01Z",
+      "last_collected_at": "2026-12-03T11:00:07Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"

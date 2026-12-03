@@ -1916,10 +1916,16 @@
     "current_year": "/charts/financiamento-imobiliario-saldo-2026.png",
     "history": "/charts/financiamento-imobiliario-saldo-history.png"
   },
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/financiamento-imobiliario-saldo-2026.png",
+      "history": "/charts/en/financiamento-imobiliario-saldo-history.png"
+    }
+  },
   "last_collected_at": "2026-11-28T10:00:03Z",
   "next_release": {
     "date": "2026-12-25",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-02T16:01:06-03:00"
+  "last_built_at": "2026-12-03T08:00:08-03:00"
 }

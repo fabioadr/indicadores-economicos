@@ -3140,9 +3140,15 @@
     "current_year": "/charts/salario-minimo-2026.png",
     "history": "/charts/salario-minimo-history.png"
   },
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/salario-minimo-2026.png",
+      "history": "/charts/en/salario-minimo-history.png"
+    }
+  },
   "last_collected_at": "2026-11-10T18:18:32Z",
   "next_release": null,
-  "last_built_at": "2026-12-02T16:01:06-03:00",
+  "last_built_at": "2026-12-03T08:00:08-03:00",
   "steps": [
     {
       "from": "2026-01-01",

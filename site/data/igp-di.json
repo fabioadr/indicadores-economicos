@@ -3948,10 +3948,16 @@
     "current_year": "/charts/igp-di-2026.png",
     "history": "/charts/igp-di-history.png"
   },
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/igp-di-2026.png",
+      "history": "/charts/en/igp-di-history.png"
+    }
+  },
   "last_collected_at": "2026-11-10T18:18:30Z",
   "next_release": {
     "date": "2026-12-10",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-02T16:01:06-03:00"
+  "last_built_at": "2026-12-03T08:00:08-03:00"
 }

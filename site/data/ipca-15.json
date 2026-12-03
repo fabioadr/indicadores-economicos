@@ -2580,10 +2580,16 @@
     "current_year": "/charts/ipca-15-2026.png",
     "history": "/charts/ipca-15-history.png"
   },
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/ipca-15-2026.png",
+      "history": "/charts/en/ipca-15-history.png"
+    }
+  },
   "last_collected_at": "2026-11-26T18:00:02Z",
   "next_release": {
     "date": "2026-12-23",
     "source": "official"
   },
-  "last_built_at": "2026-12-02T16:01:06-03:00"
+  "last_built_at": "2026-12-03T08:00:08-03:00"
 }

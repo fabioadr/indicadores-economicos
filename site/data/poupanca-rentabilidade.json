@@ -38252,10 +38252,16 @@
     "current_year": "/charts/poupanca-rentabilidade-2026.png",
     "history": "/charts/poupanca-rentabilidade-history.png"
   },
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/poupanca-rentabilidade-2026.png",
+      "history": "/charts/en/poupanca-rentabilidade-history.png"
+    }
+  },
   "last_collected_at": "2026-11-18T12:07:08Z",
   "next_release": {
     "date": "2027-01-01",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-02T16:01:06-03:00"
+  "last_built_at": "2026-12-03T08:00:08-03:00"
 }

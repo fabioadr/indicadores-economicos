@@ -17,10 +17,10 @@
   },
   "latest": {
     "reference_date": "2026-12-01",
-    "value": 0.05,
-    "ytd": 12.821695011220013,
-    "last_12m": 12.821695011220013,
-    "last_24m": 28.992153715726808
+    "value": 0.1,
+    "ytd": 12.878077667397525,
+    "last_12m": 12.878077667397525,
+    "last_24m": 29.0566175606622
   },
   "values": [
     {
@@ -3897,21 +3897,27 @@
     },
     {
       "reference_date": "2026-12-01",
-      "value": 0.05,
-      "ytd": 12.821695011220013,
-      "last_12m": 12.821695011220013,
-      "last_24m": 28.992153715726808,
-      "since_inception": 6968089909560.436
+      "value": 0.1,
+      "ytd": 12.878077667397525,
+      "last_12m": 12.878077667397525,
+      "last_24m": 29.0566175606622,
+      "since_inception": 6971572213363.363
     }
   ],
   "charts": {
     "current_year": "/charts/selic-acumulada-2026.png",
     "history": "/charts/selic-acumulada-history.png"
   },
-  "last_collected_at": "2026-12-02T19:01:01Z",
+  "localized_charts": {
+    "en": {
+      "current_year": "/charts/en/selic-acumulada-2026.png",
+      "history": "/charts/en/selic-acumulada-history.png"
+    }
+  },
+  "last_collected_at": "2026-12-03T11:00:07Z",
   "next_release": {
     "date": "2027-02-01",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-02T16:01:06-03:00"
+  "last_built_at": "2026-12-03T08:00:08-03:00"
 }
