@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T08:00:08-03:00",
+  "generated_at": "2026-12-04T07:00:05-03:00",
   "calendar": [
     {
       "code": "IGPDI",
@@ -164,7 +164,7 @@
       "category": "juros",
       "frequency": "monthly",
       "reference_date": "2026-12-01",
-      "last_collected_at": "2026-12-02T19:00:59Z",
+      "last_collected_at": "2026-12-04T10:00:02Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -190,7 +190,7 @@
       "category": "juros",
       "frequency": "monthly",
       "reference_date": "2026-12-01",
-      "last_collected_at": "2026-12-03T11:00:07Z",
+      "last_collected_at": "2026-12-04T10:00:04Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
