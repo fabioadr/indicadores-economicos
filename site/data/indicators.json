@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T07:00:05-03:00",
+  "generated_at": "2026-12-05T07:00:18-03:00",
   "categories": {
     "juros": {
       "label": "Juros",
@@ -63,11 +63,11 @@
       "frequency": "monthly",
       "latest": {
         "reference_date": "2026-12-01",
-        "value": 0.1,
-        "ytd": 12.878077667397525,
-        "last_12m": 12.878077667397525
+        "value": 0.15,
+        "ytd": 12.934460323575081,
+        "last_12m": 12.934460323575081
       },
-      "last_collected_at": "2026-12-04T10:00:02Z",
+      "last_collected_at": "2026-12-05T10:00:03Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -326,11 +326,11 @@
       "frequency": "monthly",
       "latest": {
         "reference_date": "2026-12-01",
-        "value": 0.15,
-        "ytd": 12.934460323575081,
-        "last_12m": 12.934460323575081
+        "value": 0.2,
+        "ytd": 12.990842979752593,
+        "last_12m": 12.990842979752593
       },
-      "last_collected_at": "2026-12-04T10:00:04Z",
+      "last_collected_at": "2026-12-05T10:00:14Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
