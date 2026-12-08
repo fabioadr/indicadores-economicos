@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:00:18-03:00",
+  "generated_at": "2026-12-08T08:00:10-03:00",
   "categories": {
     "juros": {
       "label": "Juros",
@@ -63,11 +63,11 @@
       "frequency": "monthly",
       "latest": {
         "reference_date": "2026-12-01",
-        "value": 0.15,
-        "ytd": 12.934460323575081,
-        "last_12m": 12.934460323575081
+        "value": 0.2,
+        "ytd": 12.990842979752593,
+        "last_12m": 12.990842979752593
       },
-      "last_collected_at": "2026-12-05T10:00:03Z",
+      "last_collected_at": "2026-12-08T11:00:03Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -119,14 +119,14 @@
       "unit": "percent",
       "frequency": "monthly",
       "latest": {
-        "reference_date": "2026-10-01",
-        "value": 1.15,
-        "ytd": 4.888619149781226,
-        "last_12m": 5.004007119707921
+        "reference_date": "2026-11-01",
+        "value": 1.7,
+        "ytd": 6.6717256753275,
+        "last_12m": 6.778397401002878
       },
-      "last_collected_at": "2026-11-10T18:18:30Z",
+      "last_collected_at": "2026-12-08T11:00:04Z",
       "next_release": {
-        "date": "2026-12-10",
+        "date": "2027-01-10",
         "source": "estimated"
       }
     },
@@ -157,14 +157,14 @@
       "unit": "percent",
       "frequency": "monthly",
       "latest": {
-        "reference_date": "2026-10-01",
-        "value": 0.37,
-        "ytd": 6.224848964808394,
-        "last_12m": 6.735330534733097
+        "reference_date": "2026-11-01",
+        "value": 0.19,
+        "ytd": 6.426676177841539,
+        "last_12m": 6.6501721978150075
       },
-      "last_collected_at": "2026-11-10T18:18:31Z",
+      "last_collected_at": "2026-12-08T11:00:04Z",
       "next_release": {
-        "date": "2026-12-30",
+        "date": "2027-01-30",
         "source": "estimated"
       }
     },
@@ -326,11 +326,11 @@
       "frequency": "monthly",
       "latest": {
         "reference_date": "2026-12-01",
-        "value": 0.2,
-        "ytd": 12.990842979752593,
-        "last_12m": 12.990842979752593
+        "value": 0.25,
+        "ytd": 13.047225635930104,
+        "last_12m": 13.047225635930104
       },
-      "last_collected_at": "2026-12-05T10:00:14Z",
+      "last_collected_at": "2026-12-08T11:00:06Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -344,14 +344,14 @@
       "unit": "percent",
       "frequency": "monthly",
       "latest": {
-        "reference_date": "2026-11-04",
-        "value": 0.1696,
-        "ytd": 1.8225141517734578,
-        "last_12m": 1.9994816813692529
+        "reference_date": "2026-12-04",
+        "value": 0.1098,
+        "ytd": 1.9343152723121149,
+        "last_12m": 1.9343152723121149
       },
-      "last_collected_at": "2026-11-05T23:52:14Z",
+      "last_collected_at": "2026-12-08T11:00:06Z",
       "next_release": {
-        "date": "2027-01-01",
+        "date": "2027-02-01",
         "source": "estimated"
       }
     }

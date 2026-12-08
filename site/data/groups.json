@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:00:18-03:00",
+  "generated_at": "2026-12-08T08:00:10-03:00",
   "groups": [
     {
       "slug": "inflacao-oficial",
@@ -80,21 +80,21 @@
       ],
       "chart": "/charts/compare-indices-fgv.png",
       "latest": {
-        "reference_date": "2026-10-01",
+        "reference_date": "2026-11-01",
         "values": {
           "IGPM": {
-            "reference_date": "2026-10-01",
-            "value": 1.47,
-            "last_12m": 5.2464866840352675,
-            "ytd": 4.973583709258755,
-            "last_24m": 6.2191808696998585
+            "reference_date": "2026-11-01",
+            "value": 1.24,
+            "last_12m": 6.264628621638879,
+            "ytd": 6.2752561472535495,
+            "last_24m": 6.156267238385116
           },
           "IGPDI": {
-            "reference_date": "2026-10-01",
-            "value": 1.15,
-            "last_12m": 5.004007119707921,
-            "ytd": 4.888619149781226,
-            "last_24m": 5.775132395959859
+            "reference_date": "2026-11-01",
+            "value": 1.7,
+            "last_12m": 6.778397401002878,
+            "ytd": 6.6717256753275,
+            "last_24m": 6.318748415389619
           }
         }
       }
@@ -178,21 +178,21 @@
       ],
       "chart": "/charts/compare-construcao-civil.png",
       "latest": {
-        "reference_date": "2026-10-01",
+        "reference_date": "2026-11-01",
         "values": {
           "INCCM": {
-            "reference_date": "2026-10-01",
-            "value": 0.37,
-            "last_12m": 6.735330534733097,
-            "ytd": 6.224848964808394,
-            "last_24m": 13.55274914599216
+            "reference_date": "2026-11-01",
+            "value": 0.19,
+            "last_12m": 6.6501721978150075,
+            "ytd": 6.426676177841539,
+            "last_24m": 13.315238415706743
           },
           "IGPM": {
-            "reference_date": "2026-10-01",
-            "value": 1.47,
-            "last_12m": 5.2464866840352675,
-            "ytd": 4.973583709258755,
-            "last_24m": 6.2191808696998585
+            "reference_date": "2026-11-01",
+            "value": 1.24,
+            "last_12m": 6.264628621638879,
+            "ytd": 6.2752561472535495,
+            "last_24m": 6.156267238385116
           }
         }
       }

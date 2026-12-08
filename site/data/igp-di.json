@@ -16,11 +16,11 @@
     "description": "IGP-DI hoje: {value}% em {month_name}/{year}. Acumulado em 12 meses: {last_12m}%. Tabela atualizada e histórico completo do IGP-DI desde 1944."
   },
   "latest": {
-    "reference_date": "2026-10-01",
-    "value": 1.15,
-    "ytd": 4.888619149781226,
-    "last_12m": 5.004007119707921,
-    "last_24m": 5.775132395959859
+    "reference_date": "2026-11-01",
+    "value": 1.7,
+    "ytd": 6.6717256753275,
+    "last_12m": 6.778397401002878,
+    "last_24m": 6.318748415389619
   },
   "values": [
     {
@@ -3942,6 +3942,14 @@
       "last_12m": 5.004007119707921,
       "last_24m": 5.775132395959859,
       "since_inception": 678761962673.8989
+    },
+    {
+      "reference_date": "2026-11-01",
+      "value": 1.7,
+      "ytd": 6.6717256753275,
+      "last_12m": 6.778397401002878,
+      "last_24m": 6.318748415389619,
+      "since_inception": 690300916041.055
     }
   ],
   "charts": {
@@ -3954,10 +3962,10 @@
       "history": "/charts/en/igp-di-history.png"
     }
   },
-  "last_collected_at": "2026-11-10T18:18:30Z",
+  "last_collected_at": "2026-12-08T11:00:04Z",
   "next_release": {
-    "date": "2026-12-10",
+    "date": "2027-01-10",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-05T07:00:18-03:00"
+  "last_built_at": "2026-12-08T08:00:10-03:00"
 }

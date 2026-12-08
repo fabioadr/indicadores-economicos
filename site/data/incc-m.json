@@ -16,11 +16,11 @@
     "description": "INCC-M hoje: {value}% em {month_name}/{year}. Acumulado em 12 meses: {last_12m}%. Custo da construção civil: tabela atualizada e histórico desde 1989."
   },
   "latest": {
-    "reference_date": "2026-10-01",
-    "value": 0.37,
-    "ytd": 6.224848964808394,
-    "last_12m": 6.735330534733097,
-    "last_24m": 13.55274914599216
+    "reference_date": "2026-11-01",
+    "value": 0.19,
+    "ytd": 6.426676177841539,
+    "last_12m": 6.6501721978150075,
+    "last_24m": 13.315238415706743
   },
   "values": [
     {
@@ -3942,6 +3942,14 @@
       "last_12m": 6.735330534733097,
       "last_24m": 13.55274914599216,
       "since_inception": 786478393142.5765
+    },
+    {
+      "reference_date": "2026-11-01",
+      "value": 0.19,
+      "ytd": 6.426676177841539,
+      "last_12m": 6.6501721978150075,
+      "last_24m": 13.315238415706743,
+      "since_inception": 787972702089.7374
     }
   ],
   "charts": {
@@ -3954,10 +3962,10 @@
       "history": "/charts/en/incc-m-history.png"
     }
   },
-  "last_collected_at": "2026-11-10T18:18:31Z",
+  "last_collected_at": "2026-12-08T11:00:04Z",
   "next_release": {
-    "date": "2026-12-30",
+    "date": "2027-01-30",
     "source": "estimated"
   },
-  "last_built_at": "2026-12-05T07:00:18-03:00"
+  "last_built_at": "2026-12-08T08:00:10-03:00"
 }
