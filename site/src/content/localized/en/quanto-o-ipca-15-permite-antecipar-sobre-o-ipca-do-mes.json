@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "quanto-o-ipca-15-permite-antecipar-sobre-o-ipca-do-mes",
+  "locale": "en",
+  "path": "/en/articles/quanto-o-ipca-15-permite-antecipar-sobre-o-ipca-do-mes/",
+  "originalPath": "/artigos/quanto-o-ipca-15-permite-antecipar-sobre-o-ipca-do-mes/",
+  "title": "How much does the IPCA-15 tell you about the monthly IPCA?",
+  "body": "The IPCA-15 shows what happened to prices already surveyed. It provides a reference for tracking inflation before the IPCA release, though the two readings can diverge. The IBGE identifies differences in collection dates and geographic coverage.\n\nImagine a tariff rises in the last third of the month. The IPCA-15 survey may have ended before the increase. The IPCA survey may capture some of the new prices. Even if every other item in the example stays stable, the two indicators may show different results.\n\nUse the early reading to pose a question you can check. Note which groups drove the result and which price changes occurred after collection ended. When the IPCA comes out, check whether those changes appeared in the corresponding group. Applying a fixed gap between the rates would hide the effects of the different collection calendars.\n\n[Methodological differences described by the IBGE](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15) · [Historical data (in Portuguese)](/ipca-15/)",
+  "meta": {
+    "title": "How much does the IPCA-15 tell you about the monthly IPCA?",
+    "description": "Use the IPCA-15 to track price changes before the IPCA release. Survey dates and geographic coverage can make the two rates diverge."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

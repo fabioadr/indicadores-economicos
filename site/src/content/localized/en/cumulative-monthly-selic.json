@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "SELICAC",
+  "locale": "en",
+  "path": "/en/cumulative-monthly-selic/",
+  "originalPath": "/selic-acumulada/",
+  "name": "Cumulative monthly Selic rate",
+  "shortDescription": "The effective Selic rate compounded over each reference month, expressed as a monthly percentage. It can be compounded across months for year-to-date and 12-month changes.",
+  "longDescription": "## What the cumulative monthly Selic measures\n\nBanco Central do Brasil publishes the effective Selic rate compounded over the reference month in SGS series 4390. The value expresses the percentage accumulated during that month.\n\nThe [annualized effective Selic rate](/selic/) expresses a rate in percent per year. The cumulative monthly series is in percent per month. Multiply the monthly growth factors to calculate the year-to-date, 12-month or longer change. The same principle applies to the monthly DI rate (CDI).\n\n## Monthly Selic, annualized Selic and CDI\n\n- **Annualized effective Selic (4189)**: A rate expressed in percent per year on a 252-business-day basis. Do not compound the annualized observations as monthly returns.\n- **Cumulative monthly Selic (4390)**: The effective rate compounded over each month, expressed as a monthly percentage.\n- **Monthly DI rate, or CDI (4391)**: An interbank benchmark expressed as a monthly percentage. It is usually slightly below the cumulative monthly Selic.\n\nThe annualized and monthly series express the effective rate over different time bases. Comparing equivalent returns requires converting the annualized observation back to the corresponding monthly period and taking rounding into account.\n\n## How to use it\n\n- **Fixed-income benchmarks**: Track the effective Selic benchmark month by month for products such as Tesouro Selic and DI funds.\n- **Historical comparisons**: Compound 12 monthly rates to compare with inflation over the same period.\n- **Macroeconomic analysis**: Use it in analyses of the real cost of credit over time.\n\n## Source\n\n[Banco Central do Brasil](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros), Time Series Management System (SGS), series 4390.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil cumulative monthly Selic | Monthly and historical data",
+    "description": "Find Brazil’s effective Selic accumulated each month, plus year-to-date and 12-month measures and monthly history since 1986."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

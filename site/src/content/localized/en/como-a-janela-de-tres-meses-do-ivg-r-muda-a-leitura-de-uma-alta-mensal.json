@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-a-janela-de-tres-meses-do-ivg-r-muda-a-leitura-de-uma-alta-mensal",
+  "locale": "en",
+  "path": "/en/articles/como-a-janela-de-tres-meses-do-ivg-r-muda-a-leitura-de-uma-alta-mensal/",
+  "originalPath": "/artigos/como-a-janela-de-tres-meses-do-ivg-r-muda-a-leitura-de-uma-alta-mensal/",
+  "title": "How does the IVG-R’s three-month window affect a monthly increase?",
+  "body": "To calculate local medians, Banco Central do Brasil uses home loan valuations from the reference month and the previous two months. The median is the middle value when observations are ordered. With three hypothetical valuations of BRL 200,000, BRL 240,000 and BRL 700,000, the median is BRL 240,000. The arithmetic mean would be BRL 380,000.\n\nFrom August to September, for example, the window moves from June–August to July–September. July and August remain, June drops out and September comes in. The comparison between consecutive months therefore includes some of the same loans.\n\nBanco Central do Brasil then extracts the trend from the local series and weights their changes to produce the national indicator. Taking the median of three listings in your neighborhood illustrates the first calculation. Reproducing the index requires the loan valuation data and the remaining steps.\n\n[IVG-R historical data](/ivg-r/) · [IVG-R methodology](https://dadosabertos.bcb.gov.br/dataset/21340-indice-de-valores-de-garantia-de-imoveis-residenciais-financiados-ivg-r)",
+  "meta": {
+    "title": "How does the IVG-R’s three-month window affect a monthly increase? | Indicadores Econômicos Hoje",
+    "description": "Consecutive IVG-R readings draw on some of the same home loan valuations. A worked example shows how the three-month window moves."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

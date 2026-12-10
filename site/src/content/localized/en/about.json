@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "about",
+  "locale": "en",
+  "path": "/en/about/",
+  "originalPath": "/sobre/",
+  "title": "About the project",
+  "body": "**Indicadores Econômicos Hoje** is a static website that brings together Brazilian economic indicators and provides current tables and historical series.\n\n## How we collect the data\n\nOur pipeline fetches data from the Central Bank of Brazil’s Time Series Management System (SGS) and from IBGE’s SIDRA database. It runs daily and publishes updates automatically.\n\n## Available indicators\n\n- **IPCA** — Extended National Consumer Price Index (SGS series 433).\n- **CDI** — Monthly DI rate (SGS series 4391).\n- **TR** — Reference Rate (SGS series 226).\n\n## Why a static site\n\nA content delivery network serves the site as static HTML for fast loading. See the [privacy policy](/politica-de-privacidade/) for information about ads and audience measurement.",
+  "meta": {
+    "title": "About the project — Indicadores Econômicos Hoje",
+    "description": "Learn how Indicadores Econômicos Hoje collects and publishes Brazilian economic indicators."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

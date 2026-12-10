@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { comparisonFields } from './comparison-content';
 
 const text = z.string().trim().min(1);
 
@@ -9,6 +10,9 @@ export const institutionalPaths = {
   about: '/sobre/',
   contact: '/contato/',
   privacy: '/politica-de-privacidade/',
+  articles: '/artigos/',
+  calendar: '/calendario/',
+  comparisons: '/comparar/',
 } as const;
 
 const reviewed = z.strictObject({
@@ -32,6 +36,7 @@ const common = {
 };
 
 export const localizedContentSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ ...common, ...comparisonFields }),
   z.strictObject({
     ...common,
     kind: z.literal('page'),

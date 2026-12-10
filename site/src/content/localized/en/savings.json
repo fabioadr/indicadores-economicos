@@ -1,0 +1,16 @@
+{
+  "kind": "category",
+  "category": "poupanca",
+  "locale": "en",
+  "path": "/en/savings/",
+  "originalPath": "/poupanca/",
+  "label": "Savings",
+  "description": "Savings account balances and returns in Brazil. Track deposits in the Brazilian Savings and Loan System (SBPE) and returns under the rules introduced in 2012.",
+  "meta": {
+    "title": "Brazilian savings accounts | Balances and returns",
+    "description": "Savings account balances and returns in Brazil. Track deposits in the Brazilian Savings and Loan System (SBPE) and returns under the rules introduced in 2012."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

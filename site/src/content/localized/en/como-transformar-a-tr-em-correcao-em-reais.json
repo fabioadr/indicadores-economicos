@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-transformar-a-tr-em-correcao-em-reais",
+  "locale": "en",
+  "path": "/en/articles/como-transformar-a-tr-em-correcao-em-reais/",
+  "originalPath": "/artigos/como-transformar-a-tr-em-correcao-em-reais/",
+  "title": "How to convert the TR into an adjustment in Brazilian reais",
+  "body": "For an amount adjusted only by the TR over a full period, multiply the starting amount by the rate written as a decimal. A hypothetical TR of 0.15% is 0.0015. On BRL 8,000, the adjustment would be BRL 12, leaving an adjusted balance of BRL 8,012.\n\nIf the TR for the next consecutive period were 0.10%, the next factor would be 1.001. Applied to the updated balance, it would give BRL 8,020.01 after rounding. Each step uses the balance updated in the previous step.\n\nIf a contract also includes interest, principal repayments or contributions, each transaction may change the balance to which the adjustment applies. To check just the TR adjustment, identify the dates, starting balance and rate used on each line. Banco Central do Brasil’s Citizen Calculator lets you reproduce a simulation for specific dates.\n\n[BCB calculator for the TR](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPelaTR.do?aba=2&method=corrigirPelaTR) · [Historical data (in Portuguese)](/tr/)",
+  "meta": {
+    "title": "How to convert the TR into an adjustment in Brazilian reais",
+    "description": "For a full period adjusted only by the TR, multiply the starting amount by the rate as a decimal. Use the updated balance for the next period."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,7 +1,8 @@
 """Configuração dos grupos de comparação curados (Fase 2 / M14).
 
 Cada grupo gera um PNG `compare-{slug}.png` e uma entrada em `groups.json`,
-consumidos pelas páginas `/comparar/`.
+consumidos pelas páginas `/comparar/`. Com `title_en`, o grupo também gera
+`en/compare-{slug}.png`.
 
 Formato de `indicators` em cada grupo:
 
@@ -20,6 +21,7 @@ INDICATOR_GROUPS: list[dict] = [
     {
         "slug": "inflacao-oficial",
         "title": "Inflação no Brasil: IPCA, IGP-M e INPC",
+        "title_en": "Brazilian inflation: IPCA, IGP-M and INPC",
         "description": (
             "Os três principais índices de inflação brasileira lado a lado, "
             "no acumulado de 12 meses."
@@ -30,6 +32,7 @@ INDICATOR_GROUPS: list[dict] = [
     {
         "slug": "indices-fgv",
         "title": "Índices da FGV: IGP-M e IGP-DI",
+        "title_en": "FGV price indexes: IGP-M and IGP-DI",
         "description": (
             "Comparação entre os dois índices gerais de preços da FGV, "
             "no acumulado de 12 meses."
@@ -40,12 +43,12 @@ INDICATOR_GROUPS: list[dict] = [
     {
         "slug": "juros-vs-inflacao",
         "title": "Juros vs Inflação: SELIC e IPCA",
+        "title_en": "Interest rates vs. inflation: Selic and IPCA",
         "description": (
-            "Como a SELIC se move em relação à inflação oficial. "
-            "A SELIC é a taxa em vigor (% a.a.), definida pelo Copom em "
-            "reuniões a cada 45 dias — pode haver mais de um valor no "
-            "mesmo mês quando há mudança. A SELIC Acumulada e o IPCA são "
-            "expressos como acumulado em 12 meses."
+            "Como a Selic se move em relação à inflação oficial. "
+            "A Selic efetiva de cada mês é apresentada em % ao ano, "
+            "com base de 252 dias úteis (SGS 4189). A Selic Acumulada e o "
+            "IPCA são expressos como acumulado em 12 meses."
         ),
         "indicators": [
             {"code": "SELICAC", "metric": "last_12m"},
@@ -57,6 +60,7 @@ INDICATOR_GROUPS: list[dict] = [
     {
         "slug": "construcao-civil",
         "title": "Construção Civil: INCC-M e IGP-M",
+        "title_en": "Construction costs: INCC-M and IGP-M",
         "description": (
             "Custos da construção civil comparados ao índice geral de "
             "preços, no acumulado de 12 meses."
@@ -67,6 +71,7 @@ INDICATOR_GROUPS: list[dict] = [
     {
         "slug": "poupanca-e-credito-imobiliario",
         "title": "Poupança e crédito imobiliário",
+        "title_en": "Savings and housing credit",
         "description": (
             "Do funding ao crédito: saldo da poupança (SBPE e rural) "
             "lado a lado com concessões e saldo de financiamento "
@@ -79,6 +84,7 @@ INDICATOR_GROUPS: list[dict] = [
     {
         "slug": "precos-e-custo-imobiliario",
         "title": "Preços e custo imobiliário: IVG-R e INCC-M",
+        "title_en": "Housing prices and construction costs: IVG-R and INCC-M",
         "description": (
             "Valorização das garantias residenciais (IVG-R) comparada "
             "ao custo da construção civil (INCC-M), na variação "

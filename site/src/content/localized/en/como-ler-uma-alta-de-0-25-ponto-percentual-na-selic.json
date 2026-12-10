@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-ler-uma-alta-de-0-25-ponto-percentual-na-selic",
+  "locale": "en",
+  "path": "/en/articles/como-ler-uma-alta-de-0-25-ponto-percentual-na-selic/",
+  "originalPath": "/artigos/como-ler-uma-alta-de-0-25-ponto-percentual-na-selic/",
+  "title": "How to read a 0.25-percentage-point increase in the Selic rate",
+  "body": "When an annual rate moves from 10.00% to 10.25%, the difference is 0.25 percentage point. Market participants call this 25 basis points. The calculation subtracts two percentages in the same unit and on the same annual basis.\n\nYou can also ask how much the rate itself grew relative to its previous level. Dividing 0.25 by 10.00 gives a relative increase of 2.5%. The two calculations describe the same movement from different starting points.\n\nTo follow a series of meetings, note the previous target, the new target and the change in percentage points. Two successive cuts of 0.25 percentage point take a target from 10.00% to 9.50%. This shows the path of policy decisions. Calculating the actual return between the two meetings requires the number of days and the rates observed over that period.\n\n[Copom’s rate decision history](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros) · [Selic historical data](/selic/)",
+  "meta": {
+    "title": "How to read a 0.25-percentage-point increase in the Selic rate",
+    "description": "A rise from 10.00% to 10.25% is 25 basis points. Use percentage points to compare Selic decisions across meetings."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

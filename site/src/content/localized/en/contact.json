@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "contact",
+  "locale": "en",
+  "path": "/en/contact/",
+  "originalPath": "/contato/",
+  "title": "Contact",
+  "body": "For suggestions, corrections or questions about the data on this site, email:\n\n[contato@indicadoreseconomicoshoje.com.br](mailto:contato@indicadoreseconomicoshoje.com.br)\n\nIf you think an official figure should be corrected, check the Central Bank of Brazil’s website before contacting us. The difference may come from the original source.",
+  "meta": {
+    "title": "Contact — Indicadores Econômicos Hoje",
+    "description": "Contact the Indicadores Econômicos Hoje team with a suggestion, correction or question about the data."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

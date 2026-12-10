@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-a-tr-e-a-parcela-adicional-formam-a-taxa-da-poupanca",
+  "locale": "en",
+  "path": "/en/articles/como-a-tr-e-a-parcela-adicional-formam-a-taxa-da-poupanca/",
+  "originalPath": "/artigos/como-a-tr-e-a-parcela-adicional-formam-a-taxa-da-poupanca/",
+  "title": "How TR and the additional rate combine to determine savings interest",
+  "body": "The total return combines the basic TR component with an additional component. Both are applied as factors. With a TR of 0.10% and an additional rate of 0.50%, multiply 1.001 by 1.005. The result is 1.006005, or 0.6005% for the period.\n\nTo see where the fraction comes from, start with R$10,000. Applying the factors in succession gives R$10,010 and then R$10,060.05. Adding the percentages without compounding would give R$10,060.00.\n\nThe central bank table provides all three columns and distinguishes deposits by applicable rule. To verify a specific credit, use the correct reference date and the published total rate. Applying the additional rate again would count it twice.\n\n[Central bank rules for savings interest](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca) · [Table of rates and components](https://www4.bcb.gov.br/pec/poupanca/poupanca.asp) · [Historical series](/poupanca-rentabilidade/)",
+  "meta": {
+    "title": "How TR and the additional rate combine to determine savings interest — Indicadores Econômicos Hoje",
+    "description": "Multiply the two interest factors to reproduce the total savings rate."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

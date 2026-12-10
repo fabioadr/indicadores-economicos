@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "quando-comeca-a-render-um-deposito-na-poupanca-feito-no-ultimo-dia-do-mes",
+  "locale": "en",
+  "path": "/en/articles/quando-comeca-a-render-um-deposito-na-poupanca-feito-no-ultimo-dia-do-mes/",
+  "originalPath": "/artigos/quando-comeca-a-render-um-deposito-na-poupanca-feito-no-ultimo-dia-do-mes/",
+  "title": "When does a savings deposit made at month-end start earning interest?",
+  "body": "For deposits made on the 29th, 30th or 31st, the anniversary falls on the first day of the next month. The interest period starts on that day, according to central bank guidance.\n\nFor example, a deposit made on April 30 begins its first cycle on May 1. The monthly period ends on June 1. Using the April 30 row or expecting the first full cycle to end on May 30 would use different dates from those set by the rule.\n\nLook for the May 1 to June 1 row in the official table. Check the balance held for that cycle and the rate for the applicable deposit group. The same reasoning applies to the 29th, including February 29.\n\n[Central bank FAQ for deposits on the 29th, 30th and 31st](https://www.bcb.gov.br/meubc/faqs/p/posso-abrir-caderneta-de-poupanca-nos-dias-29-30-e-31-qual-a-diferenca) · [Central bank rules for savings interest](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca) · [Historical series](/poupanca-rentabilidade/)",
+  "meta": {
+    "title": "When does a savings deposit made at month-end start earning interest? — Indicadores Econômicos Hoje",
+    "description": "Deposits made on the 29th, 30th or 31st use the first day of the next month as their anniversary."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

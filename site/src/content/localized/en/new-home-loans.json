@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "FINIMOB",
+  "locale": "en",
+  "path": "/en/new-home-loans/",
+  "originalPath": "/financiamento-imobiliario-concessoes/",
+  "name": "New home loans to individuals",
+  "shortDescription": "Monthly new home loans to individuals using earmarked credit, in millions of Brazilian reais. The series measures the flow of new lending during the month.",
+  "longDescription": "## What the series measures\n\nSGS series 20704 records new earmarked home loans to individuals across all home lending categories, in millions of Brazilian reais. New lending is a **flow**: the amount of new credit extended during the month. The outstanding balance measures the amount still owed.\n\nThe flow depends in large part on funding from savings deposits in the Brazilian Savings and Loan System (SBPE), as well as interest rates and property prices.\n\n## How to use it\n\n- **Housing credit activity**: Rising new lending can signal a more active market.\n- **Savings and credit**: Comparing new lending with savings deposits helps put the amount of available funding into context.\n- **Real estate cycle**: Read new lending alongside residential property collateral values (IVG-R) and construction costs (INCC-M) to assess demand and supply.\n\n## Source\n\n[Banco Central do Brasil’s credit statistics](https://www.bcb.gov.br/estatisticas/detailcreditostatistics), Time Series Management System (SGS), series 20704. The series covers new earmarked loans to individuals for all home lending categories.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "New home loans in Brazil | Monthly and historical data",
+    "description": "Track new earmarked home loans to individuals in Brazil, in millions of reais. The monthly series starts in 2011."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

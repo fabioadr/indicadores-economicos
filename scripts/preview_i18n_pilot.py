@@ -1,4 +1,4 @@
-"""Build and inspect the nine English drafts in an isolated local preview."""
+"""Build and inspect English drafts in an isolated local preview."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -53,6 +54,7 @@ class PilotHTML(HTMLParser):
         super().__init__()
         self.ids: set[str] = set()
         self.links: list[tuple[str, str]] = []
+        self.images: set[str] = set()
         self.main_link_text: dict[str, list[str]] = {}
         self.text: list[str] = []
         self.main_text: list[str] = []
@@ -75,6 +77,8 @@ class PilotHTML(HTMLParser):
             self.links.append((data["href"], data.get("hreflang", "")))
             if self.in_main:
                 self.main_link = data["href"]
+        if tag == "img" and self.in_main and data.get("src"):
+            self.images.add(data["src"])
         if tag == "main":
             self.in_main = True
         if tag == "script":
@@ -117,7 +121,9 @@ class PilotHTML(HTMLParser):
             self.times[self.time] = self.times.get(self.time, "") + data
 
 
-def prepare_copy(directory: Path) -> tuple[dict[str, dict], date]:
+def prepare_copy(
+    directory: Path, all_drafts: bool = False
+) -> tuple[dict[str, dict], date]:
     for name in ("data", "public", "src"):
         shutil.copytree(SITE / name, directory / name)
     for name in ("astro.config.mjs", "package.json", "tsconfig.json"):
@@ -143,7 +149,7 @@ def prepare_copy(directory: Path) -> tuple[dict[str, dict], date]:
     for path in sorted(draft_dir.glob("*.json")):
         entry = load_json(path)
         route = entry["path"]
-        if route not in PILOT_PATHS:
+        if not all_drafts and route not in PILOT_PATHS:
             continue
         if route in entries or entry["review"] != {"status": "draft"}:
             raise ValueError(f"{route}: expected one real English draft")
@@ -220,7 +226,11 @@ def open_month(reference: str, generated: date) -> bool:
 
 
 def inspect_pages(
-    directory: Path, entries: dict[str, dict], generated: date
+    directory: Path,
+    entries: dict[str, dict],
+    generated: date,
+    *,
+    require_parity: bool = False,
 ) -> tuple[list[str], list[str]]:
     dist = directory / "dist"
     pages = {
@@ -236,7 +246,23 @@ def inspect_pages(
         entry = entries[route]
         errors.extend(check_links(dist, route, entry["originalPath"], page, ids))
         main = normalize(" ".join(page.main_text))
-        observed = " ".join([*page.text, *page.meta.values()])
+        observed = " ".join(
+            [
+                *page.text,
+                *(
+                    page.meta.get(key, "")
+                    for key in (
+                        "description",
+                        "og:title",
+                        "og:description",
+                        "og:image:alt",
+                        "twitter:title",
+                        "twitter:description",
+                        "twitter:image:alt",
+                    )
+                ),
+            ]
+        )
         if matches := sorted(
             {word.lower() for word in PORTUGUESE_COPY.findall(observed)}
         ):
@@ -252,14 +278,45 @@ def inspect_pages(
             )
 
         kind = entry["kind"]
+        if require_parity:
+            for href in page.main_link_text:
+                target = urlsplit(urljoin(ORIGIN + route, href))
+                if (target.scheme, target.netloc) == (
+                    "https",
+                    urlsplit(ORIGIN).netloc,
+                ) and not target.path.startswith("/en/"):
+                    errors.append(
+                        f"{route}: main content links to a Portuguese page: {href}"
+                    )
+            for image in sorted(page.images):
+                if image.startswith("/") and not (dist / image.lstrip("/")).is_file():
+                    errors.append(f"{route}: missing image {image}")
+            if kind in {"comparison", "indicator"} and not page.images:
+                errors.append(f"{route}: missing localized chart")
+            if kind == "article":
+                image = page.meta.get("og:image", "")
+                if (
+                    not image.startswith(ORIGIN + "/images/artigos/en/")
+                    or not (dist / urlsplit(image).path.lstrip("/")).is_file()
+                ):
+                    errors.append(f"{route}: missing localized social card")
+                elif page.meta.get("twitter:image") != image:
+                    errors.append(f"{route}: social card URLs disagree")
         schema = {
             "page": "WebPage",
             "category": "CollectionPage",
             "article": "Article",
             "indicator": "Dataset",
+            "comparison": "Dataset",
         }
         data = next(
-            (node for node in page.structured if node.get("@type") == schema[kind]), {}
+            (
+                node
+                for node in page.structured
+                if node.get("@type") == schema[kind]
+                or (kind == "article" and node.get("@type") == "NewsArticle")
+            ),
+            {},
         )
         if data.get("inLanguage") != "en" or data.get("url") != ORIGIN + route:
             errors.append(f"{route}: missing localized {schema[kind]} structured data")
@@ -297,7 +354,13 @@ def inspect_pages(
             errors.append(
                 f"{route}: index and detail disagree on the latest observation"
             )
-        expected = [month, value, percent(latest["ytd"]), percent(latest["last_12m"])]
+        # Check the numeric format on the three pilot rate series. Levels and
+        # currency series have distinct formats and are exercised by the home smoke.
+        expected = [month if detail["frequency"] == "monthly" else long_date(period)]
+        if code in {"CDI", "SELIC", "IPCA"}:
+            expected.extend(
+                [value, percent(latest["ytd"]), percent(latest["last_12m"])]
+            )
         release = detail.get("next_release")
         if release:
             expected.append(long_date(release["date"]))
@@ -319,7 +382,7 @@ def inspect_pages(
             findings.append(
                 f"{route}: year-to-date and 12-month values are unavailable"
             )
-        if open_month(period, generated):
+        if code in {"CDI", "SELIC", "SELICAC"} and open_month(period, generated):
             for path, candidate in pages.items():
                 text = (
                     candidate.main_text
@@ -371,15 +434,34 @@ def protect_preview(dist: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    parser.add_argument("--all", action="store_true", help="Include all English drafts")
+    parser.add_argument(
+        "--require-parity",
+        action="store_true",
+        help="Require an English equivalent for every canonical Portuguese route",
+    )
+    args = parser.parse_args()
     directory = Path(mkdtemp(prefix="i18n-pilot-preview-", dir="/tmp"))
     print(f"{PREVIEW_LABEL}\nWorkspace: {directory}", flush=True)
     (directory / "README.txt").write_text(
         f"{PREVIEW_LABEL}\nTemporary review fixture. Do not deploy.\n", encoding="utf-8"
     )
     try:
-        entries, generated = prepare_copy(directory)
+        entries, generated = prepare_copy(directory, args.all or args.require_parity)
         with (directory / "build.log").open("w", encoding="utf-8") as log:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SITE.parent / "scripts/build_article_images.py"),
+                    "--locale",
+                    "en",
+                    "--output",
+                    str(directory / "public/images/artigos/en"),
+                ],
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                check=True,
+            )
             subprocess.run(
                 ["pnpm", "exec", "astro", "build", "--silent"],
                 cwd=directory,
@@ -402,11 +484,27 @@ def main() -> None:
             pages, localized = validate_build(
                 dist, SiteConfig(ORIGIN, "pt-BR", ["pt-BR", "en", "es"], translations)
             )
-            if localized != len(PILOT_PATHS):
+            if localized != len(entries):
                 raise ValueError(
-                    f"Expected 9 English routes, found {localized} localized pages"
+                    f"Expected {len(entries)} English routes, found {localized} localized pages"
                 )
-            errors, findings = inspect_pages(directory, entries, generated)
+            errors, findings = inspect_pages(
+                directory, entries, generated, require_parity=args.require_parity
+            )
+            originals = {entry["originalPath"] for entry in entries.values()}
+            missing_english = sorted(
+                route
+                for file in dist.rglob("index.html")
+                if not (
+                    route := "/"
+                    + file.relative_to(dist).as_posix().removesuffix("index.html")
+                ).startswith(("/en/", "/es/"))
+                and route not in originals
+            )
+            if args.require_parity and missing_english:
+                errors.append(
+                    f"{len(missing_english)} canonical Portuguese routes still lack an English translation"
+                )
         finally:
             protect_preview(dist)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
@@ -417,6 +515,7 @@ def main() -> None:
         "snapshot_date": generated.isoformat(),
         "canonical_pages_checked": pages,
         "english_pages_checked": localized,
+        "portuguese_routes_without_english": missing_english,
         "errors": errors,
         "findings": findings,
     }

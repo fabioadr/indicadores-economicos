@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "igp-m-negativo-em-um-mes-apaga-as-altas-anteriores",
+  "locale": "en",
+  "path": "/en/articles/igp-m-negativo-em-um-mes-apaga-as-altas-anteriores/",
+  "originalPath": "/artigos/igp-m-negativo-em-um-mes-apaga-as-altas-anteriores/",
+  "title": "Does a negative month for the IGP-M wipe out earlier increases?",
+  "body": "A monthly decline lowers the price level from the previous period. The size of earlier increases determines whether the index returns to its starting point. The base that each rate applies to changes along the way.\n\nStart with a hypothetical basket worth BRL 100. A 10% increase takes it to BRL 110. A later decline of 5% takes off BRL 5.50, bringing the price to BRL 104.50. In this example the cumulative change is still positive at 4.5%, even after a negative month. Returning from BRL 110 to BRL 100 would require a decline of about 9.09%.\n\nTo analyze a sequence of IGP-M readings, start by choosing the first month and work out the successive change factors. The sign of the last row describes the latest period. Multiply all the factors to see how the index has moved since your chosen starting point.\n\n[FGV monthly and cumulative results](https://portal.fgv.br/noticias/igp-m-2026) · [Historical data (in Portuguese)](/igp-m/)",
+  "meta": {
+    "title": "Does a negative month for the IGP-M wipe out earlier increases?",
+    "description": "A negative IGP-M reading lowers the index from the previous month. To see whether it erased earlier increases, compound the full sequence of rates."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

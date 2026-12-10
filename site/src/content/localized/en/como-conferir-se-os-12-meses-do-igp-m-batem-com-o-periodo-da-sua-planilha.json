@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-conferir-se-os-12-meses-do-igp-m-batem-com-o-periodo-da-sua-planilha",
+  "locale": "en",
+  "path": "/en/articles/como-conferir-se-os-12-meses-do-igp-m-batem-com-o-periodo-da-sua-planilha/",
+  "originalPath": "/artigos/como-conferir-se-os-12-meses-do-igp-m-batem-com-o-periodo-da-sua-planilha/",
+  "title": "How to check that the 12-month IGP-M matches your spreadsheet period",
+  "body": "Write down the first and last reference months before copying any percentage. The 12-month cumulative rate through November covers December of the previous year through November of the current year. January through November covers 11 reference months.\n\nCount the rows in your spreadsheet, including both ends. Copying from November of the previous year through November of the current year gives you 13 rates. Starting in January out of habit leaves out December. Either error can go unnoticed when the added or omitted month had a small rate.\n\nAs a second check, consult the corresponding column in the FGV table. Compounding monthly rates published to two decimal places may yield a result a few hundredths away from the official figure. Record your source and the precision it uses so you can distinguish rounding differences from problems with the period selected.\n\n[IGP-M table by reference month and period](https://portal.fgv.br/noticias/igp-m-2026) · [Historical data (in Portuguese)](/igp-m/)",
+  "meta": {
+    "title": "How to check that the 12-month IGP-M matches your spreadsheet period",
+    "description": "List the first and last months in your spreadsheet before copying a rate. A 12-month IGP-M ending in November starts in December of the previous year."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

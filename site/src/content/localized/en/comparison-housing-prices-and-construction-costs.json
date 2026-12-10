@@ -1,0 +1,16 @@
+{
+  "kind": "comparison",
+  "group": "precos-e-custo-imobiliario",
+  "locale": "en",
+  "path": "/en/compare/housing-prices-and-construction-costs/",
+  "originalPath": "/comparar/precos-e-custo-imobiliario/",
+  "title": "Housing prices and construction costs: IVG-R and INCC-M",
+  "description": "Compare the 12-month change in the appraised value of residential properties used as collateral (IVG-R) with the 12-month change in construction costs (INCC-M).",
+  "meta": {
+    "title": "Housing prices and construction costs: IVG-R and INCC-M | Indicadores Econômicos Hoje",
+    "description": "Compare 12-month changes in residential property collateral values and construction costs in Brazil."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

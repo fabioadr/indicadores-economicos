@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca",
+  "locale": "en",
+  "path": "/en/articles/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/",
+  "originalPath": "/artigos/por-que-a-compra-do-mes-pode-subir-mais-que-o-ipca/",
+  "title": "Why can your monthly grocery bill rise faster than IPCA inflation?",
+  "body": "The IPCA tracks a basket of expenses representative of urban households. Your grocery bill reflects the products and quantities you buy and the stores you visit. It leaves out expenses the index includes, such as transport and services.\n\nConsider two households with a monthly budget of BRL 3,000 each. One spends BRL 900 on food and the other spends BRL 450. If all those food prices rise 10% and the prices of other expenses stay steady, buying the same things would cost the first household an extra BRL 90 and the second an extra BRL 45. The cost of the entire basket would rise 3% for one household and 1.5% for the other.\n\nTo measure your own price change, keep quantities the same across the two shopping lists and record substitutions. If you pay more because you bought more units, the change in quantity accounts for part of the difference. The index aims to isolate the change in prices.\n\n[IBGE’s explanation of the consumer basket](https://www.ibge.gov.br/explica/inflacao.php) · [IPCA historical data](/ipca/)",
+  "meta": {
+    "title": "Why can your monthly grocery bill rise faster than IPCA inflation?",
+    "description": "The IPCA tracks a representative basket, while your grocery bill reflects what you buy, in what quantities and where you shop."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

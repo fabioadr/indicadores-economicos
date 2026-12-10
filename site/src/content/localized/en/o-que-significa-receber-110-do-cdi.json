@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-significa-receber-110-do-cdi",
+  "locale": "en",
+  "path": "/en/articles/o-que-significa-receber-110-do-cdi/",
+  "originalPath": "/artigos/o-que-significa-receber-110-do-cdi/",
+  "title": "What does earning 110% of CDI mean?",
+  "body": "The percentage in the contract determines how much of the benchmark enters the calculation on each eligible day. If CDI is 0.04% for one day, for example, a contract paying 110% of the daily rate applies 0.044% that day. BRL 10,000 would earn BRL 4.40 in gross interest in that first step.\n\nThe next day’s interest applies to the updated balance. If the rate repeated, the second factor of 1.00044 would apply to BRL 10,004.40. A longer period requires the rates and the actual days covered. Multiplying published year-end CDI by 1.10 only approximates this process.\n\nWhen checking your statement, identify the contracted percentage, the investment and redemption dates, and whether the displayed return is gross or net. The central bank’s calculator lets you simulate different periods and percentages. The contract’s precision and its rounding rules can explain differences of a few cents.\n\n[Central bank CDI calculator](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPeloCDI.do?method=corrigirPeloCDI) · [CDI historical data](/cdi/)",
+  "meta": {
+    "title": "What does earning 110% of CDI mean?",
+    "description": "An investment paying 110% of CDI applies that percentage to the benchmark on each eligible day. Follow an example on BRL 10,000."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

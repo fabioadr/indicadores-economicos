@@ -7,7 +7,7 @@ const ptBR = {
   },
   hero: {
     today: (name: string) => `${name} hoje`,
-    monthlyLatest: (name: string) => `Último valor de ${name}`,
+    latestHeading: (name: string) => `Último valor de ${name}`,
     mayBePartial: 'O valor do mês pode ser parcial.',
     latest: (date: string) => `Último valor — ${date}`,
     yearToDate: 'Acumulado no ano',
@@ -58,7 +58,7 @@ export const indicatorMessages = {
     },
     hero: {
       today: (name: string) => `${name} today`,
-      monthlyLatest: (name: string) => `Latest ${name} value`,
+      latestHeading: (name: string) => `Latest ${name} value`,
       mayBePartial: 'The value for this month may be partial.',
       latest: (date: string) => `Latest value — ${date}`,
       yearToDate: 'Year to date',
@@ -106,7 +106,7 @@ export const indicatorMessages = {
     },
     hero: {
       today: (name: string) => `${name} hoy`,
-      monthlyLatest: (name: string) => `Último valor de ${name}`,
+      latestHeading: (name: string) => `Último valor de ${name}`,
       mayBePartial: 'El valor del mes puede ser parcial.',
       latest: (date: string) => `Último valor — ${date}`,
       yearToDate: 'Acumulado del año',

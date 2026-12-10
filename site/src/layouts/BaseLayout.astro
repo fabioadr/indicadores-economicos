@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import { localeFromPath, localeInfo, pageAlternates } from '../lib/i18n';
-import LanguageSwitcher from '../components/layout/LanguageSwitcher.astro';
+import { defaultLocale, localeFromPath, localeInfo, pageAlternates, locales, translatedPages } from '../lib/i18n';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
@@ -27,12 +26,15 @@ const {
 
 const locale = localeFromPath(Astro.url.pathname);
 const alternates = noindex ? [] : pageAlternates(Astro.url.pathname);
-const defaultAlternate = alternates.find((entry) => entry.locale === 'pt-BR');
+const defaultAlternate = alternates.find((entry) => entry.locale === defaultLocale);
+const otherAlternates = alternates.filter((entry) => entry.locale !== locale);
 const SITE_NAME = 'Indicadores Econômicos Hoje';
 const canonicalUrl = noindex ? undefined : new URL(Astro.url.pathname, Astro.site).href;
 
 const imageUrl = socialImage ? new URL(socialImage.path, Astro.site).href : undefined;
 const origin = new URL('/', Astro.site).href;
+const websiteLanguages = locales.filter((language) => language === 'pt-BR'
+  || translatedPages.some((group) => group[language]));
 const pageNodes = Array.isArray(jsonLd?.['@graph']) ? jsonLd['@graph'] : jsonLd ? [jsonLd] : [];
 const structuredData = {
   '@context': 'https://schema.org',
@@ -43,7 +45,7 @@ const structuredData = {
     },
     {
       '@type': 'WebSite', '@id': origin + '#website',
-      name: SITE_NAME, url: origin, inLanguage: locale,
+      name: SITE_NAME, url: origin, inLanguage: websiteLanguages.length === 1 ? websiteLanguages[0] : websiteLanguages,
       publisher: { '@id': origin + '#organization' },
     },
     ...pageNodes,
@@ -74,6 +76,7 @@ const GTM_CONTAINER_ID = 'GTM-TG9T5WSP';
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content={localeInfo[locale].og} />
+    {otherAlternates.map((entry) => <meta property="og:locale:alternate" content={localeInfo[entry.locale].og} />)}
     {socialImage && (
       <>
         <meta property="og:image" content={imageUrl} />
@@ -143,12 +146,11 @@ const GTM_CONTAINER_ID = 'GTM-TG9T5WSP';
         src={`https://www.facebook.com/tr?id=${FB_PIXEL_ID}&ev=PageView&noscript=1`}
       />
     </noscript>
-    <Header locale={locale} />
-    {!noindex && <LanguageSwitcher locale={locale} />}
+    <Header locale={locale} alternates={alternates} />
     <main class="max-w-[1100px] mx-auto px-6 py-12 md:py-16">
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer locale={locale} alternates={alternates} />
     <style is:global>
       a { text-decoration: underline; text-underline-offset: 3px; }
       a.no-underline { text-decoration: none; }

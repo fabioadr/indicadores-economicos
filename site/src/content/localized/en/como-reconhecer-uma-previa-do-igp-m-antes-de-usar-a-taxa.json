@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-reconhecer-uma-previa-do-igp-m-antes-de-usar-a-taxa",
+  "locale": "en",
+  "path": "/en/articles/como-reconhecer-uma-previa-do-igp-m-antes-de-usar-a-taxa/",
+  "originalPath": "/artigos/como-reconhecer-uma-previa-do-igp-m-antes-de-usar-a-taxa/",
+  "title": "How to recognize a preliminary IGP-M reading",
+  "body": "The term “decêndio” identifies interim readings released while prices for the IGP-M are still being collected. A preliminary reading uses some of the available observations. For the full monthly result, find the final release and its reference month.\n\nIn FGV’s methodology, the first preliminary reading covers the opening part of the window. The second covers a longer interval that includes the prices already observed. Adding the two percentages would count part of the month twice. Even if an interim reading shows an increase, later price observations can still change the size or sign of the final result.\n\nWhen recording the figure, note the source’s exact label, such as “second preliminary reading” (segundo decêndio) or “monthly result” (resultado mensal). That helps keep partial and final observations separate in a historical series.\n\n[FGV on the IGP-M calculation periods](https://portalibre.fgv.br/indices-de-precos) · [Historical data (in Portuguese)](/igp-m/)",
+  "meta": {
+    "title": "How to recognize a preliminary IGP-M reading",
+    "description": "FGV publishes interim IGP-M readings during the collection period. Look up the final monthly release if your calculation requires the full month’s rate."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -2,7 +2,8 @@
 import Card from '../ui/Card.astro';
 import CategoryPill from '../ui/CategoryPill.astro';
 import Disclaimer from '../ui/Disclaimer.astro';
-import { calendarIndicatorName, calendarMessages } from '../../lib/calendar-messages';
+import { calendarMessages } from '../../lib/calendar-messages';
+import { catalogIndicatorName } from '../../lib/indicator-catalog-messages';
 import type { CalendarEntry } from '../../lib/data';
 import { formatDateLong, formatMonthYear } from '../../lib/format';
 import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
@@ -10,17 +11,20 @@ import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../.
 interface Props {
   calendar: readonly CalendarEntry[];
   locale?: Locale;
+  title?: string;
+  intro?: string;
 }
 
 const { calendar, locale = defaultLocale } = Astro.props;
 const labels = calendarMessages[locale];
+const { title = labels.title, intro = labels.intro } = Astro.props;
 ---
 
 <div class="space-y-10">
   <header class="space-y-4">
     <p class="text-xs uppercase tracking-wide text-ink-faint">{labels.eyebrow}</p>
-    <h1 id="release-calendar-title" class="font-display text-4xl font-semibold text-ink">{labels.title}</h1>
-    <p class="text-base text-ink-muted leading-relaxed max-w-2xl">{labels.intro}</p>
+    <h1 id="release-calendar-title" class="font-display text-4xl font-semibold text-ink">{title}</h1>
+    <p class="text-base text-ink-muted leading-relaxed max-w-2xl">{intro}</p>
   </header>
 
   {calendar.length > 0 ? (
@@ -48,7 +52,7 @@ const labels = calendarMessages[locale];
                   <td class="px-4 py-3">
                     <a href={href} hreflang={targetLocale === locale ? undefined : targetLocale} class="no-underline hover:text-ink">
                       <span class="font-medium text-ink">{entry.code}</span>
-                      <span class="text-ink-faint"> — {calendarIndicatorName(entry, locale)}</span>
+                      <span class="text-ink-faint"> — {catalogIndicatorName(entry, locale)}</span>
                     </a>
                   </td>
                   <td class="px-4 py-3">

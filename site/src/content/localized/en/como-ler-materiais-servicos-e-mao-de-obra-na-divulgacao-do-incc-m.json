@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-ler-materiais-servicos-e-mao-de-obra-na-divulgacao-do-incc-m",
+  "locale": "en",
+  "path": "/en/articles/como-ler-materiais-servicos-e-mao-de-obra-na-divulgacao-do-incc-m/",
+  "originalPath": "/artigos/como-ler-materiais-servicos-e-mao-de-obra-na-divulgacao-do-incc-m/",
+  "title": "How to read materials, services and labor in the INCC-M release",
+  "body": "FGV distinguishes between materials and equipment, services, and labor in its construction cost basket. A sharp change in a subgroup can coincide with a modest increase in the overall index because each component carries a different weight.\n\nConsider a BRL 100,000 budget that includes BRL 40,000 for labor. If labor costs rise 5% and the other costs stay the same, the budget climbs to BRL 102,000. The increase in the total budget would be 2%. The 40% share is illustrative and may differ in your project.\n\nRead the index breakdown before comparing the published figure with a commercial quote. A materials-only budget can behave very differently from total construction costs. Breaking down your own budget helps you see where the difference comes from.\n\n[FGV’s construction cost basket](https://portalibre.fgv.br/sites/default/files/2023-06/Nota_Metodologica_INCC_JUN23.pdf)",
+  "meta": {
+    "title": "How to read materials, services and labor in the INCC-M release",
+    "description": "Materials and equipment, services and labor carry different weights in FGV’s construction cost index. Check the breakdown before comparing it with a quote."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

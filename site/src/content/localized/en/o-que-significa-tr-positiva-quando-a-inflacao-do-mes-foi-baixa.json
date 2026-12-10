@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-significa-tr-positiva-quando-a-inflacao-do-mes-foi-baixa",
+  "locale": "en",
+  "path": "/en/articles/o-que-significa-tr-positiva-quando-a-inflacao-do-mes-foi-baixa/",
+  "originalPath": "/artigos/o-que-significa-tr-positiva-quando-a-inflacao-do-mes-foi-baixa/",
+  "title": "What does a positive TR mean when monthly inflation is low?",
+  "body": "The TR and inflation measure different things. The Taxa Referencial, or Reference Rate, follows a financial methodology. A price index such as the IPCA tracks a basket of consumer goods and services. The two measures can rise at different speeds or happen to be close.\n\nSuppose a hypothetical TR adjustment increases a balance by 0.15% over a period in which a basket gets 0.30% more expensive. The balance goes from BRL 1,000 to BRL 1,001.50 and the basket that cost BRL 1,000 rises to BRL 1,003. The ratio of the two amounts is about 0.9985. The purchasing power of the balance, measured in terms of that basket, falls by about 0.15%.\n\nWhen comparing actual data, identify the period and the population covered by the price index. A TR period that starts mid-month may cover different dates from those used in the index.\n\n[TR methodology in CMN Resolution No. 4,624](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50511/Res_4624_v2_L.pdf) · [IBGE on the consumer basket and the IPCA](https://www.ibge.gov.br/explica/inflacao.php) · [Historical data (in Portuguese)](/tr/)",
+  "meta": {
+    "title": "What does a positive TR mean when monthly inflation is low?",
+    "description": "The TR is calculated from financial rates, while the IPCA tracks consumer prices. Compare matching periods to see what happened to purchasing power."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

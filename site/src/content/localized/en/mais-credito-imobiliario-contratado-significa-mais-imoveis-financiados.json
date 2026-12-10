@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "mais-credito-imobiliario-contratado-significa-mais-imoveis-financiados",
+  "locale": "en",
+  "path": "/en/articles/mais-credito-imobiliario-contratado-significa-mais-imoveis-financiados/",
+  "originalPath": "/artigos/mais-credito-imobiliario-contratado-significa-mais-imoveis-financiados/",
+  "title": "Does more home lending mean more properties were financed?",
+  "body": "The value of new loans can rise while the number of loans falls. Suppose 100 loans averaging BRL 200,000 were signed in one month, for a total of BRL 20 million. The following month, 90 loans averaging BRL 250,000 brought the total to BRL 22.5 million. The amount lent rose by 12.5%, while the number of loans fell by 10%.\n\nTo investigate the difference, look for a count of loans that covers the same period, category and borrowers as the series in reais. Divide the total lending by that count to find the average loan size. Using the number of loans from one bank and the lending volume for the entire banking system would produce a figure that cannot be interpreted as an average loan.\n\nThe average loan size measures the amount financed. Buyers may make different down payments from their own funds, so two homes with the same price can produce loans of different sizes.\n\n[New home loans](/financiamento-imobiliario-concessoes/) · [BCB’s methodology for new home loans](https://dadosabertos.bcb.gov.br/dataset/20704-concessoes-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imobiliario)",
+  "meta": {
+    "title": "Does more home lending mean more properties were financed? | Indicadores Econômicos Hoje",
+    "description": "A rise in new home lending can reflect larger loans even when the number of contracts falls."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "IPCA15",
+  "locale": "en",
+  "path": "/en/ipca-15/",
+  "originalPath": "/ipca-15/",
+  "name": "IPCA-15 – Mid-month Broad Consumer Price Index",
+  "shortDescription": "An early reading of Brazilian consumer inflation from IBGE. It covers a different collection period and is published before the full-month IPCA.",
+  "longDescription": "## What the IPCA-15 measures\n\nThe Brazilian Institute of Geography and Statistics (IBGE) compiles the IPCA-15 as an early reading of consumer inflation. Its collection window differs from that of the full-month IPCA:\n\n- **IPCA**: Prices are generally collected from the first to the last day of the reference month.\n- **IPCA-15**: The collection window generally runs from the 16th of the preceding month to the 15th of the reference month.\n\nThe IPCA-15 is normally released around the 25th of the reference month. Economists and financial markets follow it for an early signal of inflation.\n\n## How it is used\n\n- **Early indications**: Economists, investors and Banco Central do Brasil use the IPCA-15 to assess the direction of prices.\n- **Monetary policy**: Brazil’s Monetary Policy Committee (Copom) follows it between meetings to assess changes in the inflation outlook.\n- **Financial markets**: A release can affect exchange rates and interest rate futures.\n\n## Differences from the full-month IPCA\n\nThe two readings for the same reference month often differ by a fraction of a percentage point. The gap can widen around price shocks, especially if the affected prices change outside one of the collection windows.\n\n## Source\n\n[IBGE’s SIDRA system](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo-15.html), table 3065, variable 355 (monthly change), national aggregate for Brazil.",
+  "sourceName": "Brazilian Institute of Geography and Statistics (IBGE)",
+  "meta": {
+    "title": "Brazil IPCA-15 inflation | Mid-month and historical data",
+    "description": "Find Brazil’s monthly IPCA-15 inflation and 12-month change. See how its collection period and release timing compare with the IPCA."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

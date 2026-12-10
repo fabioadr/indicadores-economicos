@@ -3,7 +3,8 @@
 Spec: docs/fase-02/05-site-features.md (Parte B).
 
 Cada grupo definido em `pipeline.config_groups.INDICATOR_GROUPS` produz:
-- 1 PNG `compare-{slug}.png` em `site/public/charts/`.
+- 1 PNG `compare-{slug}.png` em `site/public/charts/`, com versão em inglês
+  sob `en/` quando houver título traduzido.
 - 1 entrada em `site/data/groups.json` com indicadores enriquecidos e
   últimos valores no horizonte comum mais recente.
 
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
@@ -30,6 +32,7 @@ from pipeline.config_groups import (
     normalize_group,
 )
 from pipeline.core import charts as base_charts
+from pipeline.core.charts import ChartLocale
 from pipeline.db.connection import (
     Indicator,
     IndicatorValue,
@@ -43,6 +46,50 @@ PALETTE = ["#1E3A8A", "#B91C1C", "#166534", "#92400E", "#581C87"]
 
 FIGSIZE = (12.0, 6.0)
 DPI = 100
+
+ENGLISH_METRIC_LABELS = {
+    "last_12m": ("12-month cumulative (%)", "12-month cumulative"),
+    "last_24m": ("24-month cumulative (%)", "24-month cumulative"),
+    "value": ("Value", "value"),
+    "ytd": ("Year-to-date (%)", "year-to-date"),
+    "since_inception": ("Cumulative since inception (%)", "since inception"),
+}
+ENGLISH_SERIES_LABELS = {
+    "FINIMOB": "New home loans",
+    "FINISAL": "Outstanding home loans",
+    "IGPDI": "IGP-DI",
+    "IGPM": "IGP-M",
+    "INCCM": "INCC-M",
+    "IVGR": "IVG-R",
+    "POUPSAL": "Savings deposit balance",
+    "SELIC": "Effective Selic rate",
+    "SELICAC": "Cumulative monthly Selic",
+}
+
+
+@dataclass(frozen=True)
+class ComparisonSeries:
+    code: str
+    metric: str
+    style: str
+    dates: tuple[date, ...]
+    values: tuple[float, ...]
+
+
+def group_chart_files(group: dict) -> dict[ChartLocale, str]:
+    filename = f"compare-{group['slug']}.png"
+    files: dict[ChartLocale, str] = {"pt-BR": filename}
+    if group.get("title_en"):
+        files["en"] = f"en/{filename}"
+    return files
+
+
+def group_chart_links(group: dict, url_prefix: str) -> dict[str, str | dict[str, str]]:
+    files = group_chart_files(group)
+    links: dict[str, str | dict[str, str]] = {"chart": f"{url_prefix}/{files['pt-BR']}"}
+    if "en" in files:
+        links["localized_charts"] = {"en": f"{url_prefix}/{files['en']}"}
+    return links
 
 
 def _series_for_item(
@@ -64,25 +111,21 @@ def _series_for_item(
 
 
 def generate_comparison_chart(
-    conn: sqlite3.Connection, group: dict, out_path: Path
+    conn: sqlite3.Connection, group: dict, out_path: Path, *, locale: ChartLocale = "pt-BR",
 ) -> bool:
-    """Gera o PNG comparativo do grupo. Retorna True se ao menos uma linha foi plotada.
+    return generate_comparison_charts(conn, group, {locale: out_path})
 
-    Indicadores sem dados (todos `None` na métrica) são ignorados na legenda.
-    Se nenhum indicador rendeu pontos, escreve um placeholder vazio e retorna False.
 
-    Quando o grupo define ``normalize: True`` (ou unidades misturadas com
-    ``metric='value'``), as séries são rebaseadas para índice 100 no início da
-    janela comum — útil para comparar níveis em R$ mi com índices.
-    """
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+def generate_comparison_charts(
+    conn: sqlite3.Connection, group: dict, out_paths: dict[ChartLocale, Path],
+) -> bool:
+    """Render each locale from the same series. Return whether data was plotted."""
     g = normalize_group(group)
+    titles: dict[ChartLocale, str] = {
+        locale: g["title_en" if locale == "en" else "title"] for locale in out_paths
+    }
 
-    fig, ax = plt.subplots(figsize=FIGSIZE, dpi=DPI)
-    fig.patch.set_facecolor("white")
-    ax.set_facecolor("white")
-
-    # Coleta todas as séries primeiro para decidir normalização e janela comum.
+    # Collect available series before deciding whether to rebase them to 100.
     series_data: list[tuple[dict, Indicator, list[tuple[date, float]]]] = []
     units: set[str] = set()
     for item in g["indicators"]:
@@ -103,51 +146,66 @@ def generate_comparison_chart(
     )
     do_normalize = force_normalize or mixed_value
 
-    plotted = 0
-    metrics_used: set[str] = set()
-    for idx, (item, ind, points) in enumerate(series_data):
-        dates_, values_ = zip(*points, strict=False)
-        plot_values = list(values_)
-        if do_normalize and plot_values:
-            base = plot_values[0]
-            if base != 0:
-                plot_values = [(v / base) * 100 for v in plot_values]
-        color = PALETTE[idx % len(PALETTE)]
-        suffix = metric_legend_suffix(item["metric"])
-        label = (
-            f"{ind.code} (índice 100)"
-            if do_normalize
-            else f"{ind.code} ({suffix})"
-        )
-        if item["style"] == "step":
-            ax.step(dates_, plot_values, where="post", color=color, linewidth=2.0, label=label)
+    series: list[ComparisonSeries] = []
+    for item, ind, points in series_data:
+        dates, values = zip(*points, strict=True)
+        if do_normalize and values[0] != 0:
+            values = tuple(value / values[0] * 100 for value in values)
+        series.append(ComparisonSeries(ind.code, item["metric"], item["style"], dates, values))
+
+    for locale, out_path in out_paths.items():
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        if series:
+            _render_comparison_chart(series, do_normalize, titles[locale], out_path, locale)
         else:
-            ax.plot(dates_, plot_values, color=color, linewidth=2.0, label=label)
-        plotted += 1
-        metrics_used.add(item["metric"])
+            base_charts._save_empty(out_path, titles[locale], locale=locale)
+    return bool(series)
 
-    if plotted == 0:
-        plt.close(fig)
-        base_charts._save_empty(out_path, group["title"])
-        return False
 
-    if do_normalize:
-        ax.set_ylabel("Índice (início = 100)")
+def _render_comparison_chart(
+    series: list[ComparisonSeries], normalized: bool, title: str, out_path: Path,
+    locale: ChartLocale,
+) -> None:
+    english = locale == "en"
+    fig, ax = plt.subplots(figsize=FIGSIZE, dpi=DPI)
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+
+    metrics_used = {item.metric for item in series}
+    for idx, item in enumerate(series):
+        color = PALETTE[idx % len(PALETTE)]
+        name = ENGLISH_SERIES_LABELS.get(item.code, item.code) if english else item.code
+        if normalized:
+            suffix = "index, base = 100" if english else "índice 100"
+        elif english:
+            suffix = ENGLISH_METRIC_LABELS.get(item.metric, (item.metric, item.metric))[1]
+            if item.code == "SELIC" and item.metric == "value":
+                suffix = "% per year"
+        else:
+            suffix = metric_legend_suffix(item.metric)
+        label = f"{name} ({suffix})"
+        if item.style == "step":
+            ax.step(item.dates, item.values, where="post", color=color, linewidth=2.0, label=label)
+        else:
+            ax.plot(item.dates, item.values, color=color, linewidth=2.0, label=label)
+
+    if normalized:
+        ax.set_ylabel("Index (base = 100)" if english else "Índice (início = 100)")
     elif len(metrics_used) == 1:
-        ax.set_ylabel(metric_label(next(iter(metrics_used))))
+        metric = next(iter(metrics_used))
+        ax.set_ylabel(
+            ENGLISH_METRIC_LABELS.get(metric, (metric, metric))[0] if english else metric_label(metric)
+        )
     else:
-        ax.set_ylabel("% (ver legenda)")
+        ax.set_ylabel("% (see legend)" if english else "% (ver legenda)")
 
-    ax.set_title(group["title"], fontsize=14, pad=16)
+    ax.set_title(title, fontsize=14, pad=16)
     ax.legend(loc="best", frameon=False)
     ax.xaxis.set_major_locator(mdates.YearLocator(2))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    base_charts._style_axes(ax)
+    base_charts._style_axes(ax, locale=locale)
     fig.autofmt_xdate()
-    fig.tight_layout()
-    fig.savefig(out_path, format="png", facecolor="white")
-    plt.close(fig)
-    return True
+    base_charts._save_chart(fig, out_path)
 
 
 def _find_latest_common_date(
@@ -227,7 +285,7 @@ def build_groups_payload(
                 "description": g["description"],
                 "metric": g.get("metric", "last_12m"),
                 "indicators": items_full,
-                "chart": f"{charts_url_prefix}/compare-{g['slug']}.png",
+                **group_chart_links(g, charts_url_prefix),
                 "latest": {
                     "reference_date": (
                         common_date.isoformat() if common_date else None

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-comparar-o-acumulado-da-selic-com-a-inflacao-do-periodo",
+  "locale": "en",
+  "path": "/en/articles/como-comparar-o-acumulado-da-selic-com-a-inflacao-do-periodo/",
+  "originalPath": "/artigos/como-comparar-o-acumulado-da-selic-com-a-inflacao-do-periodo/",
+  "title": "How to compare cumulative Selic with inflation over the same period",
+  "body": "The gain in purchasing power comes from dividing the interest factor by the inflation factor. Use the same months in both series. If the hypothetical cumulative Selic rate is 10% and the price index rises 6%, divide 1.10 by 1.06. The result is a real gain of about 3.77%.\n\nImagine a basket that initially cost BRL 100 and later cost BRL 106. A balance that grew from BRL 100 to BRL 110 would buy about 1.0377 baskets at the end of the period. The calculation puts the two percentages into a common purchasing-power measure.\n\nFor an actual investment, replace the hypothetical factor with the investment’s effective return after applicable charges. The IPCA represents an average basket, so a household’s experience depends on what it buys. When reproducing the calculation, identify the price index and the completed period used.\n\n[The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [IBGE on inflation and purchasing power](https://www.ibge.gov.br/explica/inflacao.php) · [Cumulative Selic historical data](/selic-acumulada/)",
+  "meta": {
+    "title": "How to compare cumulative Selic with inflation over the same period",
+    "description": "To estimate the change in purchasing power, divide the interest factor by the inflation factor for the same months."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

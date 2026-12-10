@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "calendar",
+  "locale": "en",
+  "path": "/en/release-calendar/",
+  "originalPath": "/calendario/",
+  "title": "Release calendar",
+  "body": "Upcoming release dates for each indicator. IBGE dates for IPCA, INPC and IPCA-15 come from its official calendar. Other dates are estimated from past releases and may vary by a few days.",
+  "meta": {
+    "title": "Brazilian Economic Indicator Release Calendar | Indicadores Econômicos Hoje",
+    "description": "Find upcoming release dates for IPCA, INPC, IGP-M, Selic and other Brazilian economic indicators, with official IBGE dates and estimates identified."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

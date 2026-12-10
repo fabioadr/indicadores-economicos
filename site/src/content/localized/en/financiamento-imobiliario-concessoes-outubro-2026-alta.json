@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "financiamento-imobiliario-concessoes-outubro-2026-alta",
+  "locale": "en",
+  "path": "/en/articles/financiamento-imobiliario-concessoes-outubro-2026-alta/",
+  "originalPath": "/artigos/financiamento-imobiliario-concessoes-outubro-2026-alta/",
+  "title": "New home loans to individuals rise to BRL 25.1 billion in October",
+  "body": "Brazilian banks agreed BRL 25.139 billion in new earmarked home loans to individuals in October 2026. The value was BRL 5.341 billion higher than in September, an increase of 27.0%, according to Banco Central do Brasil’s series 20704. The bank released the October monetary and credit statistics on November 27.\n\nThe increase followed two months of decline. After reaching BRL 28.162 billion in July, the value fell to BRL 25.274 billion in August and BRL 19.798 billion in September. October recovered nearly all the ground lost since August and remained BRL 3.023 billion below July. The comparisons use nominal monthly values and do not adjust for differences in the calendar.\n\nThe series measures the value of loans agreed during the period. A larger volume could come from more loans, higher loan amounts or a combination of the two. The total in reais alone cannot establish what drove the recovery. [July to October data in SGS](https://api.bcb.gov.br/dados/serie/bcdata.sgs.20704/dados?formato=json&dataInicial=01/07/2026&dataFinal=31/10/2026) · [BCB’s November 27 release](https://www.bcb.gov.br/content/estatisticas/hist_estatisticasmonetariascredito/202611_Texto_de_estatisticas_monetarias_e_de_credito.pdf)\n\n[New home loans](/financiamento-imobiliario-concessoes/) · [BCB’s methodology for new home loans](https://dadosabertos.bcb.gov.br/dataset/20704-concessoes-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imobiliario)",
+  "meta": {
+    "title": "New home loans to individuals rise to BRL 25.1 billion in October | Indicadores Econômicos Hoje",
+    "description": "Brazilian banks agreed BRL 25.139 billion in new earmarked home loans to individuals in October 2026, up 27.0% from September."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

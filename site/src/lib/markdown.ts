@@ -16,16 +16,29 @@ function escape(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function inline(text: string): string {
+interface MarkdownLink {
+  href: string;
+  language?: string;
+  languageLabel?: string;
+}
+
+type LinkResolver = (href: string) => MarkdownLink;
+
+function inline(text: string, resolveLink: LinkResolver): string {
   const escaped = escape(text);
   const withLinks = escaped.replace(
-    /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/g,
-    '<a href="$2">$1</a>',
+    /\[([^\]]+)\]\((\/(?!\/)[^)\s]*|https:\/\/[^)\s]+|mailto:[^()\s]+)\)/g,
+    (_, label: string, escapedUrl: string) => {
+      const { href, language, languageLabel } = resolveLink(escapedUrl.replaceAll('&amp;', '&'));
+      const hreflang = language ? ` hreflang="${escape(language)}"` : '';
+      const suffix = languageLabel ? ` (${escape(languageLabel)})` : '';
+      return `<a href="${escape(href)}"${hreflang}>${label}${suffix}</a>`;
+    },
   );
   return withLinks.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
 
-export function renderMarkdown(src: string): string {
+export function renderMarkdown(src: string, resolveLink: LinkResolver = (href) => ({ href })): string {
   const blocks = src.replace(/\r\n/g, '\n').split(/\n{2,}/);
   const html: string[] = [];
 
@@ -34,18 +47,18 @@ export function renderMarkdown(src: string): string {
     if (!trimmed) continue;
 
     if (trimmed.startsWith('## ')) {
-      html.push(`<h2>${inline(trimmed.slice(3).trim())}</h2>`);
+      html.push(`<h2>${inline(trimmed.slice(3).trim(), resolveLink)}</h2>`);
       continue;
     }
 
     const lines = trimmed.split('\n').map((l) => l.trim());
     if (lines.every((l) => l.startsWith('- '))) {
-      const items = lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('');
+      const items = lines.map((l) => `<li>${inline(l.slice(2), resolveLink)}</li>`).join('');
       html.push(`<ul>${items}</ul>`);
       continue;
     }
 
-    html.push(`<p>${inline(trimmed.replace(/\n/g, ' '))}</p>`);
+    html.push(`<p>${inline(trimmed.replace(/\n/g, ' '), resolveLink)}</p>`);
   }
 
   return html.join('\n');

@@ -1,0 +1,16 @@
+{
+  "kind": "category",
+  "category": "mercado_imobiliario",
+  "locale": "en",
+  "path": "/en/real-estate-market/",
+  "originalPath": "/mercado-imobiliario/",
+  "label": "Real Estate Market",
+  "description": "Track new home loans, outstanding mortgage balances and the IVG-R index of residential property collateral values in Brazil.",
+  "meta": {
+    "title": "Brazilian real estate market | Home loans and property values",
+    "description": "Track new home loans, outstanding mortgage balances and the IVG-R index of residential property collateral values in Brazil."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

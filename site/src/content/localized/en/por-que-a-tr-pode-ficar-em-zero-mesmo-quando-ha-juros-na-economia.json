@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-a-tr-pode-ficar-em-zero-mesmo-quando-ha-juros-na-economia",
+  "locale": "en",
+  "path": "/en/articles/por-que-a-tr-pode-ficar-em-zero-mesmo-quando-ha-juros-na-economia/",
+  "originalPath": "/artigos/por-que-a-tr-pode-ficar-em-zero-mesmo-quando-ha-juros-na-economia/",
+  "title": "Why the TR can be zero even when interest rates are positive",
+  "body": "The TR follows its own methodology. The National Monetary Council resolution starts with the Taxa Básica Financeira (TBF) for the period and applies a reduction factor. The published result has a floor of zero. The TR can therefore be zero even when other interest rates are positive.\n\nOn a statement adjusted exclusively by the TR, an observation of 0.0000% corresponds to an adjustment factor of 1. Applying that factor to BRL 3,000 would leave BRL 3,000 over the period before any other activity. Any additional interest specified belongs to a separate part of the calculation.\n\nTo investigate a specific month, find Banco Central do Brasil’s notice for the relevant anniversary date. It lists the TBF, the reduction factor and the TR in the same document. Reading the three together helps distinguish the input rate from the published result.\n\n[TR methodology in CMN Resolution No. 4,624](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50511/Res_4624_v2_L.pdf) · [Historical data (in Portuguese)](/tr/)",
+  "meta": {
+    "title": "Why the TR can be zero even when interest rates are positive",
+    "description": "The TR formula applies a reduction factor to the Taxa Básica Financeira (TBF) and has a floor of zero. Check the applicable BCB notice for all three figures."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

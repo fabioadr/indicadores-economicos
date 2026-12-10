@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-acumular-a-selic-de-varios-meses-em-uma-planilha",
+  "locale": "en",
+  "path": "/en/articles/como-acumular-a-selic-de-varios-meses-em-uma-planilha/",
+  "originalPath": "/artigos/como-acumular-a-selic-de-varios-meses-em-uma-planilha/",
+  "title": "How to compound monthly Selic rates in a spreadsheet",
+  "body": "Convert each monthly percentage to a factor, multiply the factors and subtract one from the product. If the hypothetical rates are 0.8%, 0.9% and 1%, the factors are 1.008, 1.009 and 1.010. Their product is 1.02724272, a cumulative rate of about 2.724%.\n\nYou can start the spreadsheet with a balance of 100 in the first row. In each subsequent row, multiply the previous balance by one plus the monthly rate. After three rows, the balance is approximately 102.724. The amount above 100 expresses the percentage change over the period.\n\nCheck how the spreadsheet reads the data. A cell stored as 0.8% already contains 0.008. If a cell contains the number 0.8 copied from a table whose unit is percent, divide that number by 100 in the calculation. Keep full precision through the intermediate steps and round when displaying the result.\n\n[The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [Cumulative Selic historical data](/selic-acumulada/)",
+  "meta": {
+    "title": "How to compound monthly Selic rates in a spreadsheet",
+    "description": "Convert each monthly Selic rate to a factor, multiply the factors and subtract one. Check how the spreadsheet stores percentages."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

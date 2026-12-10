@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "uma-carteira-imobiliaria-maior-indica-mais-inadimplencia",
+  "locale": "en",
+  "path": "/en/articles/uma-carteira-imobiliaria-maior-indica-mais-inadimplencia/",
+  "originalPath": "/artigos/uma-carteira-imobiliaria-maior-indica-mais-inadimplencia/",
+  "title": "Does a larger home loan portfolio mean more delinquency?",
+  "body": "To assess late payments, measure the part of the portfolio that meets the definition of delinquency used in the series. The total balance includes loans with different payment statuses. If the portfolio grows, the past-due balance and its share of all loans can move in opposite directions.\n\nIn an example, BRL 2 million past due in a BRL 100 million portfolio represents 2%. The next year, BRL 2.1 million past due in a BRL 120 million portfolio represents 1.75%. The past-due amount increased by BRL 100,000, while its share fell by 0.25 percentage point.\n\nMatch the number of days past due, reference date and loan segment before calculating the share. Banco Central do Brasil’s credit release explains the criterion used in its general statistics. For a conclusion about regulated-rate home loans, use a matching series for that segment. [BCB’s monetary and credit statistics](https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito)\n\n[Outstanding home loans at regulated rates](/financiamento-imobiliario-saldo/) · [BCB’s definition of the loan portfolio](https://dadosabertos.bcb.gov.br/dataset/20611-saldo-da-carteira-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imob)",
+  "meta": {
+    "title": "Does a larger home loan portfolio mean more delinquency? | Indicadores Econômicos Hoje",
+    "description": "The amount past due can rise while its share of outstanding home loans falls. Compare figures with the same delinquency criteria and scope."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

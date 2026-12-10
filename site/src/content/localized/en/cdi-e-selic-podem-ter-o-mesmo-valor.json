@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "cdi-e-selic-podem-ter-o-mesmo-valor",
+  "locale": "en",
+  "path": "/en/articles/cdi-e-selic-podem-ter-o-mesmo-valor/",
+  "originalPath": "/artigos/cdi-e-selic-podem-ter-o-mesmo-valor/",
+  "title": "Can CDI and Selic have the same value?",
+  "body": "Yes. Both rates describe markets with very short-term transactions. The DI rate refers to the interbank market, while the effective Selic rate reflects repurchase agreements backed by federal government securities. The rates can have the same value on a given day, and their cumulative monthly figures can round to the same value.\n\nB3’s methodology explicitly links the two. Since October 2018, the DI calculation has applied criteria for both the number and the volume of eligible trades. If either requirement falls short, B3’s methodology calls for using the Selic Over rate under the exchange’s publication rules.\n\nTo verify a match, compare rates for the same period and in the same unit. A monthly table rounded to two decimal places would show both 1.071% and 1.073% as 1.07%. Use the daily series and methodologies to investigate the source of a small difference.\n\n[B3’s DI rate methodology](https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-segmentos-e-setoriais/di/) · [The central bank’s metadata for the cumulative Selic rate](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [CDI historical data](/cdi/)",
+  "meta": {
+    "title": "Can CDI and Selic have the same value?",
+    "description": "The DI rate and the effective Selic rate can match on a given day or round to the same monthly figure. Here is how to compare them."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

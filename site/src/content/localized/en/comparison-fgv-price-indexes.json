@@ -1,0 +1,16 @@
+{
+  "kind": "comparison",
+  "group": "indices-fgv",
+  "locale": "en",
+  "path": "/en/compare/fgv-price-indexes/",
+  "originalPath": "/comparar/indices-fgv/",
+  "title": "FGV price indexes: IGP-M and IGP-DI",
+  "description": "Compare 12-month changes in two general price indexes published by Fundação Getulio Vargas (FGV). Their price collection windows differ, so their results can diverge.",
+  "meta": {
+    "title": "FGV price indexes: IGP-M and IGP-DI | Indicadores Econômicos Hoje",
+    "description": "Track the IGP-M and IGP-DI price indexes side by side and compare their cumulative 12-month changes."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

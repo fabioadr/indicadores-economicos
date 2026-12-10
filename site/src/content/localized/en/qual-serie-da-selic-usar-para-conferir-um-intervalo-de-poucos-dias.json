@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "qual-serie-da-selic-usar-para-conferir-um-intervalo-de-poucos-dias",
+  "locale": "en",
+  "path": "/en/articles/qual-serie-da-selic-usar-para-conferir-um-intervalo-de-poucos-dias/",
+  "originalPath": "/artigos/qual-serie-da-selic-usar-para-conferir-um-intervalo-de-poucos-dias/",
+  "title": "Which Selic series should you use for a period of a few days?",
+  "body": "The monthly cumulative rate applies to periods made up of whole months. If a period starts or ends within a month, use the daily Selic factors for the eligible days. The central bank also offers a calculator that adjusts amounts by index and date.\n\nConsider three business days with rates of 0.04% each. The product 1.0004 × 1.0004 × 1.0004 is about 1.00120048. Applied to BRL 2,000, it would add about BRL 2.40. The example assumes all three factors belong to the period and leaves out expenses.\n\nDividing a monthly rate by the number of calendar days would spread the interest across Saturdays, Sundays and other days without a corresponding factor. To reproduce an actual calculation, check which dates the contract includes and which series it uses. Save the factors or the simulation so you can verify the result later.\n\n[Central bank guidance on adjusting amounts](https://www.bcb.gov.br/meubc/faqs/p/qual-o-objetivo-do-calculo-de-correcao-de-valores) · [The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [Cumulative Selic historical data](/selic-acumulada/)",
+  "meta": {
+    "title": "Which Selic series should you use for a period of a few days?",
+    "description": "Use daily Selic factors for eligible dates when the period you are checking starts or ends within a month."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-uma-mudanca-da-selic-nao-aparece-inteira-na-proxima-prestacao",
+  "locale": "en",
+  "path": "/en/articles/por-que-uma-mudanca-da-selic-nao-aparece-inteira-na-proxima-prestacao/",
+  "originalPath": "/artigos/por-que-uma-mudanca-da-selic-nao-aparece-inteira-na-proxima-prestacao/",
+  "title": "Why doesn't a Selic change fully show up in the next loan payment?",
+  "body": "The Selic provides a benchmark for interest rates across Brazil’s economy. The amount on a repayment notice after a Copom decision depends on the credit contract. The term, calculation method, benchmark and any payments already agreed determine how the cost changes for the borrower.\n\nConsider two hypothetical offers. The first sets payments at a fixed BRL 600 throughout the term. The second adjusts part of the outstanding balance using an index specified in the contract. When the first borrower hears of a cut in the target, they can compare new offers with their existing contract. The second borrower needs to find the clause that defines the adjustment and the date it applies.\n\nThe central bank operates to keep very short-term rates close to the target. To understand a change on your repayment notice, check the date of the policy decision, the index in the contract and the lender’s calculation. These show which date or rule accounts for the change.\n\n[Monetary Policy Committee (Copom)](https://www.bcb.gov.br/controleinflacao/copom) · [Selic historical data](/selic/)",
+  "meta": {
+    "title": "Why doesn't a Selic change fully show up in the next loan payment?",
+    "description": "The repayment period, calculation method and terms of a loan determine how a change in the Selic rate affects the next payment."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

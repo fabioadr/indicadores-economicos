@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-comparar-a-valorizacao-das-garantias-residenciais-com-a-inflacao",
+  "locale": "en",
+  "path": "/en/articles/como-comparar-a-valorizacao-das-garantias-residenciais-com-a-inflacao/",
+  "originalPath": "/artigos/como-comparar-a-valorizacao-das-garantias-residenciais-com-a-inflacao/",
+  "title": "How to compare changes in residential collateral values with inflation",
+  "body": "Choose two months and divide the later IVG-R level by the earlier level. Then divide that result by the accumulated inflation factor for the same period. This shows how the nominal trend in property valuations moved relative to the selected basket of prices.\n\nFor example, suppose the index rises 12% in nominal terms and cumulative IPCA inflation is 8%. Dividing 1.12 by 1.08 gives approximately 1.037. The increase relative to the consumer price basket is 3.7%. Subtracting eight from twelve gives an approximation in percentage points, which differs from the real change calculated by division.\n\nThe comparison measures a trend in collateral valuations used in lending. Calculating the return on an individual property also requires its purchase and sale prices, expenses, taxes and any rental income. The real increase in the index alone cannot provide that return. [IBGE on inflation and purchasing power](https://www.ibge.gov.br/explica/inflacao.php)\n\n[IVG-R historical data](/ivg-r/) · [IVG-R methodology](https://dadosabertos.bcb.gov.br/dataset/21340-indice-de-valores-de-garantia-de-imoveis-residenciais-financiados-ivg-r)",
+  "meta": {
+    "title": "How to compare changes in residential collateral values with inflation | Indicadores Econômicos Hoje",
+    "description": "Divide the IVG-R’s growth factor by the accumulated inflation factor for the same period to see how collateral values changed in real terms."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

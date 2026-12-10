@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "saldo-final-e-saldo-medio-da-divida-imobiliaria-respondem-a-mesma-pergunta",
+  "locale": "en",
+  "path": "/en/articles/saldo-final-e-saldo-medio-da-divida-imobiliaria-respondem-a-mesma-pergunta/",
+  "originalPath": "/artigos/saldo-final-e-saldo-medio-da-divida-imobiliaria-respondem-a-mesma-pergunta/",
+  "title": "Do year-end and average home loan balances answer the same question?",
+  "body": "The December closing balance shows how much remained outstanding at the end of the year. The average of the 12 month-end figures estimates the stock for a typical month in that year. When the portfolio grew affects how far apart the two measures are.\n\nSuppose a portfolio stays at BRL 100 million for 11 months and increases to BRL 160 million in December. The closing balance is BRL 160 million, and the mean of the 12 observations is BRL 105 million. Use the first figure to describe the portfolio on the final day of the year. Use the second consistently across years to compare annual averages, and note the frequency of the data.\n\nThe average of the closing balances can still differ from a daily average. If you are estimating how much remained financed throughout the year, say which observations were available. Adding the balances would repeatedly count debt from the same loans.\n\n[Outstanding home loans at regulated rates](/financiamento-imobiliario-saldo/) · [BCB’s definition of the loan portfolio](https://dadosabertos.bcb.gov.br/dataset/20611-saldo-da-carteira-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imob)",
+  "meta": {
+    "title": "Do year-end and average home loan balances answer the same question? | Indicadores Econômicos Hoje",
+    "description": "A December balance measures outstanding loans at the end of the year. An average of monthly balances describes a typical month."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

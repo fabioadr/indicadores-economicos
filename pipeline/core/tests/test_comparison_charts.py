@@ -96,12 +96,13 @@ def test_generate_comparison_chart_writes_valid_png(db_conn, tmp_path):
     assert out.read_bytes()[:8] == PNG_HEADER
 
 
-def test_generate_comparison_chart_mixed_metrics_step_and_line(db_conn, tmp_path):
+def test_generate_comparison_chart_mixed_metrics_step_and_line(db_conn, tmp_path, monkeypatch):
     _seed(db_conn, "IPCA")
     _seed(db_conn, "SELIC", base=10.0, step=0.05)
     group = {
         "slug": "test-mixed",
         "title": "SELIC vs IPCA",
+        "title_en": "Interest rates vs. inflation",
         "description": "...",
         "indicators": [
             {"code": "IPCA", "metric": "last_12m"},
@@ -109,10 +110,35 @@ def test_generate_comparison_chart_mixed_metrics_step_and_line(db_conn, tmp_path
         ],
         "metric": "last_12m",
     }
-    out = tmp_path / "compare-test-mixed.png"
-    ok = comparison_charts.generate_comparison_chart(db_conn, group, out)
-    assert ok is True
-    assert out.read_bytes()[:8] == PNG_HEADER
+    paths = {
+        locale: tmp_path / filename
+        for locale, filename in comparison_charts.group_chart_files(group).items()
+    }
+    plots = {}
+    save_chart = comparison_charts.base_charts._save_chart
+
+    def capture_plot(fig, path):
+        axes = fig.axes[0]
+        plots[path] = (
+            axes.get_title(), axes.get_ylabel(), axes.get_legend_handles_labels()[1],
+            [
+                (tuple(line.get_xdata()), tuple(line.get_ydata()), line.get_drawstyle(), line.get_color())
+                for line in axes.lines
+            ],
+        )
+        save_chart(fig, path)
+
+    monkeypatch.setattr(comparison_charts.base_charts, "_save_chart", capture_plot)
+    assert comparison_charts.generate_comparison_charts(db_conn, group, paths) is True
+    for path in paths.values():
+        assert path.read_bytes()[:8] == PNG_HEADER
+
+    title, ylabel, legend, series = plots[paths["en"]]
+    assert title == group["title_en"]
+    assert ylabel == "% (see legend)"
+    assert legend == ["IPCA (12-month cumulative)", "Effective Selic rate (% per year)"]
+    assert series[1][2] == "steps-post"
+    assert series == plots[paths["pt-BR"]][3]
 
 
 def test_generate_comparison_chart_all_null_returns_false_and_writes_placeholder(

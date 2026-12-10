@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-transformar-os-pontos-do-ivg-r-em-uma-variacao-percentual",
+  "locale": "en",
+  "path": "/en/articles/como-transformar-os-pontos-do-ivg-r-em-uma-variacao-percentual/",
+  "originalPath": "/artigos/como-transformar-os-pontos-do-ivg-r-em-uma-variacao-percentual/",
+  "title": "How to convert a change in IVG-R points into a percentage",
+  "body": "Divide the index level at the end of the period by its starting level, subtract one and multiply by 100. In a hypothetical move from 750 to 780, the IVG-R gains 30 points and rises by 4%, since 780 divided by 750 equals 1.04. Calling the increase 30% would substantially overstate the movement.\n\nThe index uses March 2001 as its base, with a value of 100. This gives a common reference for tracking the series. An index level of 750 is 7.5 times the base level. That number alone tells you neither a price per square meter nor the value in reais of a typical property.\n\nRecord the start and end month for each interval you compare. Use percentage changes to compare rates of growth because the same point gain represents different percentages at different starting levels.\n\n[IVG-R historical data](/ivg-r/) · [IVG-R methodology](https://dadosabertos.bcb.gov.br/dataset/21340-indice-de-valores-de-garantia-de-imoveis-residenciais-financiados-ivg-r)",
+  "meta": {
+    "title": "How to convert a change in IVG-R points into a percentage | Indicadores Econômicos Hoje",
+    "description": "Divide the closing index level by the starting level, subtract one and multiply by 100 to calculate the percentage change."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

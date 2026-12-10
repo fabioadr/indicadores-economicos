@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "todo-aumento-de-preco-ao-produtor-aparece-depois-no-varejo",
+  "locale": "en",
+  "path": "/en/articles/todo-aumento-de-preco-ao-produtor-aparece-depois-no-varejo/",
+  "originalPath": "/artigos/todo-aumento-de-preco-ao-produtor-aparece-depois-no-varejo/",
+  "title": "Does every increase in producer prices show up at retail?",
+  "body": "The IGP-DI tracks different stages of price formation. A rise in the IPA signals pressure on the producer prices it measures. What consumers pay also depends on quantities, contracts, inventories, distribution costs and retailers’ decisions.\n\nSuppose a BRL 2 ingredient in a BRL 10 product becomes 20% more expensive. The ingredient would cost an additional BRL 0.40. If the company passes on exactly that additional cost and everything else stays the same, the final price would rise 4%. If the company is still using older stock, the effect may show up later.\n\nTo investigate what happened, track the producer and consumer components separately in subsequent releases. Choose categories that are actually related. Two rates moving together in a single month give too little evidence to measure the size of a pass-through.\n\n[Stages covered by the IGP components](https://portalibre.fgv.br/igp) · [Historical data (in Portuguese)](/igp-di/)",
+  "meta": {
+    "title": "Does every increase in producer prices show up at retail?",
+    "description": "The IGP-DI tracks prices at several stages of the economy. Contracts, stock on hand and distribution costs can affect when and how much of a rise reaches consumers."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

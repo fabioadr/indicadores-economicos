@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "privacy",
+  "locale": "en",
+  "path": "/en/privacy-policy/",
+  "originalPath": "/politica-de-privacidade/",
+  "title": "Privacy policy",
+  "body": "This page describes how **Indicadores Econômicos Hoje** handles visitor information.\n\n## Data collection\n\nA content delivery network serves the site as static files. We do not operate forms, user accounts or a newsletter. The services listed below may process technical and usage data under their own policies.\n\n## Cookies, advertising and audience measurement\n\nThe site may use **Google Analytics 4** to measure traffic, **Google AdSense** to display ads, and the **Meta Pixel (Facebook)** for measurement and remarketing. These services may set cookies or similar identifiers and receive information such as pages visited and browser or device details. See the [Google privacy policy](https://policies.google.com/privacy) and the [Meta privacy policy](https://www.facebook.com/privacy/policy/).\n\n## Server logs\n\nThe hosting provider may keep automated access logs such as IP addresses, browser user agents and timestamps for operations and security. Indicadores Econômicos Hoje does not access or share these logs.\n\n## Contact\n\nIf you have questions about this policy, email [contato@indicadoreseconomicoshoje.com.br](mailto:contato@indicadoreseconomicoshoje.com.br).",
+  "meta": {
+    "title": "Privacy policy — Indicadores Econômicos Hoje",
+    "description": "Learn how Indicadores Econômicos Hoje and its advertising and analytics providers handle visitor information."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

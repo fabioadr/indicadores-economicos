@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-o-extrato-separa-depositos-antigos-e-novos-da-poupanca",
+  "locale": "en",
+  "path": "/en/articles/por-que-o-extrato-separa-depositos-antigos-e-novos-da-poupanca/",
+  "originalPath": "/artigos/por-que-o-extrato-separa-depositos-antigos-e-novos-da-poupanca/",
+  "title": "Why Brazilian savings statements separate old and new deposits",
+  "body": "The May 2012 rule change created two groups. For deposits made through May 3, 2012 the additional rate is 0.5% per month. For deposits made from May 4 onward, the calculation depends on the Selic target at the start of the interest period. Both groups include the basic TR component.\n\nUnder the legal text checked in December 2026, new deposits earn an additional 0.5% per month when the annual Selic target exceeds 8.5%. At 8.5% or below, the additional rate is 70% of the annual target converted to a monthly rate. With a hypothetical 8% target, the additional annual benchmark would be 5.6% before conversion.\n\nEven in a long-standing account, a recent deposit belongs to the group that applies on its own date. In your statement, identify the deposit group and anniversary. The historical series on this site covers deposits made from May 4, 2012 onward.\n\n[Article 12 of Law 8,177](https://www.planalto.gov.br/ccivil_03/leis/l8177.htm) · [Law 12,703 of 2012](https://planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12703.htm) · [Historical series](/poupanca-rentabilidade/)",
+  "meta": {
+    "title": "Why Brazilian savings statements separate old and new deposits — Indicadores Econômicos Hoje",
+    "description": "A May 2012 rule change created two groups with different additional interest calculations."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

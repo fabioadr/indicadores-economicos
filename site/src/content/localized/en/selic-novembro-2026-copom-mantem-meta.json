@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "selic-novembro-2026-copom-mantem-meta",
+  "locale": "en",
+  "path": "/en/articles/selic-novembro-2026-copom-mantem-meta/",
+  "originalPath": "/artigos/selic-novembro-2026-copom-mantem-meta/",
+  "title": "Copom keeps the Selic target at 13.75% after October’s effective annualized rate of 13.65%",
+  "body": "According to the central bank’s decision history, consulted on November 30, 2026, Copom held the Selic target at 13.75% per year at its November 4, 2026, meeting. The target had been in effect since September 17. In October, the effective rate compounded over the month and expressed on an annual basis was 13.65%, according to the central bank’s SGS database.\n\nThe definitions explain the 0.10-percentage-point difference. The target guides the central bank’s operations. The effective measure reflects one-business-day repurchase agreements backed by federal government securities. The September target was in effect throughout October. Comparing the full month with the target in place shows how close the two figures were.\n\nThe percent-per-year column in the site’s historical table shows the annualized effective rate. The Copom meeting history records what the committee decided and when each target took effect.\n\n[Copom’s rate decision history](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros) · [October’s effective Selic in SGS series 4189](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4189/dados?formato=json&dataInicial=01/10/2026&dataFinal=31/10/2026) · [Selic historical data](/selic/)",
+  "meta": {
+    "title": "Copom keeps the Selic target at 13.75% after October’s effective annualized rate of 13.65%",
+    "description": "Copom held the Selic target at 13.75% per year on November 4, 2026. October’s annualized effective Selic rate was 13.65%."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

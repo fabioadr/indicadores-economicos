@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "articles",
+  "locale": "en",
+  "path": "/en/articles/",
+  "originalPath": "/artigos/",
+  "title": "Articles",
+  "body": "News about economic releases and guides to interpreting the indicators.",
+  "meta": {
+    "title": "Articles on Brazilian Economic Indicators | Indicadores Econômicos Hoje",
+    "description": "Read release coverage and guides to interpreting Brazilian inflation, interest rates, savings, lending and the minimum wage."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

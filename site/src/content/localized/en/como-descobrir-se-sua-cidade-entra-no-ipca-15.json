@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-descobrir-se-sua-cidade-entra-no-ipca-15",
+  "locale": "en",
+  "path": "/en/articles/como-descobrir-se-sua-cidade-entra-no-ipca-15/",
+  "originalPath": "/artigos/como-descobrir-se-sua-cidade-entra-no-ipca-15/",
+  "title": "How to find out whether your city is covered by the IPCA-15",
+  "body": "Check the geographic coverage in the IBGE documentation and look for your survey area. The survey may identify the area by its metropolitan region. The main city’s name may stand for an area that includes several municipalities.\n\nConsider someone living outside a major city who wants to measure inflation for their own household. Even if their state capital is included, the published result for that area reflects the price sample and spending basket defined by the IBGE. Rent, transport and food costs may behave differently in a distant municipality.\n\nWhen presenting a comparison, use the area names as they appear in the table and choose the same month. If your municipality has no separate result in the survey, you can use the national series as a broad reference and state what it covers. The documentation also explains why the IPCA and IPCA-15 differ in coverage.\n\n[Geographic coverage of the survey](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15) · [Historical data (in Portuguese)](/ipca-15/)",
+  "meta": {
+    "title": "How to find out whether your city is covered by the IPCA-15",
+    "description": "Find your survey area in the IBGE documentation and check how the IPCA-15 reports results for metropolitan areas and individual municipalities."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

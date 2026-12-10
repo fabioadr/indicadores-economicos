@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "mes-ano-e-12-meses-na-tabela-do-inpc-qual-coluna-usar",
+  "locale": "en",
+  "path": "/en/articles/mes-ano-e-12-meses-na-tabela-do-inpc-qual-coluna-usar/",
+  "originalPath": "/artigos/mes-ano-e-12-meses-na-tabela-do-inpc-qual-coluna-usar/",
+  "title": "Which INPC column should you use: monthly, year to date or 12 months?",
+  "body": "The monthly rate shows how much the cost of the basket changed from the previous period. The year-to-date change starts in January. The 12-month change uses a rolling window that can span two calendar years.\n\nConsider a March reading. The year-to-date column combines January, February and March. The 12-month window starts in April of the previous year. For inflation since the start of the year, use the first period. To see how much the basket has risen in price since the end of March the previous year, use the second.\n\nImagine the index stayed flat in the first three months, after rising in the second half of the previous year. In March, the year-to-date change could be zero while the 12-month figure still shows an increase. Both figures describe different periods. Write the period alongside the percentage when recording the result.\n\n[Results and periods available in SIDRA](https://sidra.ibge.gov.br/tabela/7063) · [Historical data (in Portuguese)](/inpc/)",
+  "meta": {
+    "title": "Which INPC column should you use: monthly, year to date or 12 months?",
+    "description": "The INPC’s monthly, year-to-date and 12-month columns cover different periods. Choose the column that matches your comparison."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "TR",
+  "locale": "en",
+  "path": "/en/tr/",
+  "originalPath": "/tr/",
+  "name": "TR – Reference Rate",
+  "shortDescription": "A reference rate calculated by Banco Central do Brasil and used for adjustments in Brazilian savings accounts, FGTS balances and some home loans.",
+  "longDescription": "## What the TR measures\n\nBrazil’s Reference Rate (Taxa Referencial, or TR) is a monetary adjustment rate created in 1991, when inflation was high. It was originally designed as a benchmark for Brazilian interest rates.\n\n## How it is used\n\n- **Savings accounts**: The TR forms the base component of the return. For deposits under the current rules, the additional component depends on the Selic target.\n- **FGTS employee fund**: The TR is a component of the formula for adjusting balances, alongside 3% per year.\n- **Home loans**: Some contracts, especially under Brazil’s Housing Finance System (SFH), use the TR to adjust outstanding balances.\n\n## How it is calculated and reported\n\nThe TR is obtained by applying a reduction factor to the Basic Financial Rate (TBF). Banco Central do Brasil publishes TR observations for different reference dates. To match a published observation with an account or contract, use its applicable base date.\n\n## Source\n\n[Banco Central do Brasil](https://www.bcb.gov.br/), Time Series Management System (SGS), series 226.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil TR reference rate | Historical data",
+    "description": "Find Brazil’s TR reference rate and historical observations since 1991. Learn how the rate is used in savings accounts and monetary adjustment."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

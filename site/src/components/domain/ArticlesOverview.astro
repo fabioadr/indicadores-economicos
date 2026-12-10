@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { articlesOverviewMessages } from '../../lib/articles-overview-messages';
+import { loadIndex } from '../../lib/data';
+import { formatMonthYear } from '../../lib/format';
+import { defaultLocale, localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
+import { catalogIndicatorName } from '../../lib/indicator-catalog-messages';
+
+interface Props {
+  articles: readonly CollectionEntry<'articles'>[];
+  locale?: Locale;
+  title?: string;
+  intro?: string;
+  translatedTitles?: ReadonlyMap<string, string>;
+}
+
+const { articles, locale = defaultLocale, translatedTitles } = Astro.props;
+const labels = articlesOverviewMessages[locale];
+const { title = labels.title, intro = labels.intro } = Astro.props;
+const articlesByIndicator = Map.groupBy(articles, ({ data }) => data.indicator);
+const groups = loadIndex().indicators.flatMap((indicator) => {
+  const entries = articlesByIndicator.get(indicator.code);
+  if (!entries) return [];
+
+  const links = entries.map(({ id, data }) => {
+    const path = navigationPath(`/artigos/${id}/`, locale);
+    const language = localeFromPath(path);
+    return {
+      path,
+      title: language === locale ? translatedTitles?.get(id) ?? data.title : data.title,
+      destinationLanguage: language === locale ? undefined : language,
+      kind: data.kind,
+      edition: data.edition,
+    };
+  }).sort((a, b) => b.edition.localeCompare(a.edition) || a.title.localeCompare(b.title, locale));
+
+  return [{ indicator, links }];
+});
+---
+
+<h1 class="font-display text-4xl font-semibold">{title}</h1>
+<p class="mt-3 max-w-2xl text-ink-muted">{intro}</p>
+<nav aria-label={labels.byIndicator} class="my-8 flex flex-wrap gap-x-5 gap-y-2 border-y border-border py-4 text-sm">
+  {groups.map(({ indicator }) => <a href={`#${indicator.slug}`}>{indicator.code}</a>)}
+</nav>
+<div class="grid gap-8 md:grid-cols-2">
+  {groups.map(({ indicator, links }) => (
+    <section id={indicator.slug} class="border-t border-border pt-4">
+      <h2 class="font-display text-2xl font-semibold">{catalogIndicatorName(indicator, locale)}</h2>
+      <ul class="mt-3 space-y-3">
+        {links.map(({ path, destinationLanguage, title: articleTitle, kind, edition }) => (
+          <li>
+            <span class="block text-xs text-ink-muted">
+              {kind === 'noticia' ? labels.news : labels.guide} · {labels.edition(formatMonthYear(`${edition}-01`, locale))}
+            </span>
+            <a href={path} hreflang={destinationLanguage}>
+              <span lang={destinationLanguage}>{articleTitle}</span>{destinationLanguage && (
+                <span class="text-xs text-ink-faint"> ({labels.inPortuguese})</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

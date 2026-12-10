@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-a-poupanca-pode-ter-saques-liquidos-e-terminar-o-mes-com-saldo-maior",
+  "locale": "en",
+  "path": "/en/articles/como-a-poupanca-pode-ter-saques-liquidos-e-terminar-o-mes-com-saldo-maior/",
+  "originalPath": "/artigos/como-a-poupanca-pode-ter-saques-liquidos-e-terminar-o-mes-com-saldo-maior/",
+  "title": "How net savings withdrawals can coincide with a higher month-end balance",
+  "body": "Imagine a bank branch’s savings accounts start the month at R$10 million. Customers deposit R$900,000 and withdraw R$950,000, leaving a net outflow of R$50,000. If R$60,000 in interest is credited and nothing else changes, the ending balance is R$10.01 million. More new money left than entered, yet the balance still grew.\n\nThat is why both headlines can be true. To track deposits and withdrawals, subtract withdrawals from deposits made in the same period. To track the total held in savings accounts, compare two month-end balances. The central bank report provides transaction data alongside the monthly balance series. [Central bank savings report](https://www.bcb.gov.br/estatisticas/relatoriopoupanca)\n\n[Savings balance](/poupanca-saldo/) · [Central bank series definition](https://dadosabertos.bcb.gov.br/dataset/7836-saldo-mensal-de-depositos-de-poupanca-sbpe-e-rural)",
+  "meta": {
+    "title": "How net savings withdrawals can coincide with a higher month-end balance — Indicadores Econômicos Hoje",
+    "description": "A balance can rise when interest credits exceed the difference between deposits and withdrawals."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

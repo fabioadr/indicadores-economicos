@@ -40,7 +40,7 @@ const mayBePartial = mayBePartialMonthlyRate(indicator);
     {name}
   </h1>
   <p class="text-lg text-ink-muted max-w-3xl">
-    <strong class="text-ink">{locale !== defaultLocale && frequency === 'monthly' ? messages.hero.monthlyLatest(shortLabel) : messages.hero.today(shortLabel)}</strong> ({refLabel}):
+    <strong class="text-ink">{locale !== defaultLocale ? messages.hero.latestHeading(shortLabel) : messages.hero.today(shortLabel)}</strong> ({refLabel}):
     <span class="font-mono tabular-nums text-ink">{formatValue(latest.value, unit, 2, locale)}</span>
   </p>
   {mayBePartial && <p class="text-sm text-ink-muted">{messages.hero.mayBePartial}</p>}

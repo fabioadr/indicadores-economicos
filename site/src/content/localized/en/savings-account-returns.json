@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "POUPREN",
+  "locale": "en",
+  "path": "/en/savings-account-returns/",
+  "originalPath": "/poupanca-rentabilidade/",
+  "name": "Savings account returns (deposits from May 4, 2012)",
+  "shortDescription": "Brazilian savings account returns under the rules for deposits made from May 4, 2012. Banco Central do Brasil publishes a monthly percentage for each deposit anniversary date.",
+  "longDescription": "## What the series measures\n\nSGS series 195 reports the return for savings deposits made from May 4, 2012 under the current remuneration rules. The return is expressed as a **monthly percentage**. Banco Central do Brasil publishes one observation for each anniversary date.\n\nThe rule depends on the annual Selic target:\n\n- Above 8.5% a year: the TR reference rate and an additional 0.5% a month.\n- At or below 8.5% a year: the TR and an additional component based on 70% of the annual Selic target, converted to a monthly rate.\n\nThe TR and the additional component are combined by multiplying their growth factors.\n\n## How to use it\n\n- **Comparing returns**: Compare savings returns with CDI, cumulative monthly Selic or inflation for the same period.\n- **Simulations**: Use the published returns to estimate balance adjustments or plan low-risk savings.\n- **Home lending context**: The attractiveness of savings accounts can affect savings balances (POUPSAL) and, indirectly, home lending.\n\n## Source\n\n[Banco Central do Brasil’s savings deposit rules](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca) and Time Series Management System (SGS), series 195. The series covers the period return on savings deposits made from May 4, 2012.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil savings account returns | Daily and historical data",
+    "description": "Find monthly percentage returns on Brazilian savings deposits made from May 4, 2012. Compare daily observations by deposit anniversary date."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

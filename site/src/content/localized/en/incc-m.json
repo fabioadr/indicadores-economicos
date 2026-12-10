@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "INCCM",
+  "locale": "en",
+  "path": "/en/incc-m/",
+  "originalPath": "/incc-m/",
+  "name": "INCC-M – National Construction Cost Index (Market)",
+  "shortDescription": "An index from Fundação Getulio Vargas (FGV) that tracks changes in residential construction costs in Brazil. Contracts can use it to adjust payments during construction.",
+  "longDescription": "## What the INCC-M measures\n\nFundação Getulio Vargas (FGV) compiles the market version of the National Construction Cost Index. It tracks price changes in materials, labor and services used in residential construction.\n\n## How it is used\n\n- **Off-plan home purchases**: Contracts for housing still under construction commonly use the INCC-M to adjust payments until handover.\n- **Construction contracts**: It can be used in amendments to public and private works contracts.\n- **Cost planning**: Builders use the index when budgeting projects already under way.\n\n## What goes into the index\n\n- **Materials and equipment**: Cement, steel, bricks, tiles, glass and window or door frames.\n- **Labor**: Bricklayers, electricians, plumbers and engineers.\n- **Services**: Equipment rental, transport and design.\n\nFGV weights each component according to its typical share in a residential project.\n\n## How it differs from the IPCA\n\nThe INCC-M tracks a basket specific to construction. Its increases can outpace consumer inflation when the real estate market is strong and can fall below consumer inflation during a downturn.\n\n## Source\n\nBanco Central do Brasil’s Time Series Management System (SGS), series 192, republishes the official index compiled by [FGV](https://portalibre.fgv.br/).",
+  "sourceName": "Fundação Getulio Vargas (FGV), via Banco Central do Brasil’s SGS",
+  "meta": {
+    "title": "Brazil construction costs | INCC-M monthly and historical data",
+    "description": "Track Brazil’s monthly INCC-M construction cost changes and 12-month change. See which materials, labor and services the index covers."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

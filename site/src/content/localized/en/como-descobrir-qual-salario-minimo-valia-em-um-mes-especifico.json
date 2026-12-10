@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-descobrir-qual-salario-minimo-valia-em-um-mes-especifico",
+  "locale": "en",
+  "path": "/en/articles/como-descobrir-qual-salario-minimo-valia-em-um-mes-especifico/",
+  "originalPath": "/artigos/como-descobrir-qual-salario-minimo-valia-em-um-mes-especifico/",
+  "title": "How to find Brazil’s minimum wage for a specific month",
+  "body": "Start with the month and year. In the historical series, identify the most recent change already in force in that month. Then open the corresponding act and read its effective date. A decree can be signed and published before the new minimum takes effect.\n\nThe transition from 2025 to 2026 illustrates the difference. The decree signed on December 23, 2025 set R$1,621 effective January 1, 2026. The R$1,518 minimum still applied in December 2025. Using the year of signature alone would assign the change to the wrong month. [Decree applicable in 2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12342.htm)\n\nRecord the amount, reference month, effective date and official act. For historical research, check for changes within the year. A table with one row per year may conceal intermediate increases.\n\n[Minimum wage history](/salario-minimo/) · [Decree 12,797 of 2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm)",
+  "meta": {
+    "title": "How to find Brazil’s minimum wage for a specific month — Indicadores Econômicos Hoje",
+    "description": "Use the historical series and the effective date in the federal decree to identify the correct amount."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

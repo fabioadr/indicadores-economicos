@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-conferir-uma-manchete-sobre-inflacao-que-usa-a-palavra-previa",
+  "locale": "en",
+  "path": "/en/articles/como-conferir-uma-manchete-sobre-inflacao-que-usa-a-palavra-previa/",
+  "originalPath": "/artigos/como-conferir-uma-manchete-sobre-inflacao-que-usa-a-palavra-previa/",
+  "title": "How to check an inflation headline that mentions a preliminary reading",
+  "body": "Look for three things in the article: the name of the index, the reference month and the basis of comparison. “The preliminary reading fell” could mean that prices fell or that they rose more slowly. Checking whether the rate is positive or negative helps tell the difference.\n\nIn a hypothetical example, the preliminary reading drops from 0.6% to 0.2%. The rate fell by 0.4 percentage points. A basket that cost BRL 100 just before the second increase would cost BRL 100.20. A rate of −0.2% would bring the same BRL 100 down to BRL 99.80. The two rates have different effects on prices.\n\nFinally, check whether the figure is a monthly rate, a year-to-date rate since January or a 12-month rate. Write out the full comparison and name both periods. This quick check helps you see whether the headline accurately describes the data in the article.\n\n[IBGE inflation dashboard by period](https://www.ibge.gov.br/indicadores/inflacao) · [Historical data (in Portuguese)](/ipca-15/)",
+  "meta": {
+    "title": "How to check an inflation headline that mentions a preliminary reading",
+    "description": "Check which index the headline cites, its reference month and the basis of comparison. A lower inflation rate can still mean higher prices."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

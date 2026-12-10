@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-muda-entre-igp-di-igp-m-e-igp-10-no-calendario",
+  "locale": "en",
+  "path": "/en/articles/o-que-muda-entre-igp-di-igp-m-e-igp-10-no-calendario/",
+  "originalPath": "/artigos/o-que-muda-entre-igp-di-igp-m-e-igp-10-no-calendario/",
+  "title": "How do the IGP-DI, IGP-M and IGP-10 collection calendars differ?",
+  "body": "All three versions of the IGP track producer prices, consumer prices and construction costs. They use different collection windows. The IGP-DI covers the first through the last day of the reference month. The IGP-M starts on the 21st of the previous month and ends on the 20th. The IGP-10 runs from the 11th of the previous month through the 10th.\n\nImagine a price change on April 25. The date falls within April’s IGP-DI window. For the IGP-M and IGP-10, it falls within the May window. Comparing all three April rates may therefore capture different stages of that price movement.\n\nWhen using a series in a report, copy the full acronym and use the same version over time. Switching columns partway through the historical series can make a calendar difference look like a change in trend.\n\n[FGV table of reference periods](https://portalibre.fgv.br/indices-de-precos) · [Historical data (in Portuguese)](/igp-di/)",
+  "meta": {
+    "title": "How do the IGP-DI, IGP-M and IGP-10 collection calendars differ?",
+    "description": "The three IGP indexes track producer prices, consumer prices and construction costs. Their different collection dates can put the same price change in different months."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -15,7 +16,7 @@ OUTPUT = ROOT / "site/public/images/artigos"
 FONTS = Path(matplotlib.get_data_path()) / "fonts/ttf"
 
 
-def build_card(slug: str, title: str, label: str) -> None:
+def build_card(slug: str, title: str, label: str, output: Path = OUTPUT) -> None:
     image = Image.new("RGB", (1200, 630), "#fafaf7")
     draw = ImageDraw.Draw(image)
     title_font = ImageFont.truetype(str(FONTS / "DejaVuSerif.ttf"), 48)
@@ -39,11 +40,24 @@ def build_card(slug: str, title: str, label: str) -> None:
     )
     draw.line((80, 535, 1120, 535), fill="#e5e5e0", width=2)
     draw.text((80, 560), "Indicadores Econômicos Hoje", font=label_font, fill="#525252")
-    image.save(OUTPUT / f"{slug}.png", optimize=True)
+    image.save(output / f"{slug}.png", optimize=True)
 
 
 def main() -> None:
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--locale", choices=["pt-BR", "en"], default="pt-BR")
+    parser.add_argument(
+        "--output", type=Path, help="Destination for the generated cards"
+    )
+    args = parser.parse_args()
+    output = args.output or (OUTPUT if args.locale == "pt-BR" else OUTPUT / args.locale)
+    output.mkdir(parents=True, exist_ok=True)
+    translations = {}
+    if args.locale == "en":
+        for file in sorted((ROOT / "site/src/content/localized/en").glob("*.json")):
+            content = json.loads(file.read_text(encoding="utf-8"))
+            if content["kind"] == "article":
+                translations[content["articleId"]] = content["title"]
     for article in sorted(ARTICLES.glob("*.md")):
         # Article frontmatter uses JSON-quoted scalar strings.
         _, header, _ = article.read_text().split("---\n", 2)
@@ -51,9 +65,16 @@ def main() -> None:
             key: json.loads(value)
             for key, value in (line.split(": ", 1) for line in header.splitlines())
         }
-        kind = "Notícia" if metadata["kind"] == "noticia" else "Guia"
-        build_card(article.stem, metadata["title"], f"{kind} · {metadata['indicator']}")
-    print(f"Social cards built in {OUTPUT.relative_to(ROOT)}")
+        if args.locale == "en":
+            if article.stem not in translations:
+                continue
+            title = translations[article.stem]
+            kind = "News" if metadata["kind"] == "noticia" else "Guide"
+        else:
+            title = metadata["title"]
+            kind = "Notícia" if metadata["kind"] == "noticia" else "Guia"
+        build_card(article.stem, title, f"{kind} · {metadata['indicator']}", output)
+    print(f"Social cards built in {output}")
 
 
 if __name__ == "__main__":

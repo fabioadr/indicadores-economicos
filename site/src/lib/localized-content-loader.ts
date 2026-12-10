@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { CategoryKey, IndicatorIndex } from './data';
+import { loadGroups, type CategoryKey, type IndicatorIndex } from './data';
 import { categorySlug } from './format';
 import { defaultLocale, localizedPath } from './i18n';
 import {
@@ -20,6 +20,11 @@ function originalPage(
   switch (content.kind) {
     case 'page':
       return { id: `page:${content.page}`, path: institutionalPaths[content.page] };
+    case 'comparison': {
+      const { groups } = loadGroups();
+      if (!groups.some(({ slug }) => slug === content.group)) throw new Error(`Unknown comparison: ${content.group}`);
+      return { id: `comparison:${content.group}`, path: `/comparar/${content.group}/` };
+    }
     case 'category': {
       const slug = Object.hasOwn(index.categories, content.category)
         ? categorySlug(content.category as CategoryKey)

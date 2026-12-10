@@ -1,0 +1,16 @@
+{
+  "kind": "comparison",
+  "group": "construcao-civil",
+  "locale": "en",
+  "path": "/en/compare/construction-costs/",
+  "originalPath": "/comparar/construcao-civil/",
+  "title": "Construction costs: INCC-M and IGP-M",
+  "description": "Compare 12-month changes in the INCC-M construction cost index and the broader IGP-M price index.",
+  "meta": {
+    "title": "Construction costs: INCC-M and IGP-M | Indicadores Econômicos Hoje",
+    "description": "See how Brazil’s INCC-M construction cost index and IGP-M general price index have changed over 12 months."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "ivg-r-setembro-2026-garantias-residenciais",
+  "locale": "en",
+  "path": "/en/articles/ivg-r-setembro-2026-garantias-residenciais/",
+  "originalPath": "/artigos/ivg-r-setembro-2026-garantias-residenciais/",
+  "title": "Brazil’s residential property collateral index reaches 803.77 points in September",
+  "body": "Brazil’s Residential Property Collateral Value Index (IVG-R) reached 803.77 points in September 2026. The Banco Central do Brasil series consulted on December 1 shows 799.76 points in August. The increase between the two months was 4.01 index points, or 0.50%.\n\nThe index was also above its September 2025 reading of 757.83 points. The ratio between the two levels implies a nominal increase of about 6.1% over 12 months. The index estimates the trend in appraised values for properties pledged as collateral in residential home loans covered by the methodology.\n\nBanco Central do Brasil combines home loan data over a rolling three-month window and extracts the long-term trend. Applying the 0.50% increase directly to a specific home would not update its individual valuation. To reproduce the comparison, use the August and September reference months from the same extract of the series. [Official series consulted, September 2025 through September 2026](https://api.bcb.gov.br/dados/serie/bcdata.sgs.21340/dados?formato=json&dataInicial=01/09/2025&dataFinal=30/09/2026)\n\n[IVG-R methodology](https://dadosabertos.bcb.gov.br/dataset/21340-indice-de-valores-de-garantia-de-imoveis-residenciais-financiados-ivg-r)",
+  "meta": {
+    "title": "Brazil’s residential property collateral index reaches 803.77 points in September | Indicadores Econômicos Hoje",
+    "description": "Brazil’s IVG-R residential property collateral value index reached 803.77 points in September 2026, up 0.50% from August."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

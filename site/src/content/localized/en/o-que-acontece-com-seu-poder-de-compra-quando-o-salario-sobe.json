@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-acontece-com-seu-poder-de-compra-quando-o-salario-sobe",
+  "locale": "en",
+  "path": "/en/articles/o-que-acontece-com-seu-poder-de-compra-quando-o-salario-sobe/",
+  "originalPath": "/artigos/o-que-acontece-com-seu-poder-de-compra-quando-o-salario-sobe/",
+  "title": "What happens to your purchasing power when your salary rises?",
+  "body": "Compare pay and prices over the same period. The real gain is the change in pay after accounting for inflation. Dividing the two factors shows the effect even when the percentages are large.\n\nImagine a salary going from BRL 2,000 to BRL 2,200 in one year and a basket going from BRL 100 to BRL 105. At first the salary buys 20 baskets. By the end, it buys about 20.95 baskets. The gain in purchasing power is about 4.76%, obtained by dividing 1.10 by 1.05 and subtracting 1.\n\nThe IPCA provides a broad measure of price movements. You can repeat the calculation for your own budget using the change in the cost of your basket. In both calculations, use gross or net pay consistently and compare the same dates.\n\n[IBGE on inflation and purchasing power](https://www.ibge.gov.br/explica/inflacao.php) · [IPCA historical data](/ipca/)",
+  "meta": {
+    "title": "What happens to your purchasing power when your salary rises?",
+    "description": "Compare pay and prices over the same period. The ratio of the two growth factors gives your real pay increase."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

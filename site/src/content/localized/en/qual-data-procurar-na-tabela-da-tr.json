@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "qual-data-procurar-na-tabela-da-tr",
+  "locale": "en",
+  "path": "/en/articles/qual-data-procurar-na-tabela-da-tr/",
+  "originalPath": "/artigos/qual-data-procurar-na-tabela-da-tr/",
+  "title": "Which date should you look up in the TR table?",
+  "body": "Look up the base date specified for the period you want to check. The Taxa Referencial series lists observations for different dates, each covering a period over which the rate applies. In Banco Central do Brasil’s data, check the start date, end date and rate together.\n\nImagine one statement covers an adjustment from August 10 to September 10 and another from August 15 to September 15. Both could refer to the “August TR.” Choosing the first August entry for both could produce results different from those on the statements. Start by finding the anniversary date and the rule specified in the document.\n\nOnce you find the observation, record both dates alongside the percentage. This makes it possible to reproduce the result later and helps tell whether the number belongs to a continuous sequence of periods or to anniversary periods that overlap.\n\n[BCB calculator for the TR](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPelaTR.do?aba=2&method=corrigirPelaTR) · [Historical data (in Portuguese)](/tr/)",
+  "meta": {
+    "title": "Which date should you look up in the TR table?",
+    "description": "Find the base date for the period you are checking. Look at the start date, end date and reference rate together in the BCB data."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

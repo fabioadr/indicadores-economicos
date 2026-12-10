@@ -1,8 +1,14 @@
 ---
+import { existsSync } from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Disclaimer from '../ui/Disclaimer.astro';
 import CategoryOverview from './CategoryOverview.astro';
+import HomeOverview from './HomeOverview.astro';
+import ArticlesOverview from './ArticlesOverview.astro';
+import CalendarOverview from './CalendarOverview.astro';
+import ComparisonOverview from './ComparisonOverview.astro';
+import ComparisonDetail from './ComparisonDetail.astro';
 import IndicatorCard from './IndicatorCard.astro';
 import IndicatorChart from './IndicatorChart.astro';
 import IndicatorHero from './IndicatorHero.astro';
@@ -11,8 +17,10 @@ import IndicatorTableSteps from './IndicatorTableSteps.astro';
 import IndicatorTableYear from './IndicatorTableYear.astro';
 import IndicatorWageHighlights from './IndicatorWageHighlights.astro';
 import LocalizedArticleLinks from './LocalizedArticleLinks.astro';
-import { loadDetail, loadIndex } from '../../lib/data';
+import { loadDetail, loadGroups, loadIndex } from '../../lib/data';
 import { formatDateLong, formatMonthYear } from '../../lib/format';
+import { localeFromPath, navigationPath } from '../../lib/i18n';
+import { catalogIndicatorName } from '../../lib/indicator-catalog-messages';
 import type { ReviewedLocalizedContent } from '../../lib/localized-content';
 import { localizedPageMessages } from '../../lib/localized-page-messages';
 import { renderMarkdown } from '../../lib/markdown';
@@ -43,80 +51,212 @@ if (indicatorCode && !series) {
 
 const category = content.kind === 'category' ? content.category : series?.category;
 const categorySeries = catalog.filter((item) => item.category === category);
-const categoryCodes = new Set(categorySeries.map(({ code }) => code));
 const localizedIndicators = new Map(
   translations.filter((entry) => entry.kind === 'indicator').map((entry) => [entry.code, entry]),
 );
-const translatedSeries = categorySeries.filter(({ code }) =>
-  localizedIndicators.has(code) && (content.kind !== 'indicator' || code !== content.code)
-);
+const relatedSeries = categorySeries.filter(({ code }) => code !== series?.code);
 const localizedNames = Object.fromEntries(
   Array.from(localizedIndicators, ([code, entry]) => [code, entry.name]),
+);
+const categoryNames = Object.fromEntries(
+  categorySeries.map((indicator) => [
+    indicator.code,
+    localizedNames[indicator.code] ?? catalogIndicatorName(indicator, locale),
+  ]),
 );
 const categoryOverview = content.kind === 'category' ? {
   locale,
   label: content.label,
   description: content.description,
-  indicators: translatedSeries,
-  localizedNames,
+  indicators: categorySeries,
+  localizedNames: categoryNames,
+  portugueseDestinationLabel: labels.inPortuguese,
 } : undefined;
-const relatedArticles = translations.flatMap((entry) => {
-  if (entry.kind !== 'article' || (content.kind === 'article' && entry.articleId === content.articleId)) return [];
-  const data = originalArticles.get(entry.articleId);
-  if (!data || !categoryCodes.has(data.indicator) || (series && data.indicator !== series.code)) return [];
-  return [{ path: entry.path, title: entry.title, data }];
-});
+const translatedArticleTitles = new Map(
+  translations.filter((entry) => entry.kind === 'article').map((entry) => [entry.articleId, entry.title]),
+);
+const relatedArticles = articles.filter(({ id, data }) =>
+  data.indicator === series?.code && (content.kind !== 'article' || id !== content.articleId)
+);
+const articleGroups = content.kind === 'category'
+  ? categorySeries.map((indicator) => ({
+      indicator,
+      articles: articles.filter(({ data }) => data.indicator === indicator.code),
+    })).filter((group) => group.articles.length > 0)
+  : [];
 
+const comparisonGroups = content.kind === 'comparison' || (content.kind === 'page' && content.page === 'comparisons')
+  ? loadGroups().groups : [];
+const comparison = content.kind === 'comparison' ? comparisonGroups.find(({ slug }) => slug === content.group) : undefined;
+if (content.kind === 'comparison' && !comparison) throw new Error(`Missing comparison ${content.group}`);
 const detail = content.kind === 'indicator' && series ? loadDetail(series.slug) : undefined;
 const showSteps = Boolean(detail?.steps?.length);
-const articleIndicator = originalArticle ? localizedIndicators.get(originalArticle.indicator) : undefined;
+const charts = locale === 'en' ? detail?.localized_charts?.en : undefined;
+const articleIndicatorPath = series && navigationPath(`/${series.slug}/`, locale);
 const localizedCategory = translations.filter((entry) => entry.kind === 'category')
   .find((entry) => entry.category === category);
 const articleSection = originalArticle && series
   ? localizedCategory?.label ?? translatedCategoryLabels[locale][series.category]
   : undefined;
 const url = new URL(content.path, Astro.site).href;
-const commonJsonLd = { url, description: meta.description, inLanguage: locale };
+const origin = new URL('/', Astro.site).href;
+const website = { '@id': `${origin}#website` };
+const publisher = { '@id': `${origin}#organization` };
+const commonJsonLd = { '@id': url, url, description: meta.description, inLanguage: locale };
+const authorName = 'Indicadores Econômicos Hoje';
+const authorPath = navigationPath('/sobre/', locale);
+const articleImagePath = content.kind === 'article' && locale === 'en'
+  ? `/images/artigos/${locale}/${content.articleId}.png` : undefined;
+const socialImage = content.kind === 'article' && articleImagePath && existsSync(`./public${articleImagePath}`)
+  ? { path: articleImagePath, alt: content.title, width: 1200, height: 630 }
+  : undefined;
+const breadcrumbs = content.kind === 'article' && series && articleSection ? [
+  { name: labels.home, path: navigationPath('/', locale) },
+  { name: labels.articles, path: navigationPath('/artigos/', locale) },
+  { name: content.title, path: content.path },
+] : [];
+
+const seriesMetadata: Readonly<Record<string, {
+  id: number;
+  url: string;
+  unit: string;
+  producer?: { name: string; url: string };
+} | undefined>> = {
+  IPCA: {
+    id: 433,
+    url: 'https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=433',
+    unit: labels.monthlyChangePercent,
+    producer: { name: labels.ipcaProducer, url: 'https://www.ibge.gov.br/' },
+  },
+  CDI: {
+    id: 4391,
+    url: 'https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=4391',
+    unit: labels.monthlyAccumulatedPercent,
+    producer: { name: 'B3', url: 'https://www.b3.com.br/' },
+  },
+  SELIC: {
+    id: 4189,
+    url: 'https://dadosabertos.bcb.gov.br/dataset/4189-taxa-de-juros---selic-acumulada-no-mes-anualizada-base-252',
+    unit: labels.annualPercent,
+  },
+};
+const source = content.kind === 'indicator' ? seriesMetadata[content.code] : undefined;
+const sourceSeriesUrl = source?.url ?? detail?.source.url;
+
+function destinationLanguage(path: string) {
+  const targetLocale = localeFromPath(path);
+  return targetLocale === locale ? undefined : targetLocale;
+}
+
+function localizedMarkdown(markdown: string) {
+  return renderMarkdown(markdown, (href) => {
+    if (!href.startsWith('/')) return { href };
+    const destination = new URL(href, Astro.site);
+    const path = navigationPath(destination.pathname, locale);
+    const language = destinationLanguage(path);
+    return {
+      href: path + destination.search + destination.hash,
+      language,
+      languageLabel: language === 'pt-BR' ? labels.inPortuguese : undefined,
+    };
+  });
+}
+
 let jsonLd: Record<string, unknown>;
 
 if (content.kind === 'indicator' && detail) {
-  const first = detail.values[0]?.reference_date ?? detail.latest.reference_date;
+  const last = detail.latest.reference_date;
+  const first = detail.values[0]?.reference_date ?? last;
+  const temporalCoverage = detail.frequency === 'monthly'
+    ? `${first.slice(0, 7)}/${last.slice(0, 7)}`
+    : `${first}/${last}`;
   const units: Readonly<Record<string, string>> = labels.units;
+  const sourceOrganization = {
+    '@type': 'Organization',
+    name: content.sourceName,
+    url: source ? 'https://www.bcb.gov.br/' : detail.source.url,
+  };
   jsonLd = {
     ...commonJsonLd,
     '@type': 'Dataset',
     name: content.name,
     description: content.shortDescription,
-    creator: { '@type': 'Organization', name: content.sourceName, url: detail.source.url },
-    temporalCoverage: `${first}/${detail.latest.reference_date}`,
-    variableMeasured: { '@type': 'PropertyValue', name: content.name, unitText: content.code === 'SELIC' ? labels.annualPercent : units[detail.unit] },
+    creator: source?.producer ? { '@type': 'Organization', ...source.producer } : sourceOrganization,
+    provider: source?.producer ? sourceOrganization : undefined,
+    isBasedOn: sourceSeriesUrl,
+    temporalCoverage,
+    variableMeasured: { '@type': 'PropertyValue', name: content.name, unitText: source?.unit ?? units[detail.unit] ?? detail.unit },
     isAccessibleForFree: true,
   };
 } else if (content.kind === 'article' && originalArticle) {
   const { kind, indicator, edition, published: datePublished, modified: dateModified } = originalArticle;
+  const articleId = `${url}#article`;
+  const breadcrumbId = `${url}#breadcrumb`;
+  jsonLd = {
+    '@graph': [
+      {
+        ...commonJsonLd,
+        '@type': kind === 'noticia' ? 'NewsArticle' : 'Article',
+        '@id': articleId,
+        headline: content.title,
+        author: { '@type': 'Organization', name: authorName, url: new URL(authorPath, Astro.site).href },
+        publisher,
+        articleSection,
+        about: {
+          '@type': 'Thing',
+          identifier: indicator,
+          name: categoryNames[indicator],
+          url: articleIndicatorPath && new URL(articleIndicatorPath, Astro.site).href,
+        },
+        image: socialImage && {
+          '@type': 'ImageObject', url: new URL(socialImage.path, Astro.site).href,
+          width: socialImage.width, height: socialImage.height, caption: socialImage.alt,
+        },
+        datePublished,
+        dateModified,
+        isPartOf: { '@type': 'PublicationIssue', issueNumber: edition, isPartOf: website },
+        mainEntityOfPage: { '@id': url },
+      },
+      {
+        ...commonJsonLd,
+        '@type': 'WebPage',
+        name: content.title,
+        isPartOf: website,
+        mainEntity: { '@id': articleId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': breadcrumbId,
+        itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+          '@type': 'ListItem', position: index + 1, name, item: new URL(path, Astro.site).href,
+        })),
+      },
+    ],
+  };
+} else if (content.kind === 'comparison' && comparison) {
   jsonLd = {
     ...commonJsonLd,
-    '@type': kind === 'noticia' ? 'NewsArticle' : 'Article',
-    '@id': `${url}#article`,
-    headline: content.title,
-    articleSection,
-    about: {
-      '@type': 'Thing',
-      identifier: indicator,
-      name: articleIndicator?.name,
-      url: articleIndicator && new URL(articleIndicator.path, Astro.site).href,
-    },
-    datePublished,
-    dateModified,
-    isPartOf: { '@type': 'PublicationIssue', issueNumber: edition },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    publisher: { '@id': `${new URL('/', Astro.site).href}#organization` },
+    '@type': 'Dataset',
+    name: content.title,
+    description: content.description,
+    temporalCoverage: comparison.latest.reference_date?.slice(0, 7),
+    isAccessibleForFree: true,
+    isPartOf: website,
   };
 } else {
+  const items = content.kind === 'category' ? categorySeries.map(({ code, slug }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: categoryNames[code],
+    item: new URL(navigationPath(`/${slug}/`, locale), Astro.site).href,
+  })) : [];
   jsonLd = {
     ...commonJsonLd,
     '@type': content.kind === 'category' ? 'CollectionPage' : 'WebPage',
     name: content.kind === 'category' ? content.label : content.kind === 'indicator' ? content.name : content.title,
+    isPartOf: website,
+    mainEntity: items.length ? { '@type': 'ItemList', itemListElement: items } : undefined,
   };
 }
 ---
@@ -127,20 +267,54 @@ if (content.kind === 'indicator' && detail) {
   jsonLd={jsonLd}
   ogType={originalArticle ? 'article' : 'website'}
   socialTitle={content.kind === 'article' ? content.title : undefined}
+  {socialImage}
   publishedTime={originalArticle?.published}
   modifiedTime={originalArticle?.modified}
   articleSection={articleSection}
 >
-  {content.kind === 'page' && (
-    <article class="max-w-3xl space-y-6">
-      <h1 class="font-display text-3xl font-semibold text-ink md:text-4xl">{content.title}</h1>
-      <div class="prose text-ink-muted" set:html={renderMarkdown(content.body)} />
-    </article>
+  {content.kind === 'page' && (content.page === 'home' ? (
+    <HomeOverview locale={locale} title={content.title} intro={content.body} localizedNames={localizedNames} />
+  ) : content.page === 'articles' ? (
+    <ArticlesOverview articles={articles} locale={locale} title={content.title} intro={content.body} translatedTitles={translatedArticleTitles} />
+  ) : content.page === 'calendar' ? (
+    <CalendarOverview locale={locale} title={content.title} intro={content.body} />
+  ) : content.page === 'comparisons' ? (
+    <ComparisonOverview groups={comparisonGroups} locale={locale} title={content.title} intro={content.body} translations={published} />
+  ) : (
+    <>
+      <article class="prose max-w-3xl text-ink-muted">
+        <h1 class="font-display text-3xl md:text-4xl font-semibold text-ink mb-6">{content.title}</h1>
+        <div set:html={localizedMarkdown(content.body)} />
+      </article>
+      {content.page === 'about' && <div class="mt-12"><Disclaimer variant="card" locale={locale} /></div>}
+    </>
+  ))}
+
+  {content.kind === 'comparison' && comparison && (
+    <ComparisonDetail group={comparison} locale={locale} title={content.title} description={content.description} localizedNames={localizedNames} />
   )}
 
-  {categoryOverview && (relatedArticles.length > 0 ? (
+  {categoryOverview && (articleGroups.length > 0 ? (
     <CategoryOverview {...categoryOverview}>
-      <LocalizedArticleLinks slot="related-articles" locale={locale} articles={relatedArticles} />
+      <section slot="related-articles" id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
+        <h2 id="related-articles-heading" class="font-display text-2xl font-semibold">{labels.relatedArticles}</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {articleGroups.map(({ indicator, articles: group }) => {
+            const path = navigationPath(`/${indicator.slug}/`, locale);
+            const language = destinationLanguage(path);
+            return (
+              <div class="rounded-lg border border-border bg-bg-elevated p-5">
+                <h3 class="mb-4 font-display text-lg font-semibold">
+                  <a href={path} hreflang={language} class="no-underline hover:underline">
+                    {categoryNames[indicator.code]}{language && <span class="text-xs text-ink-faint"> ({labels.inPortuguese})</span>}
+                  </a>
+                </h3>
+                <LocalizedArticleLinks locale={locale} articles={group} translatedTitles={translatedArticleTitles} />
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </CategoryOverview>
   ) : (
     <CategoryOverview {...categoryOverview} />
@@ -151,36 +325,79 @@ if (content.kind === 'indicator' && detail) {
       <div class="space-y-3">
         <IndicatorHero indicator={detail} locale={locale} localizedContent={content} />
         {relatedArticles.length > 0 && (
-          <a class="inline-block text-sm font-medium" href="#artigos-relacionados">{labels.relatedArticles}</a>
+          <a class="inline-block text-sm font-medium" href="#artigos-relacionados">{labels.viewIndicatorArticles}</a>
         )}
       </div>
 
       {showSteps && detail.highlights && <IndicatorWageHighlights highlights={detail.highlights} locale={locale} />}
+      {!showSteps && charts?.current_year && (
+        <IndicatorChart
+          locale={locale}
+          loading="eager"
+          localizedChart={{
+            src: charts.current_year,
+            alt: labels.currentYearChart(detail.code),
+            caption: labels.currentYearChart(detail.code),
+          }}
+        />
+      )}
       {!showSteps && <IndicatorTableYear indicator={detail} locale={locale} />}
       {showSteps ? (
         <IndicatorTableSteps indicator={detail} locale={locale} localizedName={content.name} />
       ) : (
         <IndicatorTableHistory indicator={detail} locale={locale} />
       )}
-      <IndicatorChart locale={locale} />
+      <IndicatorChart
+        locale={locale}
+        localizedChart={charts?.history ? {
+          src: charts.history,
+          alt: labels.historyChart(detail.code),
+          caption: labels.historyChart(detail.code),
+        } : undefined}
+      />
 
       <section class="space-y-4">
         <h2 class="font-display text-xl font-semibold text-ink">{labels.aboutIndicator}</h2>
-        <div class="prose max-w-3xl text-ink-muted" set:html={renderMarkdown(content.longDescription)} />
+        <div class="prose max-w-3xl text-ink-muted" set:html={localizedMarkdown(content.longDescription)} />
       </section>
 
       <section class="space-y-2">
         <h2 class="font-display text-xl font-semibold text-ink">{labels.source}</h2>
-        <a class="text-sm text-ink hover:opacity-80" href={detail.source.url} rel="external nofollow">{content.sourceName}</a>
+        <dl class="space-y-1 text-sm text-ink-muted">
+          {source?.producer && (
+            <div class="flex flex-wrap gap-x-2">
+              <dt>{labels.producer}</dt>
+              <dd><a class="text-ink hover:opacity-80" href={source.producer.url} rel="external">{source.producer.name}</a></dd>
+            </div>
+          )}
+          <div class="flex flex-wrap gap-x-2">
+            <dt>{labels.sourceSeries}</dt>
+            <dd>
+              <a class="text-ink hover:opacity-80" href={sourceSeriesUrl} rel="external nofollow">
+                {content.sourceName}{source && ` — SGS ${source.id}`}
+              </a>
+            </dd>
+          </div>
+        </dl>
       </section>
 
-      {relatedArticles.length > 0 && <LocalizedArticleLinks locale={locale} articles={relatedArticles} />}
-      {translatedSeries.length > 0 && (
+      {relatedArticles.length > 0 && (
+        <section id="artigos-relacionados" aria-labelledby="related-articles-heading" class="space-y-4">
+          <h2 id="related-articles-heading" class="font-display text-2xl font-semibold">{labels.indicatorArticles}</h2>
+          <LocalizedArticleLinks locale={locale} articles={relatedArticles} translatedTitles={translatedArticleTitles} />
+        </section>
+      )}
+      {relatedSeries.length > 0 && (
         <section class="space-y-4">
           <h2 class="font-display text-xl font-semibold text-ink">{labels.relatedIndicators}</h2>
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {translatedSeries.map((indicator) => (
-              <IndicatorCard indicator={indicator} locale={locale} localizedName={localizedNames[indicator.code]} />
+            {relatedSeries.map((indicator) => (
+              <IndicatorCard
+                indicator={indicator}
+                locale={locale}
+                localizedName={categoryNames[indicator.code]}
+                destinationLanguageLabel={localizedIndicators.has(indicator.code) ? undefined : labels.inPortuguese}
+              />
             ))}
           </div>
         </section>
@@ -191,22 +408,42 @@ if (content.kind === 'indicator' && detail) {
 
   {content.kind === 'article' && originalArticle && (
     <article class="max-w-3xl">
+      <nav aria-label={labels.breadcrumb} class="mb-4 text-sm text-ink-muted">
+        <ol class="flex flex-wrap gap-x-1 gap-y-1">
+          {breadcrumbs.map(({ name, path }, index) => (
+            <li>
+              {index > 0 && <span aria-hidden="true" class="mr-1">/</span>}
+              {path === content.path
+                ? <span aria-current="page">{name}</span>
+                : <a href={path} hreflang={destinationLanguage(path)}>
+                    {name}{destinationLanguage(path) && <span class="text-xs text-ink-faint"> ({labels.inPortuguese})</span>}
+                  </a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
       <p class="mb-3 text-xs text-ink-faint">{originalArticle.kind === 'noticia' ? labels.news : labels.guide}</p>
       <h1 class="font-display text-3xl font-semibold text-ink md:text-4xl">{content.title}</h1>
       <p class="mt-4 mb-8 text-sm text-ink-muted">
-        {labels.edition} <time datetime={originalArticle.edition}>{formatMonthYear(`${originalArticle.edition}-01`, locale)}</time>
+        {labels.by} <a href={authorPath} hreflang={destinationLanguage(authorPath)}>{authorName}</a>
+        · {labels.edition} <time datetime={originalArticle.edition}>{formatMonthYear(`${originalArticle.edition}-01`, locale)}</time>
         · {labels.published} <time datetime={originalArticle.published}>{formatDateLong(originalArticle.published, locale)}</time>
         {originalArticle.modified && (
           <> · {labels.updated} <time datetime={originalArticle.modified}>{formatDateLong(originalArticle.modified, locale)}</time></>
         )}
       </p>
-      <div class="prose text-ink-muted" set:html={renderMarkdown(content.body)} />
-      {(relatedArticles.length > 0 || articleIndicator) && (
+      <div class="prose text-ink-muted" set:html={localizedMarkdown(content.body)} />
+      {articleIndicatorPath && (
         <footer class="mt-8 space-y-4 border-t border-border pt-4">
-          {relatedArticles.length > 0 && <LocalizedArticleLinks locale={locale} articles={relatedArticles} limit={3} />}
-          {articleIndicator && (
-            <a class="inline-block text-sm font-medium" href={articleIndicator.path}>{articleIndicator.name}</a>
+          {relatedArticles.length > 0 && (
+            <section aria-labelledby="related-articles-heading" class="space-y-4">
+              <h2 id="related-articles-heading" class="font-display text-xl font-semibold">{labels.relatedArticles}</h2>
+              <LocalizedArticleLinks locale={locale} articles={relatedArticles} translatedTitles={translatedArticleTitles} limit={3} />
+            </section>
           )}
+          <a class="inline-block text-sm font-medium" href={`${articleIndicatorPath}#artigos-relacionados`} hreflang={destinationLanguage(articleIndicatorPath)}>
+            {labels.viewAllIndicatorArticles}{destinationLanguage(articleIndicatorPath) && <span class="text-xs text-ink-faint"> ({labels.inPortuguese})</span>}
+          </a>
         </footer>
       )}
     </article>

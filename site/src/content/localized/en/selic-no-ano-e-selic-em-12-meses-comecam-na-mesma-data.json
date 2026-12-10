@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "selic-no-ano-e-selic-em-12-meses-comecam-na-mesma-data",
+  "locale": "en",
+  "path": "/en/articles/selic-no-ano-e-selic-em-12-meses-comecam-na-mesma-data/",
+  "originalPath": "/artigos/selic-no-ano-e-selic-em-12-meses-comecam-na-mesma-data/",
+  "title": "Do year-to-date and 12-month Selic start on the same date?",
+  "body": "The year-to-date calculation starts in January. The 12-month calculation counts backward from the latest reference month in the figures. In March, for example, year to date includes January, February and March. The 12-month measure covers April of the previous year through March of the current year, inclusive.\n\nThe difference changes with the calendar. In December, the two windows cover the same months once the last month has closed. In January, the year-to-date figure contains just one month, while the 12-month figure includes 11 months from the previous year. The figures can differ substantially even if January’s rates barely changed.\n\nWhen citing a cumulative rate, write down the first and last months and whether the last month has closed. This makes it easier to reproduce the result and see why two similar-looking tables give different values.\n\n[The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [Cumulative Selic historical data](/selic-acumulada/)",
+  "meta": {
+    "title": "Do year-to-date and 12-month Selic start on the same date?",
+    "description": "Year-to-date Selic starts in January. The 12-month measure moves with the reference month, so the windows coincide once December has closed."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

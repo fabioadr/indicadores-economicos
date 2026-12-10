@@ -2,7 +2,7 @@
 import IndicatorCard from './IndicatorCard.astro';
 import Disclaimer from '../ui/Disclaimer.astro';
 import type { IndicatorSummary } from '../../lib/data';
-import { defaultLocale, type Locale } from '../../lib/i18n';
+import { defaultLocale, navigationPath, type Locale } from '../../lib/i18n';
 
 interface Props {
   label: string;
@@ -10,9 +10,10 @@ interface Props {
   indicators: IndicatorSummary[];
   locale?: Locale;
   localizedNames?: Record<string, string>;
+  portugueseDestinationLabel?: string;
 }
 
-const { label, description, indicators, locale = defaultLocale, localizedNames = {} } = Astro.props;
+const { label, description, indicators, locale = defaultLocale, localizedNames = {}, portugueseDestinationLabel } = Astro.props;
 const labels = {
   'pt-BR': { category: 'Categoria', related: 'Ver artigos sobre', empty: 'Sem indicadores nesta categoria ainda.' },
   en: { category: 'Category', related: 'View articles about', empty: 'No indicators in this category yet.' },
@@ -34,7 +35,18 @@ const hasRelatedArticles = Astro.slots.has('related-articles');
 
   {indicators.length > 0 ? (
     <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {indicators.map((indicator) => <IndicatorCard indicator={indicator} locale={locale} localizedName={localizedNames[indicator.code]} />)}
+      {indicators.map((indicator) => {
+        const originalPath = `/${indicator.slug}/`;
+        const linksToOriginal = locale !== defaultLocale && navigationPath(originalPath, locale) === originalPath;
+        return (
+          <IndicatorCard
+            indicator={indicator}
+            locale={locale}
+            localizedName={localizedNames[indicator.code]}
+            destinationLanguageLabel={linksToOriginal ? portugueseDestinationLabel : undefined}
+          />
+        );
+      })}
     </section>
   ) : (
     <p class="text-sm text-ink-muted">{labels.empty}</p>

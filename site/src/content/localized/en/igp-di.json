@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "IGPDI",
+  "locale": "en",
+  "path": "/en/igp-di/",
+  "originalPath": "/igp-di/",
+  "name": "IGP-DI – General Price Index (Domestic Supply)",
+  "shortDescription": "An inflation index compiled by Fundação Getulio Vargas (FGV) using prices collected throughout the calendar month. It is used in public contracts and long-run economic analysis.",
+  "longDescription": "## What the IGP-DI measures\n\nFundação Getulio Vargas (FGV) compiles the IGP-DI, Brazil’s General Price Index for Domestic Supply. It predates the IGP-M. Both indices assign a weight of 60% to producer prices (IPA), 30% to consumer prices (IPC) and 10% to construction costs (INCC).\n\n## How the IGP-DI differs from the IGP-M\n\n- **IGP-DI**: Prices are collected from the first through the last day of the reference month.\n- **IGP-M**: Prices are collected from the 21st of the preceding month through the 20th of the reference month.\n\nThe IGP-DI is normally released between the 5th and the 10th of the following month. The IGP-M is released near the end of the reference month.\n\n## How it is used\n\n- **Older public contracts**: Many long-term Brazilian federal contracts still use the IGP-DI as an adjustment index.\n- **Long-run comparisons**: The longer IGP-DI history dates to 1944. The series available on this site starts in January 1986.\n- **Economic analysis**: Its long history makes it useful for macroeconomic studies.\n\n## Source\n\nBanco Central do Brasil’s Time Series Management System (SGS), series 190, republishes the official index compiled by [FGV](https://portalibre.fgv.br/).",
+  "sourceName": "Fundação Getulio Vargas (FGV), via Banco Central do Brasil’s SGS",
+  "meta": {
+    "title": "Brazil IGP-DI inflation | Monthly and historical data",
+    "description": "Find Brazil’s monthly IGP-DI inflation and 12-month change. See how its collection period differs from that of the IGP-M."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

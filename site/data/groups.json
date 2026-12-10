@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:00:10-03:00",
+  "generated_at": "2026-12-10T13:38:36-03:00",
   "groups": [
     {
       "slug": "inflacao-oficial",
@@ -30,6 +30,9 @@
         }
       ],
       "chart": "/charts/compare-inflacao-oficial.png",
+      "localized_charts": {
+        "en": "/charts/en/compare-inflacao-oficial.png"
+      },
       "latest": {
         "reference_date": "2026-10-01",
         "values": {
@@ -79,6 +82,9 @@
         }
       ],
       "chart": "/charts/compare-indices-fgv.png",
+      "localized_charts": {
+        "en": "/charts/en/compare-indices-fgv.png"
+      },
       "latest": {
         "reference_date": "2026-11-01",
         "values": {
@@ -102,7 +108,7 @@
     {
       "slug": "juros-vs-inflacao",
       "title": "Juros vs Inflação: SELIC e IPCA",
-      "description": "Como a SELIC se move em relação à inflação oficial. A SELIC é a taxa em vigor (% a.a.), definida pelo Copom em reuniões a cada 45 dias — pode haver mais de um valor no mesmo mês quando há mudança. A SELIC Acumulada e o IPCA são expressos como acumulado em 12 meses.",
+      "description": "Como a Selic se move em relação à inflação oficial. A Selic efetiva de cada mês é apresentada em % ao ano, com base de 252 dias úteis (SGS 4189). A Selic Acumulada e o IPCA são expressos como acumulado em 12 meses.",
       "metric": "last_12m",
       "indicators": [
         {
@@ -128,6 +134,9 @@
         }
       ],
       "chart": "/charts/compare-juros-vs-inflacao.png",
+      "localized_charts": {
+        "en": "/charts/en/compare-juros-vs-inflacao.png"
+      },
       "latest": {
         "reference_date": "2026-10-01",
         "values": {
@@ -177,6 +186,9 @@
         }
       ],
       "chart": "/charts/compare-construcao-civil.png",
+      "localized_charts": {
+        "en": "/charts/en/compare-construcao-civil.png"
+      },
       "latest": {
         "reference_date": "2026-11-01",
         "values": {
@@ -226,6 +238,9 @@
         }
       ],
       "chart": "/charts/compare-poupanca-e-credito-imobiliario.png",
+      "localized_charts": {
+        "en": "/charts/en/compare-poupanca-e-credito-imobiliario.png"
+      },
       "latest": {
         "reference_date": "2026-10-01",
         "values": {
@@ -275,6 +290,9 @@
         }
       ],
       "chart": "/charts/compare-precos-e-custo-imobiliario.png",
+      "localized_charts": {
+        "en": "/charts/en/compare-precos-e-custo-imobiliario.png"
+      },
       "latest": {
         "reference_date": "2026-09-01",
         "values": {

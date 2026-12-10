@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "SALMIN",
+  "locale": "en",
+  "path": "/en/minimum-wage/",
+  "originalPath": "/salario-minimo/",
+  "name": "Minimum wage",
+  "shortDescription": "Brazil’s national minimum wage in reais, with the current monthly amount, daily and hourly equivalents, and changes by effective date since 1994.",
+  "longDescription": "## What the minimum wage measures\n\nBrazil’s national minimum wage is the nationwide wage floor, set by the federal government. This series shows the national floor in Brazilian reais from July 1994, when the Real Plan introduced the real.\n\nThe rate generally changes once a year, on January 1, and stays at the same level for the remaining months. The table shows one row per effective period.\n\nThe daily equivalent divides the monthly amount by 30. The hourly equivalent uses a 44-hour workweek and divides the monthly amount by 220. These are the standard bases for a salaried worker under Brazil’s Consolidation of Labor Laws (CLT). The site calculates these amounts from the monthly series.\n\n## How to use it\n\n- **Current wage floor**: Check the monthly, daily and hourly amounts.\n- **Latest increase**: See how much the last change added in reais and as a percentage.\n- **Historical comparisons**: Track changes in the nominal wage floor since 1994.\n- **Benefit benchmark**: The minimum wage is also a floor for benefits including pensions and Brazil’s Continuous Benefit Payment (BPC).\n\nThe adjustment policy uses [INPC inflation](/inpc/) for lower-income households and GDP growth from two years earlier, subject to a legal cap. The INPC measures a percentage change in prices. The minimum wage is an amount in reais.\n\nFive states can set regional minimum wages above the federal floor. Where the state rate is below the federal floor, the national rate applies. Regional wage floors are outside this series.\n\n## Source\n\n[Banco Central do Brasil](https://www.bcb.gov.br/), Time Series Management System (SGS), series 1619. The source series starts in 1990. This site shows the amounts in reais from July 1994 onwards.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil minimum wage | Monthly, daily and hourly amounts",
+    "description": "See Brazil’s current national minimum wage in reais, daily and hourly equivalents, the latest increase, and historical amounts since July 1994."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

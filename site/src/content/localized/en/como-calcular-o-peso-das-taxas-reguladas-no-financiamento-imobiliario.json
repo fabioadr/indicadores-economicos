@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-calcular-o-peso-das-taxas-reguladas-no-financiamento-imobiliario",
+  "locale": "en",
+  "path": "/en/articles/como-calcular-o-peso-das-taxas-reguladas-no-financiamento-imobiliario/",
+  "originalPath": "/artigos/como-calcular-o-peso-das-taxas-reguladas-no-financiamento-imobiliario/",
+  "title": "How to calculate the share of home loans at regulated rates",
+  "body": "Use the outstanding balance of loans at regulated rates as the numerator. For the denominator, find the total outstanding home loans to individuals with the same coverage and reference date, including the share lent at market rates. The percentage describes the makeup of the portfolio at that closing date.\n\nSuppose regulated-rate loans total BRL 80 billion and market-rate loans total BRL 20 billion in that segment. The total is BRL 100 billion, and the regulated-rate share is 80%. Dividing 80 by 20 yields 4, which instead says how many times as large one portfolio is as the other.\n\nWhen using public data, check the loan type, funding type and borrower. Including corporate borrowers or using only new loans in the denominator would change the question. \"Regulated rates\" identifies a category of contracts in the statistics. The balance in reais alone cannot tell you the rate borrowers paid.\n\n[Outstanding home loans at regulated rates](/financiamento-imobiliario-saldo/) · [BCB’s definition of the loan portfolio](https://dadosabertos.bcb.gov.br/dataset/20611-saldo-da-carteira-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imob)",
+  "meta": {
+    "title": "How to calculate the share of home loans at regulated rates | Indicadores Econômicos Hoje",
+    "description": "Divide the regulated-rate balance by total outstanding home loans to individuals with the same coverage and reference date."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

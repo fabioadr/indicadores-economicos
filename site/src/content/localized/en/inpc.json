@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "INPC",
+  "locale": "en",
+  "path": "/en/inpc/",
+  "originalPath": "/inpc/",
+  "name": "INPC – National Consumer Price Index",
+  "shortDescription": "An official inflation index from IBGE for lower-income households in Brazil. It is widely used as a reference for wage and benefit adjustments.",
+  "longDescription": "## What the INPC measures\n\nThe Brazilian Institute of Geography and Statistics (IBGE) compiles both the INPC and the IPCA. The two cover different household income ranges:\n\n- **IPCA**: Households earning one to 40 times the minimum wage.\n- **INPC**: Households earning one to five times the minimum wage.\n\nThe INPC basket reflects the budgets of lower-income households and gives more weight to items such as food, public transport and lower-cost housing.\n\n## How it is used\n\n- **Wage adjustments**: Many collective agreements and labor dispute settlements use the INPC as a reference.\n- **Social security and assistance benefits**: Brazil’s social security agency (INSS) uses the INPC for relevant benefit adjustments.\n- **Maintenance payments**: Courts commonly refer to the index when setting adjustments.\n- **Minimum wage**: The minimum wage policy generally uses the INPC.\n\n## How it is calculated\n\nIBGE collects prices in the urban areas covered by the survey during the reference month. Results are normally released between the 7th and the 12th of the following month, alongside the IPCA.\n\n## INPC and IPCA\n\nThe two indices often move together. The INPC can rise more when staple foods and public transport see substantial price increases.\n\n## Source\n\nBanco Central do Brasil’s Time Series Management System (SGS), series 188, republishes the official index compiled by [IBGE](https://www.ibge.gov.br/explica/inflacao.php).",
+  "sourceName": "Banco Central do Brasil (BCB), using official IBGE data",
+  "meta": {
+    "title": "Brazil INPC inflation | Monthly and historical data",
+    "description": "Find Brazil’s monthly INPC inflation and 12-month change. Learn what the index measures and how it differs from the IPCA."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

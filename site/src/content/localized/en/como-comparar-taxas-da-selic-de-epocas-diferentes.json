@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-comparar-taxas-da-selic-de-epocas-diferentes",
+  "locale": "en",
+  "path": "/en/articles/como-comparar-taxas-da-selic-de-epocas-diferentes/",
+  "originalPath": "/artigos/como-comparar-taxas-da-selic-de-epocas-diferentes/",
+  "title": "How to compare Selic rates from different periods",
+  "body": "Start by choosing one measure and using it throughout the comparison. The target set at a Copom meeting answers a monetary policy question. SGS series 4189 gives the Selic accumulated over each month, expressed as a percentage per year on a 252-business-day basis. Two months in this series can be compared directly in the same unit.\n\nConsider two hypothetical months with annualized rates of 10% and 12%. The annual rates are two percentage points apart. To find the actual gain over each month, consult the corresponding monthly percentages. A month with fewer business days can accumulate less interest even at a higher annualized rate.\n\nA historical comparison can also look at purchasing power. To do this, use cumulative Selic and inflation over the same period. Before drawing a conclusion, write the unit next to each column and verify that the periods start and end together.\n\n[The central bank’s metadata for annualized Selic](https://dadosabertos.bcb.gov.br/dataset/4189-taxa-de-juros---selic-acumulada-no-mes-anualizada-base-252) · [The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [Selic historical data](/selic/)",
+  "meta": {
+    "title": "How to compare Selic rates from different periods",
+    "description": "Choose a consistent Selic measure and compare figures in the same unit. To compare purchasing power, match the cumulative Selic rate and inflation periods."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

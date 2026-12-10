@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-evitar-contar-duas-vezes-o-mesmo-periodo-ao-acumular-a-tr",
+  "locale": "en",
+  "path": "/en/articles/como-evitar-contar-duas-vezes-o-mesmo-periodo-ao-acumular-a-tr/",
+  "originalPath": "/artigos/como-evitar-contar-duas-vezes-o-mesmo-periodo-ao-acumular-a-tr/",
+  "title": "How to avoid double-counting a period when compounding the TR",
+  "body": "A series with entries on consecutive days can contain rates that each cover a full month starting on a different date. Multiplying those entries as if each applied to a single day would count the same days repeatedly.\n\nMark two periods on a calendar. One runs from August 1 to September 1. The next runs from August 2 to September 2. They overlap for almost the entire period. To reconstruct a sequence that resets on the first day of each month, follow the first entry with the one that starts on September 1.\n\nRecord the start date, end date, rate and factor for each consecutive period. When one period ends exactly where the next begins, you can compound the factors, following the rules in the document you are checking. For dates outside those regular intervals, consult the transaction’s methodology or run a simulation with the correct dates to see how they are treated.\n\n[BCB calculator for the TR](https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPelaTR.do?aba=2&method=corrigirPelaTR) · [TR methodology in CMN Resolution No. 4,624](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50511/Res_4624_v2_L.pdf) · [Historical data (in Portuguese)](/tr/)",
+  "meta": {
+    "title": "How to avoid double-counting a period when compounding the TR",
+    "description": "Consecutive entries in a daily TR table can cover overlapping monthly periods. Check the start and end dates before multiplying the factors."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

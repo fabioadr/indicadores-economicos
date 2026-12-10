@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-a-inflacao-em-12-meses-pode-subir-quando-a-taxa-do-mes-cai",
+  "locale": "en",
+  "path": "/en/articles/por-que-a-inflacao-em-12-meses-pode-subir-quando-a-taxa-do-mes-cai/",
+  "originalPath": "/artigos/por-que-a-inflacao-em-12-meses-pode-subir-quando-a-taxa-do-mes-cai/",
+  "title": "Why can 12-month inflation rise as the monthly rate falls?",
+  "body": "Each release replaces one observation in the 12-month figure. The latest month enters the calculation and the same month of the previous year drops out. The change in the 12-month result depends on how the incoming and outgoing rates compare.\n\nSuppose the previous 12 months recorded 5% inflation. Prices rose 0.1% in the month dropping out and 0.3% in the incoming month, after a monthly rate of 0.8%. Monthly inflation slowed. To calculate the new 12-month figure, divide the old result by 1.001 and multiply by 1.003. The calculation, 1.05 ÷ 1.001 × 1.003, gives about 1.0521, or a 5.21% increase.\n\nTo check the historical chart, first locate the two reference months a year apart. This helps distinguish a recent price movement from the effect of changing the comparison period.\n\n[Example in the IBGE report](https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/INPC/Fasciculo_Indicadores_IBGE/ipca-inpc_202610caderno.pdf) · [IPCA historical data](/ipca/)",
+  "meta": {
+    "title": "Why can 12-month inflation rise as the monthly rate falls?",
+    "description": "The 12-month IPCA rises if the new month’s rate is higher than the rate a year earlier that drops out of the calculation."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

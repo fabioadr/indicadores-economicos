@@ -1,0 +1,16 @@
+{
+  "kind": "page",
+  "page": "comparisons",
+  "locale": "en",
+  "path": "/en/compare/",
+  "originalPath": "/comparar/",
+  "title": "Compare Brazilian economic indicators",
+  "body": "Explore charts grouped by topic. Depending on the comparison, the charts show 12-month changes, interest rates or series rebased to 100.",
+  "meta": {
+    "title": "Compare Brazilian economic indicators | Indicadores Econômicos Hoje",
+    "description": "Compare inflation, interest rates, construction costs, housing credit and savings in Brazil with historical charts and recent figures."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

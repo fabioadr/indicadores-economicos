@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-ler-os-detalhes-do-igp-di-quando-aparecem-taxas-diferentes-na-mesma-noticia",
+  "locale": "en",
+  "path": "/en/articles/como-ler-os-detalhes-do-igp-di-quando-aparecem-taxas-diferentes-na-mesma-noticia/",
+  "originalPath": "/artigos/como-ler-os-detalhes-do-igp-di-quando-aparecem-taxas-diferentes-na-mesma-noticia/",
+  "title": "How to read an IGP-DI release when the same story cites different rates",
+  "body": "Start by identifying what level the figure describes. The overall result combines three components. The release may break each component down into groups and then cite specific products. The percentages in those rows measure different things.\n\nIn its October 2026 release, for example, FGV reported a 1.15% rise in the IGP-DI and a 0.37% increase in its construction cost component. The construction section breaks out materials, services and labor. The rate for one group describes that part of construction costs, which in turn are one part of the IGP-DI.\n\nTo check a statement, write a label that names the component, group and period. A note such as “construction materials, October monthly change” helps keep the rate distinct from the overall index. Check the table of contributions or FGV’s explanation before concluding that a group accounted for most of the change.\n\n[FGV release with a breakdown by component](https://portal.fgv.br/noticias/igp-di-outubro-2026) · [Historical data (in Portuguese)](/igp-di/)",
+  "meta": {
+    "title": "How to read an IGP-DI release when the same story cites different rates",
+    "description": "Check whether each percentage describes the entire IGP-DI, one of its components or a group within that component."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

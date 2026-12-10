@@ -141,14 +141,25 @@ def test_build_writes_indicators_index_and_detail(db_conn, site_dirs):
     # charts paths
     assert detail["charts"]["current_year"].endswith(".png")
     assert detail["charts"]["history"].endswith("/ipca-history.png")
+    assert detail["localized_charts"]["en"] == {
+        "current_year": f"/charts/en/ipca-{builder._current_year()}.png",
+        "history": "/charts/en/ipca-history.png",
+    }
 
     # PNGs exist on disk for the indicator that had data
     png_names = {p.name for p in charts_dir.iterdir()}
     assert "ipca-history.png" in png_names
     assert any(name.startswith("ipca-") and name.endswith(".png") for name in png_names)
+    for kind, url in detail["localized_charts"]["en"].items():
+        english_png = charts_dir / url.removeprefix("/charts/")
+        portuguese_png = charts_dir / detail["charts"][kind].removeprefix("/charts/")
+        assert english_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+        assert english_png.read_bytes() != portuguese_png.read_bytes()
 
 
-def test_build_no_changes_skips_charts(db_conn, site_dirs, monkeypatch):
+def test_build_reuses_existing_charts_and_repairs_missing_english_assets(
+    db_conn, site_dirs, monkeypatch
+):
     data_dir, charts_dir = site_dirs
     _seed_ipca(db_conn)
 
@@ -160,16 +171,16 @@ def test_build_no_changes_skips_charts(db_conn, site_dirs, monkeypatch):
     assert first.status == "success"
 
     # Track chart calls on the second run
-    calls = {"current_year": 0, "history": 0}
+    calls: list[tuple[str, str]] = []
     real_cy = builder.charts.generate_chart_current_year
     real_hi = builder.charts.generate_chart_history
 
     def spy_cy(*a, **kw):
-        calls["current_year"] += 1
+        calls.append(("current_year", kw["locale"]))
         return real_cy(*a, **kw)
 
     def spy_hi(*a, **kw):
-        calls["history"] += 1
+        calls.append(("history", kw["locale"]))
         return real_hi(*a, **kw)
 
     monkeypatch.setattr(builder.charts, "generate_chart_current_year", spy_cy)
@@ -181,7 +192,33 @@ def test_build_no_changes_skips_charts(db_conn, site_dirs, monkeypatch):
     )
     assert second.status == "no_changes"
     assert second.changed == []
-    assert calls == {"current_year": 0, "history": 0}
+    assert calls == []
+
+    english_history = charts_dir / "en" / "ipca-history.png"
+    original = english_history.read_bytes()
+    english_history.unlink()
+    repaired = builder.build(
+        db_conn, triggered_by="test", site_data_dir=data_dir, site_charts_dir=charts_dir,
+    )
+    assert repaired.status == "success"
+    assert repaired.changed == ["IPCA"]
+    assert calls == [("history", "en")]
+    assert english_history.read_bytes() == original
+
+    calls.clear()
+    detail_path = data_dir / "ipca.json"
+    detail = json.loads(detail_path.read_text(encoding="utf-8"))
+    chart_urls = detail.pop("localized_charts")
+    detail_path.write_text(json.dumps(detail), encoding="utf-8")
+
+    upgraded = builder.build(
+        db_conn, triggered_by="test", site_data_dir=data_dir, site_charts_dir=charts_dir,
+    )
+
+    assert upgraded.status == "success"
+    assert upgraded.changed == ["IPCA"]
+    assert calls == []
+    assert json.loads(detail_path.read_text(encoding="utf-8"))["localized_charts"] == chart_urls
 
 
 def test_build_commit_message_format():
@@ -362,6 +399,7 @@ def test_build_writes_groups_json(db_conn, site_dirs):
     }
     for g in payload["groups"]:
         assert g["chart"] == f"/charts/compare-{g['slug']}.png"
+        assert g["localized_charts"] == {"en": f"/charts/en/compare-{g['slug']}.png"}
 
 
 def test_build_writes_calendar_json_sorted(db_conn, site_dirs):
@@ -399,16 +437,20 @@ def test_build_writes_compare_pngs_on_first_run(db_conn, site_dirs):
         db_conn, triggered_by="test",
         site_data_dir=data_dir, site_charts_dir=charts_dir,
     )
-    # Os 4 PNGs comparativos devem existir, mesmo que alguns sejam placeholders
-    # (ex: INPC sem dados → placeholder, mas arquivo ainda deve estar lá).
     expected = {
         "compare-inflacao-oficial.png",
         "compare-indices-fgv.png",
         "compare-juros-vs-inflacao.png",
         "compare-construcao-civil.png",
+        "compare-poupanca-e-credito-imobiliario.png",
+        "compare-precos-e-custo-imobiliario.png",
     }
-    found = {p.name for p in charts_dir.iterdir()}
-    assert expected.issubset(found)
+    for filename in expected:
+        pt = (charts_dir / filename).read_bytes()
+        en = (charts_dir / "en" / filename).read_bytes()
+        assert pt.startswith(b"\x89PNG\r\n\x1a\n")
+        assert en.startswith(b"\x89PNG\r\n\x1a\n")
+        assert pt != en
 
 
 def test_build_no_changes_still_ensures_groups_json(db_conn, site_dirs):
@@ -456,3 +498,33 @@ def test_build_no_changes_keeps_existing_groups_json(db_conn, site_dirs):
     assert second.files_generated == 0
     # Idempotência: arquivo continua existindo, sem reescrita.
     assert groups_path.stat().st_mtime == mtime_before
+
+
+def test_build_repairs_english_comparison_png_and_legacy_groups_json(db_conn, site_dirs):
+    data_dir, charts_dir = site_dirs
+    _seed_ipca(db_conn)
+    build_kwargs = {
+        "triggered_by": "test", "site_data_dir": data_dir, "site_charts_dir": charts_dir,
+    }
+    builder.build(db_conn, **build_kwargs)
+
+    groups_path = data_dir / "groups.json"
+    groups_index = json.loads(groups_path.read_text())
+    group = groups_index["groups"][0]
+    localized_links = group.pop("localized_charts")
+    groups_path.write_text(json.dumps(groups_index))
+
+    english_png = charts_dir / localized_links["en"].removeprefix("/charts/")
+    portuguese_png = charts_dir / group["chart"].removeprefix("/charts/")
+    pt_mtime = portuguese_png.stat().st_mtime_ns
+    original = english_png.read_bytes()
+    english_png.unlink()
+
+    repaired = builder.build(db_conn, **build_kwargs)
+    assert repaired.status == "no_changes"
+    assert repaired.files_generated == 2
+    assert english_png.read_bytes() == original
+    assert portuguese_png.stat().st_mtime_ns == pt_mtime
+    rebuilt_group = json.loads(groups_path.read_text())["groups"][0]
+    assert rebuilt_group["localized_charts"] == localized_links
+    assert builder.build(db_conn, **build_kwargs).files_generated == 0

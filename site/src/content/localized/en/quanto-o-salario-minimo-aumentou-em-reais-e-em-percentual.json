@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "quanto-o-salario-minimo-aumentou-em-reais-e-em-percentual",
+  "locale": "en",
+  "path": "/en/articles/quanto-o-salario-minimo-aumentou-em-reais-e-em-percentual/",
+  "originalPath": "/artigos/quanto-o-salario-minimo-aumentou-em-reais-e-em-percentual/",
+  "title": "How much did the minimum wage rise in reais and as a percentage?",
+  "body": "Subtract the previous minimum wage from the new one to find the increase in reais. Divide the difference by the previous amount to find the proportional change. For the same increase in reais, a lower starting wage produces a greater percentage increase.\n\nGoing from R$1,000 to R$1,100 adds R$100, or 10%. Dividing by R$1,100 gives 9.09%, which measures how far the old wage was below the new wage. The spreadsheet formula for the increase is (new ÷ previous − 1) × 100.\n\nFor two successive increases, compare the first and last amounts directly or multiply the growth factors. Two hypothetical 10% increases take R$1,000 to R$1,100 and then to R$1,210, a cumulative gain of 21%. When reporting the calculation, specify that the values are nominal and identify the effective date of each amount.\n\n[Minimum wage history](/salario-minimo/) · [Decree 12,797 of 2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm)",
+  "meta": {
+    "title": "How much did the minimum wage rise in reais and as a percentage? — Indicadores Econômicos Hoje",
+    "description": "Calculate the change in reais and use the previous wage as the base for the percentage change."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

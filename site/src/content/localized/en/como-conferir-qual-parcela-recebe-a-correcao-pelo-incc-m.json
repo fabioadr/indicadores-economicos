@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-conferir-qual-parcela-recebe-a-correcao-pelo-incc-m",
+  "locale": "en",
+  "path": "/en/articles/como-conferir-qual-parcela-recebe-a-correcao-pelo-incc-m/",
+  "originalPath": "/artigos/como-conferir-qual-parcela-recebe-a-correcao-pelo-incc-m/",
+  "title": "How to check which payment is adjusted using the INCC-M",
+  "body": "Find the amount subject to adjustment, the reference month, the version of the index and the formula in the document. An outstanding balance and an installment are different amounts, even when both appear on the same bill.\n\nSuppose a rule calls for a single adjustment of 0.4% on an outstanding balance of BRL 100,000 before any payment. The balance would rise to BRL 100,400. If the rule instead applies to a BRL 2,000 installment, the same operation gives BRL 2,008. Check the rule before combining the results of the two calculations.\n\nIf the index used comes from an earlier month than the bill, find the reference month specified and check it against FGV’s official table. Note the order in which the document calls for the adjustment, the payment and any interest charges. That lets you reproduce the statement’s arithmetic and identify what still needs clarification.\n\n[FGV’s official INCC-M by reference month](https://portal.fgv.br/noticias/incc-m-2026)",
+  "meta": {
+    "title": "How to check which payment is adjusted using the INCC-M",
+    "description": "Check the amount, reference month, index version and formula in the document. The same rate gives different results for a balance and an installment."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

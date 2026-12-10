@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-ler-o-inpc-da-sua-regiao-ao-lado-do-resultado-nacional",
+  "locale": "en",
+  "path": "/en/articles/como-ler-o-inpc-da-sua-regiao-ao-lado-do-resultado-nacional/",
+  "originalPath": "/artigos/como-ler-o-inpc-da-sua-regiao-ao-lado-do-resultado-nacional/",
+  "title": "How to compare your region’s INPC with the national result",
+  "body": "In SIDRA, select the same reference month, the same variable and the “Índice geral” (overall index) category before comparing the survey area with Brazil. Make sure the region you name matches the area covered by the table. A metropolitan area may include several municipalities.\n\nImagine prices rise 0.7% in one area and stay flat in another. To calculate the combined result, use the weights assigned to each area by the survey. In a simplified example with weights of 20% and 80%, the first area would contribute about 0.14 percentage points. A simple average of 0.35% would give both areas equal weight.\n\nCompare the spending groups as well when investigating differences. If food prices rose faster in one area, record the regional change and check food’s weight before attributing the entire gap with the national index to it.\n\n[Geographic filters in the INPC table](https://sidra.ibge.gov.br/tabela/7063) · [Historical data (in Portuguese)](/inpc/)",
+  "meta": {
+    "title": "How to compare your region’s INPC with the national result",
+    "description": "Select the same month and measure in SIDRA to compare a survey area with Brazil, then check the weights and spending groups behind the results."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

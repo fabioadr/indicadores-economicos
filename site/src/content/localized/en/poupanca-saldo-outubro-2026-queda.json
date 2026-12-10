@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "poupanca-saldo-outubro-2026-queda",
+  "locale": "en",
+  "path": "/en/articles/poupanca-saldo-outubro-2026-queda/",
+  "originalPath": "/artigos/poupanca-saldo-outubro-2026-queda/",
+  "title": "Brazil’s savings balance fell to R$1.010 trillion in October 2026",
+  "body": "Combined SBPE and rural savings deposits stood at R$1.010 trillion at the end of October 2026. The central bank series shows a decline of R$2.561 billion, from R$1,012.597 billion in September to R$1,010.036 billion in October. The balance remained above R$1,006.803 billion in October 2025.\n\nThe decline reversed part of the first-half recovery. After dipping below R$1 trillion in March, the balance rose past the threshold in April and reached R$1,020.540 billion in June. It fell in July, August, September and October. The October figure was still just over R$10 billion above March.\n\nThese changes measure the amount of money remaining in accounts on two dates. To find how much withdrawals exceeded deposits, consult net flows. Interest credits also change the balance. This article uses the official series as retrieved on December 1, 2026, which may be revised. [Monthly central bank observations](https://api.bcb.gov.br/dados/serie/bcdata.sgs.7836/dados?formato=json&dataInicial=01/10/2025&dataFinal=31/10/2026) · [Savings report](https://www.bcb.gov.br/estatisticas/relatoriopoupanca)\n\n[Central bank series definition](https://dadosabertos.bcb.gov.br/dataset/7836-saldo-mensal-de-depositos-de-poupanca-sbpe-e-rural)",
+  "meta": {
+    "title": "Brazil’s savings balance fell to R$1.010 trillion in October 2026 — Indicadores Econômicos Hoje",
+    "description": "The combined SBPE and rural savings balance fell R$2.561 billion from September and remained above October 2025."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

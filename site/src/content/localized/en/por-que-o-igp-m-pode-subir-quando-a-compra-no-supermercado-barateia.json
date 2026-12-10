@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-o-igp-m-pode-subir-quando-a-compra-no-supermercado-barateia",
+  "locale": "en",
+  "path": "/en/articles/por-que-o-igp-m-pode-subir-quando-a-compra-no-supermercado-barateia/",
+  "originalPath": "/artigos/por-que-o-igp-m-pode-subir-quando-a-compra-no-supermercado-barateia/",
+  "title": "Why can the IGP-M rise when groceries get cheaper?",
+  "body": "The IGP-M combines prices observed at different stages of the economy. It includes producer prices, consumer prices and construction costs. Groceries account for only part of consumer spending and cover very little of the broader index.\n\nImagine that a mineral becomes more expensive at the producer level while seasonal fruit gets cheaper in stores. The first change can push a broad index higher as the second lowers household spending. The impact on the overall index depends on the weights and price changes of many other products.\n\nTo investigate a particular month, open the release and read the results for the IPA-M, IPC-M and INCC-M. Then look up the details for the category that prompted your question. The gap between your grocery bill and the overall index is easier to understand once you see which stage of the economy each measure represents.\n\n[Components of FGV’s general price indexes](https://portalibre.fgv.br/igp) · [Historical data (in Portuguese)](/igp-m/)",
+  "meta": {
+    "title": "Why can the IGP-M rise when groceries get cheaper?",
+    "description": "The IGP-M combines producer prices, consumer prices and construction costs. Groceries account for only part of what the index measures."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

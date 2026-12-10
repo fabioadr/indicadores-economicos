@@ -1,0 +1,16 @@
+{
+  "kind": "comparison",
+  "group": "juros-vs-inflacao",
+  "locale": "en",
+  "path": "/en/compare/interest-rates-and-inflation/",
+  "originalPath": "/comparar/juros-vs-inflacao/",
+  "title": "Interest rates vs. inflation: Selic and IPCA",
+  "description": "Compare Brazil’s effective Selic rate with official consumer inflation. The chart shows the monthly effective Selic expressed as an annual rate, plus the cumulative Selic and IPCA inflation over 12 months.",
+  "meta": {
+    "title": "Interest rates vs. inflation: Selic and IPCA | Indicadores Econômicos Hoje",
+    "description": "Compare Brazil’s annualized effective Selic rate, cumulative 12-month Selic and 12-month IPCA inflation."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

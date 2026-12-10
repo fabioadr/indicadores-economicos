@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-os-dias-uteis-mudam-na-leitura-das-concessoes-de-credito",
+  "locale": "en",
+  "path": "/en/articles/o-que-os-dias-uteis-mudam-na-leitura-das-concessoes-de-credito/",
+  "originalPath": "/artigos/o-que-os-dias-uteis-mudam-na-leitura-das-concessoes-de-credito/",
+  "title": "How do business days affect comparisons of new home lending?",
+  "body": "The total value of new loans can rise when there are more days to make them. Divide the monthly amount by a consistently calculated number of business days to get a daily average for comparing months with different calendars.\n\nConsider BRL 20 billion in 20 business days and BRL 21 billion in 22 business days. The total increased by 5%. Per business day, the average went from BRL 1 billion to about BRL 955 million, a decrease of about 4.5%. The two measures describe different aspects of the same lending activity.\n\nCheck which calendar applies to the loans, including holidays, before repeating the calculation. Dividing by business days accounts for the length of the period. Full seasonal adjustment requires a longer series and methods for handling recurring patterns, which can depend on the month or holidays that move between dates. Say which measure you used in the chart caption.\n\n[New home loans](/financiamento-imobiliario-concessoes/) · [BCB’s methodology for new home loans](https://dadosabertos.bcb.gov.br/dataset/20704-concessoes-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imobiliario)",
+  "meta": {
+    "title": "How do business days affect comparisons of new home lending? | Indicadores Econômicos Hoje",
+    "description": "Dividing monthly lending by the number of business days can help compare months of different lengths."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

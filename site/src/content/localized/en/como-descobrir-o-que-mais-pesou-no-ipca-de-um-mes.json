@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-descobrir-o-que-mais-pesou-no-ipca-de-um-mes",
+  "locale": "en",
+  "path": "/en/articles/como-descobrir-o-que-mais-pesou-no-ipca-de-um-mes/",
+  "originalPath": "/artigos/como-descobrir-o-que-mais-pesou-no-ipca-de-um-mes/",
+  "title": "How to find what drove monthly IPCA inflation",
+  "body": "Look for the contribution column in the IBGE release. The change column shows how much prices rose or fell in a group. The contribution column shows the group’s effect on the overall result in percentage points.\n\nSay a group makes up 2% of a basket and its prices rise 5%. It contributes about 0.10 percentage point. Another group with a 30% weight and a 1% price rise adds about 0.30 percentage point. The second group contributes three times as much, even though its prices rose less.\n\nWhen explaining the month’s reading, check negative contributions as well. One group might add 0.30 percentage point while overall inflation comes in lower because other items became cheaper. Rounding can also make the sum of the displayed contributions differ slightly from the published total.\n\n[Example IBGE table with price changes and contributions](https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/INPC/Fasciculo_Indicadores_IBGE/ipca-inpc_202610caderno.pdf) · [IPCA historical data](/ipca/)",
+  "meta": {
+    "title": "How to find what drove monthly IPCA inflation",
+    "description": "Use the contribution column in the IBGE release to identify which groups contributed most to the month’s IPCA reading."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

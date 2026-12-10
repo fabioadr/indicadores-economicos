@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "selic-acumulada-setembro-outubro-2026",
+  "locale": "en",
+  "path": "/en/articles/selic-acumulada-setembro-outubro-2026/",
+  "originalPath": "/artigos/selic-acumulada-setembro-outubro-2026/",
+  "title": "Selic accumulated 2.16% in September and October 2026",
+  "body": "The effective Selic accumulated approximately 2.16% in the two months through October 2026. The calculation combines the official September figure of 1.08% and the October figure of 1.07% from the central bank’s series 4390.\n\nTo find the combined result, convert each monthly rate to a factor. Multiplying 1.0108 by 1.0107 gives 1.02161556. An illustrative BRL 1,000 balance that tracked those rounded rates in full would reach BRL 1,021.62. The result includes second-month interest on the balance already adjusted in the first month.\n\nThe series expressed as a percentage per month answers questions about periods that have already elapsed. The annualized rate shows the pace of interest. At the time of the editorial check, the site’s local history still showed 0.82% for October. The two-month calculation above uses final monthly readings from the official source consulted on November 30, 2026.\n\n[September and October monthly Selic in the central bank’s API](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4390/dados?formato=json&dataInicial=01/09/2026&dataFinal=31/10/2026) · [The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes)",
+  "meta": {
+    "title": "Selic accumulated 2.16% in September and October 2026",
+    "description": "The effective Selic accumulated about 2.16% over September and October 2026, based on the two final monthly readings in SGS series 4390."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

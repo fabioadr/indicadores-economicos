@@ -1,0 +1,16 @@
+{
+  "kind": "comparison",
+  "group": "inflacao-oficial",
+  "locale": "en",
+  "path": "/en/compare/brazilian-inflation/",
+  "originalPath": "/comparar/inflacao-oficial/",
+  "title": "Brazilian inflation: IPCA, IGP-M and INPC",
+  "description": "Compare 12-month changes in three widely followed Brazilian price indexes. IPCA and INPC track consumer prices, while IGP-M also captures wholesale prices and construction costs.",
+  "meta": {
+    "title": "Brazilian inflation: IPCA, IGP-M and INPC | Indicadores Econômicos Hoje",
+    "description": "Compare 12-month changes in Brazil’s IPCA, IGP-M and INPC price indexes with a historical chart and figures for a shared reference month."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-confrontar-o-relatorio-diario-da-poupanca-com-a-serie-mensal",
+  "locale": "en",
+  "path": "/en/articles/como-confrontar-o-relatorio-diario-da-poupanca-com-a-serie-mensal/",
+  "originalPath": "/artigos/como-confrontar-o-relatorio-diario-da-poupanca-com-a-serie-mensal/",
+  "title": "How to reconcile the daily savings report with the monthly series",
+  "body": "Choose the reference month and first identify what the daily column measures. For deposits or withdrawals, add the daily flows for the month. For balances, find the closing figure for the same period and coverage as the monthly series. Check whether the report includes total savings or just one segment.\n\nIf the balance starts the week at R$40 million and the next two daily closes are R$41 million and R$39 million, the latest closing balance is R$39 million. Adding the two gives R$80 million, which does not represent the balance at the end of the week. A large daily movement can also coexist with a small change between month-ends.\n\nWhen comparing two extracts, record the units, retrieval dates and whether the month had ended. This helps identify differences in update timing before attributing them to depositors’ behavior. [Daily savings report](https://www.bcb.gov.br/estatisticas/relatoriopoupanca)\n\n[Savings balance](/poupanca-saldo/) · [Central bank series definition](https://dadosabertos.bcb.gov.br/dataset/7836-saldo-mensal-de-depositos-de-poupanca-sbpe-e-rural)",
+  "meta": {
+    "title": "How to reconcile the daily savings report with the monthly series — Indicadores Econômicos Hoje",
+    "description": "Identify whether the daily column records a flow or a balance before comparing it with the monthly series."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

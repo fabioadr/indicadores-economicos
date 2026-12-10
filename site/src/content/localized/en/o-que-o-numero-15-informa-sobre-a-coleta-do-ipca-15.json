@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-o-numero-15-informa-sobre-a-coleta-do-ipca-15",
+  "locale": "en",
+  "path": "/en/articles/o-que-o-numero-15-informa-sobre-a-coleta-do-ipca-15/",
+  "originalPath": "/artigos/o-que-o-numero-15-informa-sobre-a-coleta-do-ipca-15/",
+  "title": "What does the number 15 tell you about the IPCA-15 survey?",
+  "body": "The number is a reminder that the survey usually finishes collecting prices around the middle of the reference month. It covers roughly one full month, including part of the previous month. The exact dates vary and are listed in the IBGE calendar.\n\nFor the November 2026 reference month, for example, the calendar set the period from October 15 to November 16. A price recorded on October 30 therefore fell within the window labeled November. A change on November 20 occurred after the window closed.\n\nWhen comparing the index with a news story about tariffs or discounts, note the date of the change and check the survey dates for both periods. Also consider when the price was actually observed and the item’s weight in the index. Falling within the collection window is just the first step.\n\n[IPCA-15 collection calendar](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15) · [Historical data (in Portuguese)](/ipca-15/)",
+  "meta": {
+    "title": "What does the number 15 tell you about the IPCA-15 survey?",
+    "description": "The IPCA-15 usually finishes collecting prices around the middle of the reference month. Find the exact start and end dates in the IBGE calendar."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

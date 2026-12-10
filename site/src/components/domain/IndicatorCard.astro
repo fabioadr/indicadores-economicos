@@ -11,9 +11,10 @@ interface Props {
   indicator: IndicatorSummary;
   locale?: Locale;
   localizedName?: string;
+  destinationLanguageLabel?: string;
 }
 
-const { indicator, locale = defaultLocale, localizedName } = Astro.props;
+const { indicator, locale = defaultLocale, localizedName, destinationLanguageLabel } = Astro.props;
 const { latest, next_release } = indicator;
 const unit = indicator.unit ?? 'percent';
 const messages = indicatorMessages[locale];
@@ -30,7 +31,9 @@ const destinationLocale = localeFromPath(href);
       </span>
       <CategoryPill category={indicator.category} locale={locale} />
     </div>
-    <p class="text-sm text-ink-muted leading-snug">{name}</p>
+    <p class="text-sm text-ink-muted leading-snug">
+      {name}{destinationLanguageLabel && <span class="text-xs text-ink-faint"> ({destinationLanguageLabel})</span>}
+    </p>
     <div class="flex items-baseline gap-2">
       <ValueDisplay value={latest.value} unit={unit} size="lg" locale={locale} />
       <span class="text-xs text-ink-faint">{formatMonthYear(latest.reference_date, locale)}</span>

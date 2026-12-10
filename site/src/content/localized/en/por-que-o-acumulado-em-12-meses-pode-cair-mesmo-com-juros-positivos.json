@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-o-acumulado-em-12-meses-pode-cair-mesmo-com-juros-positivos",
+  "locale": "en",
+  "path": "/en/articles/por-que-o-acumulado-em-12-meses-pode-cair-mesmo-com-juros-positivos/",
+  "originalPath": "/artigos/por-que-o-acumulado-em-12-meses-pode-cair-mesmo-com-juros-positivos/",
+  "title": "Why can the 12-month cumulative rate fall even when interest rates stay positive?",
+  "body": "Each update replaces an old month with a new one in the rolling window. If the month dropping out had a higher rate than the incoming month, the 12-month cumulative rate may fall even when interest rates all remain positive.\n\nSuppose the previous window had a total factor of 1.12. Its first month earned 1.2%, and the new month earns 0.8%. Divide the previous total by the outgoing factor, 1.012, and multiply it by the incoming factor, 1.008. The new factor is about 1.11557. The cumulative rate falls from 12% to about 11.56%.\n\nA portfolio held through the new month would still earn the interest specified in its terms. The fall on the chart shows a change in the period being compared. To check the change in the series, find the rate from 12 months ago and the rate for the latest month.\n\n[The central bank’s metadata for cumulative Selic](https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes) · [Cumulative Selic historical data](/selic-acumulada/)",
+  "meta": {
+    "title": "Why can the 12-month cumulative rate fall even when interest rates stay positive?",
+    "description": "The rolling 12-month total can fall when a higher monthly rate drops out and a lower positive rate takes its place."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

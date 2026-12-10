@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "POUPSAL",
+  "locale": "en",
+  "path": "/en/savings-deposit-balance/",
+  "originalPath": "/poupanca-saldo/",
+  "name": "Savings deposit balance (SBPE and rural savings)",
+  "shortDescription": "Monthly balance of deposits in the Brazilian Savings and Loan System (SBPE) and rural savings accounts, in millions of Brazilian reais.",
+  "longDescription": "## What the series measures\n\nSGS series 7836 records the total balance held in Brazil’s SBPE and rural savings accounts in millions of current Brazilian reais. The balance is a **stock**. Its absolute level and its percentage change over time answer different questions.\n\nSavings deposits are a major source of funding for home lending in Brazil. A substantial share of home loans depends on the volume deposited in these accounts.\n\n## How to use it\n\n- **Housing finance**: Growth or declines in savings balances can help assess funding pressure in the home lending market.\n- **Household savings**: Track the amount held in low-risk savings accounts.\n- **Comparison with lending**: Read balances alongside new and outstanding home loans to see how funding and credit move.\n\n## Source\n\n[Banco Central do Brasil’s statistics](https://www.bcb.gov.br/estatisticas/detalhamentoCategoria?codigo=4), Time Series Management System (SGS), series 7836. The series covers monthly balances in SBPE and rural savings accounts.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil savings deposit balances | SBPE and rural savings",
+    "description": "Track how much is held in Brazilian SBPE and rural savings accounts in millions of reais. Monthly data start in 1994."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

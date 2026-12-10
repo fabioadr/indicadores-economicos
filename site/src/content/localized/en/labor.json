@@ -1,0 +1,16 @@
+{
+  "kind": "category",
+  "category": "trabalho",
+  "locale": "en",
+  "path": "/en/labor/",
+  "originalPath": "/trabalho/",
+  "label": "Labor",
+  "description": "See Brazil’s current national minimum wage per month, day and hour, the latest increase, and a history organized by effective date since 1994.",
+  "meta": {
+    "title": "Labor indicators in Brazil | National minimum wage",
+    "description": "See Brazil’s current national minimum wage per month, day and hour, the latest increase, and a history organized by effective date since 1994."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

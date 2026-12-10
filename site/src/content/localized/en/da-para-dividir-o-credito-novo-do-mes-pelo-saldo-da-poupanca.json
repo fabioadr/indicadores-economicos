@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "da-para-dividir-o-credito-novo-do-mes-pelo-saldo-da-poupanca",
+  "locale": "en",
+  "path": "/en/articles/da-para-dividir-o-credito-novo-do-mes-pelo-saldo-da-poupanca/",
+  "originalPath": "/artigos/da-para-dividir-o-credito-novo-do-mes-pelo-saldo-da-poupanca/",
+  "title": "Can you divide monthly new home loans by the savings deposit balance?",
+  "body": "You can calculate the ratio, but its interpretation is narrow. The numerator counts the value of new loans agreed during the month. The denominator measures deposits outstanding on a single date. With BRL 20 billion in new loans and BRL 1 trillion in savings deposits, the ratio is 2%.\n\nThat percentage measures the size of a monthly flow relative to a stock. To say 2% of savings deposits went to those loans, you would have to identify the source of funding for each loan. Total savings includes rural savings, and earmarked credit can draw on other funding sources. The series do not trace individual deposits to specific lending agreements.\n\nA more informative comparison follows both series for several months and spells out their coverage. If the question is whether home lending depends on savings, look for data on funding sources. [Comparison of savings and home lending](/comparar/poupanca-e-credito-imobiliario/) · [BCB’s savings deposit balance series](https://dadosabertos.bcb.gov.br/dataset/7836-saldo-mensal-de-depositos-de-poupanca-sbpe-e-rural)\n\n[New home loans](/financiamento-imobiliario-concessoes/) · [BCB’s methodology for new home loans](https://dadosabertos.bcb.gov.br/dataset/20704-concessoes-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imobiliario)",
+  "meta": {
+    "title": "Can you divide monthly new home loans by the savings deposit balance? | Indicadores Econômicos Hoje",
+    "description": "The ratio compares one month’s flow of new loans with the stock of savings deposits on a given date."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

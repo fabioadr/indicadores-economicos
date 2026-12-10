@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-subtrair-o-crescimento-do-saldo-das-concessoes-pode-dar-um-resultado-enganoso",
+  "locale": "en",
+  "path": "/en/articles/por-que-subtrair-o-crescimento-do-saldo-das-concessoes-pode-dar-um-resultado-enganoso/",
+  "originalPath": "/artigos/por-que-subtrair-o-crescimento-do-saldo-das-concessoes-pode-dar-um-resultado-enganoso/",
+  "title": "Why subtracting balance growth from new home loans can be misleading",
+  "body": "To estimate how much principal was repaid, the flow and stock figures must cover the same loans. The new earmarked home lending series for individuals covers the whole category. The corresponding balance series on this site covers loans at regulated rates only.\n\nIn a simplified example, there are BRL 10 billion in new loans, including BRL 6 billion at regulated rates and BRL 4 billion at market rates. If the regulated stock grows by BRL 2 billion, subtracting 2 from 10 gives BRL 8 billion. Of that, BRL 4 billion belongs to loans that never entered the regulated portfolio. In this example, BRL 4 billion would have left the regulated portfolio, assuming no other movements.\n\nCheck the full series names and their documentation. Once the coverage matches, look for any other changes in the balance before attributing the entire difference to payments. [BCB’s definition of total new home loans](https://dadosabertos.bcb.gov.br/dataset/20704-concessoes-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imobiliario)\n\n[Outstanding home loans at regulated rates](/financiamento-imobiliario-saldo/) · [BCB’s definition of the loan portfolio](https://dadosabertos.bcb.gov.br/dataset/20611-saldo-da-carteira-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imob)",
+  "meta": {
+    "title": "Why subtracting balance growth from new home loans can be misleading | Indicadores Econômicos Hoje",
+    "description": "Using new lending and balance growth to estimate principal repayments requires figures that cover the same loans."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

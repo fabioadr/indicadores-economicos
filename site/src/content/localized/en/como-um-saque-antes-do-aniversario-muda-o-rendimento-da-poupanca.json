@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-um-saque-antes-do-aniversario-muda-o-rendimento-da-poupanca",
+  "locale": "en",
+  "path": "/en/articles/como-um-saque-antes-do-aniversario-muda-o-rendimento-da-poupanca/",
+  "originalPath": "/artigos/como-um-saque-antes-do-aniversario-muda-o-rendimento-da-poupanca/",
+  "title": "How a withdrawal before the savings anniversary changes the return",
+  "body": "According to Brazil’s central bank, savings interest is calculated on the lowest balance during the earnings period. In a simple case, withdrawing before the anniversary reduces the amount eligible throughout the cycle.\n\nSuppose there is a single deposit of R$4,000. The account holder withdraws R$1,000 midway through the cycle and keeps the remaining R$3,000 until the anniversary. At a hypothetical rate of 0.6%, the R$3,000 earns R$18. Applying 0.6% to the original R$4,000 would give R$24 and ignore the withdrawal.\n\nIf several anniversaries or deposit rules apply, use the statement to identify the deposit affected. To reproduce the credit, match that deposit to the correct date, its lowest eligible balance and the total rate for the period.\n\n[Central bank rules for savings interest](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca) · [Historical series](/poupanca-rentabilidade/)",
+  "meta": {
+    "title": "How a withdrawal before the savings anniversary changes the return — Indicadores Econômicos Hoje",
+    "description": "A withdrawal during the cycle can reduce the balance eligible to earn the full period’s return."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

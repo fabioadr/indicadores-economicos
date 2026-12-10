@@ -28,7 +28,7 @@ export function localizedPath(path: string, locale: Locale): string {
 }
 
 export type PageTranslations = Partial<Record<Locale, string>>;
-type PageAlternate = { locale: Locale; path: string };
+export type PageAlternate = { locale: Locale; path: string };
 
 /** Register only reviewed, generated pages. No inferred slug or language fallback. */
 export const translatedPages: readonly PageTranslations[] = publishedPageTranslations;

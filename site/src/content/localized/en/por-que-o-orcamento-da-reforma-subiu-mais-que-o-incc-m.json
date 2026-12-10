@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-o-orcamento-da-reforma-subiu-mais-que-o-incc-m",
+  "locale": "en",
+  "path": "/en/articles/por-que-o-orcamento-da-reforma-subiu-mais-que-o-incc-m/",
+  "originalPath": "/artigos/por-que-o-orcamento-da-reforma-subiu-mais-que-o-incc-m/",
+  "title": "Why did my renovation budget rise more than the INCC-M?",
+  "body": "The survey covers a representative sample of residential construction projects. A particular renovation may use very different proportions of materials and services, buy supplies in a different market or undergo a change in scope.\n\nSuppose a renovation calls for 50 m² of finish material at BRL 80 per square meter. The estimated cost is BRL 4,000. If the project expands to 60 m² and the material rises to BRL 84 per square meter, the cost reaches BRL 5,040. The unit price rose 5%, but total spending rose 26% because the quantity changed as well.\n\nTo compare your budget with a price index, recalculate it using the original quantities and the new quotes. In this example, the result would be BRL 4,200. Then assess the new quantities, changes in quality and extra services separately. This shows how much of the change in construction costs is due to prices.\n\n[FGV methodology for residential construction costs](https://portalibre.fgv.br/sites/default/files/2023-06/Nota_Metodologica_INCC_JUN23.pdf)",
+  "meta": {
+    "title": "Why did my renovation budget rise more than the INCC-M?",
+    "description": "Your renovation may use different materials and services from those measured by the INCC-M. Check which costs changed and whether the project’s scope changed."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

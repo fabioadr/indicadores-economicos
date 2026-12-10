@@ -2,8 +2,9 @@
 
 Spec: docs/fase-01/05-pipeline.md.
 
-JSONs are always rewritten (cheap). Charts are regenerated only for indicators
-whose `last_collected_at` is newer than `last_built_at` (or that never built).
+Charts are regenerated when a series has changed since its last build or when
+an asset is missing. Indicator JSONs are refreshed on either kind of rebuild
+or when they lack the expected chart links.
 """
 
 from __future__ import annotations
@@ -148,17 +149,41 @@ def write_groups_index(
     return out_path
 
 
-def _groups_to_rebuild(
-    groups: list[dict], changed_codes: set[str], charts_dir: Path
-) -> list[dict]:
-    """Grupos cujo PNG precisa ser regenerado: arquivo ausente OU code mudou."""
-    out: list[dict] = []
+def _has_group_chart_links(path: Path, groups: list[dict], url_prefix: str) -> bool:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    existing = payload.get("groups") if isinstance(payload, dict) else None
+    if not isinstance(existing, list) or len(existing) != len(groups):
+        return False
+
+    for entry, group in zip(existing, groups, strict=True):
+        if not isinstance(entry, dict) or entry.get("slug") != group["slug"]:
+            return False
+        links = comparison_charts.group_chart_links(group, url_prefix)
+        if any(entry.get(key) != links.get(key) for key in ("chart", "localized_charts")):
+            return False
+    return True
+
+
+def _write_comparison_charts(
+    conn: sqlite3.Connection, groups: list[dict], changed_codes: set[str], charts_dir: Path,
+) -> int:
+    files_generated = 0
     for group in groups:
-        png_path = charts_dir / f"compare-{group['slug']}.png"
-        codes = set(group_codes(group))
-        if not png_path.exists() or codes & changed_codes:
-            out.append(group)
-    return out
+        series_changed = bool(changed_codes.intersection(group_codes(group)))
+        paths: dict[charts.ChartLocale, Path] = {}
+        for locale, filename in comparison_charts.group_chart_files(group).items():
+            path = charts_dir / filename
+            if series_changed or not path.is_file():
+                paths[locale] = path
+        if paths:
+            comparison_charts.generate_comparison_charts(conn, group, paths)
+            files_generated += len(paths)
+            for path in paths.values():
+                logger.info("build: comparison chart %s", path)
+    return files_generated
 
 
 def write_indicators_index(
@@ -206,9 +231,13 @@ def write_indicator_detail(
     charts_url_prefix: str,
     last_built_at: str,
     next_release: dict | None = None,
+    *,
+    year: int | None = None,
 ) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     latest = values[-1] if values else None
+    chart_files = _indicator_chart_files(ind.slug, year if year is not None else _current_year())
+    chart_urls = _indicator_chart_urls(chart_files, charts_url_prefix)
     payload = {
         "code": ind.code,
         "slug": ind.slug,
@@ -228,10 +257,8 @@ def write_indicator_detail(
         },
         "latest": _latest_detail(latest) if latest else None,
         "values": [_value_full_dict(v) for v in values],
-        "charts": {
-            "current_year": f"{charts_url_prefix}/{ind.slug}-{_current_year()}.png",
-            "history": f"{charts_url_prefix}/{ind.slug}-history.png",
-        },
+        "charts": chart_urls["pt-BR"],
+        "localized_charts": {"en": chart_urls["en"]},
         "last_collected_at": ind.last_collected_at,
         "next_release": next_release,
         "last_built_at": last_built_at,
@@ -249,6 +276,44 @@ def write_indicator_detail(
 
 def _current_year() -> int:
     return datetime.now(tz=SP_TZ).year
+
+
+def _indicator_chart_files(slug: str, year: int) -> dict[charts.ChartLocale, tuple[str, str]]:
+    current_year = f"{slug}-{year}.png"
+    history = f"{slug}-history.png"
+    return {
+        "pt-BR": (current_year, history),
+        "en": (f"en/{current_year}", f"en/{history}"),
+    }
+
+
+def _indicator_chart_urls(
+    chart_files: dict[charts.ChartLocale, tuple[str, str]], url_prefix: str,
+) -> dict[charts.ChartLocale, dict[str, str]]:
+    return {
+        locale: {
+            "current_year": f"{url_prefix}/{current_year}",
+            "history": f"{url_prefix}/{history}",
+        }
+        for locale, (current_year, history) in chart_files.items()
+    }
+
+
+def _has_indicator_chart_urls(
+    path: Path, chart_files: dict[charts.ChartLocale, tuple[str, str]], url_prefix: str,
+) -> bool:
+    try:
+        detail = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    if not isinstance(detail, dict):
+        return False
+
+    urls = _indicator_chart_urls(chart_files, url_prefix)
+    return (
+        detail.get("charts") == urls["pt-BR"]
+        and detail.get("localized_charts") == {"en": urls["en"]}
+    )
 
 
 def _today_sp() -> date:
@@ -333,14 +398,23 @@ def build(
             )
             return BuildResult("no_changes", [], 0, log_id)
 
-        changed = [ind for ind in indicators if needs_rebuild(ind)]
+        year = _current_year()
+        changed_series = {ind.code for ind in indicators if needs_rebuild(ind)}
+        chart_files = {ind.id: _indicator_chart_files(ind.slug, year) for ind in indicators}
+        changed = [
+            ind for ind in indicators
+            if ind.code in changed_series or any(
+                not (charts_dir / filename).is_file()
+                for filenames in chart_files[ind.id].values()
+                for filename in filenames
+            ) or not _has_indicator_chart_urls(
+                data_dir / f"{ind.slug}.json", chart_files[ind.id], charts_url_prefix,
+            )
+        ]
         if not changed:
-            # Idempotência: garante groups.json e compare-*.png mesmo quando
-            # nenhum indicador mudou (primeiro build após adicionar M14, por
-            # exemplo). Só escreve se faltar — caso normal de no_changes.
-            no_change_files = 0
+            no_change_files = _write_comparison_charts(conn, INDICATOR_GROUPS, set(), charts_dir)
             groups_path = data_dir / "groups.json"
-            if not groups_path.exists():
+            if not _has_group_chart_links(groups_path, INDICATOR_GROUPS, charts_url_prefix):
                 generated_at = _now_sp_iso()
                 write_groups_index(
                     conn, INDICATOR_GROUPS, data_dir, generated_at,
@@ -367,17 +441,6 @@ def build(
                 no_change_files += 1
                 logger.info("build: wrote %s (no_changes path)", calendar_path)
 
-            for group in INDICATOR_GROUPS:
-                png_path = charts_dir / f"compare-{group['slug']}.png"
-                if not png_path.exists():
-                    comparison_charts.generate_comparison_chart(
-                        conn, group, png_path,
-                    )
-                    no_change_files += 1
-                    logger.info(
-                        "build: comparison chart %s (no_changes path)", png_path,
-                    )
-
             finish_build_log(
                 conn, log_id, status="no_changes",
                 indicators_updated=[], files_generated=no_change_files,
@@ -386,7 +449,6 @@ def build(
             return BuildResult("no_changes", [], no_change_files, log_id)
 
         generated_at = _now_sp_iso()
-        year = _current_year()
         today = _today_sp()
 
         values_by_id: dict[str, list[IndicatorValue]] = {
@@ -414,6 +476,7 @@ def build(
                 charts_url_prefix,
                 generated_at,
                 next_release=next_by_id.get(ind.id),
+                year=year,
             )
             files_generated += 1
             logger.info("build: wrote %s", detail_path)
@@ -426,39 +489,37 @@ def build(
 
         for ind in changed:
             vals = values_by_id[ind.id]
-            cy_path = charts_dir / f"{ind.slug}-{year}.png"
-            hi_path = charts_dir / f"{ind.slug}-history.png"
-            charts.generate_chart_current_year(
-                vals, ind.category, year, cy_path,
-                aggregation_mode=ind.aggregation_mode,
-                unit=ind.unit,
-            )
-            charts.generate_chart_history(
-                vals, ind.category, hi_path,
-                aggregation_mode=ind.aggregation_mode,
-                unit=ind.unit,
-            )
-            files_generated += 2
-            logger.info("build: charts %s, %s", cy_path, hi_path)
-            update_indicator_last_built_at(conn, ind.id, generated_at)
-
-        changed_codes = [ind.code for ind in changed]
-
-        # Grupos de comparação (M14): groups.json sempre, PNGs por interseção.
+            for locale, (current_year, history) in chart_files[ind.id].items():
+                cy_path = charts_dir / current_year
+                hi_path = charts_dir / history
+                if ind.code in changed_series or not cy_path.is_file():
+                    charts.generate_chart_current_year(
+                        vals, ind.category, year, cy_path,
+                        aggregation_mode=ind.aggregation_mode,
+                        unit=ind.unit,
+                        locale=locale,
+                    )
+                    files_generated += 1
+                    logger.info("build: chart %s", cy_path)
+                if ind.code in changed_series or not hi_path.is_file():
+                    charts.generate_chart_history(
+                        vals, ind.category, hi_path,
+                        aggregation_mode=ind.aggregation_mode,
+                        unit=ind.unit,
+                        locale=locale,
+                    )
+                    files_generated += 1
+                    logger.info("build: chart %s", hi_path)
+        files_generated += _write_comparison_charts(conn, INDICATOR_GROUPS, changed_series, charts_dir)
         groups_path = write_groups_index(
             conn, INDICATOR_GROUPS, data_dir, generated_at, charts_url_prefix,
         )
         files_generated += 1
         logger.info("build: wrote %s", groups_path)
 
-        groups_to_rebuild = _groups_to_rebuild(
-            INDICATOR_GROUPS, set(changed_codes), charts_dir,
-        )
-        for group in groups_to_rebuild:
-            png_path = charts_dir / f"compare-{group['slug']}.png"
-            comparison_charts.generate_comparison_chart(conn, group, png_path)
-            files_generated += 1
-            logger.info("build: comparison chart %s", png_path)
+        for ind in changed:
+            update_indicator_last_built_at(conn, ind.id, generated_at)
+        changed_codes = [ind.code for ind in changed]
         finish_build_log(
             conn, log_id, status="success",
             indicators_updated=changed_codes,

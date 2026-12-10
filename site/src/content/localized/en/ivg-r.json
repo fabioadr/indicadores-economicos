@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "IVGR",
+  "locale": "en",
+  "path": "/en/ivg-r/",
+  "originalPath": "/ivg-r/",
+  "name": "IVG-R – Residential Property Collateral Value Index",
+  "shortDescription": "Banco Central do Brasil’s index of collateral values for financed residential properties, with March 2001 equal to 100.",
+  "longDescription": "## What the IVG-R measures\n\nBanco Central do Brasil compiles the IVG-R using the collateral values of residential properties financed through home loans. The index is a **level** with March 2001 equal to 100. Percentage changes over time give an indirect measure of residential property price trends.\n\nThe IVG-R complements information on new and outstanding home loans and on construction costs (INCC-M). Together the indicators help show how property collateral values, building costs and credit are moving.\n\n## How to use it\n\n- **Residential values**: Track the increase or decrease shown in the valuations of financed collateral.\n- **Prices and costs**: Compare its changes with the INCC-M and the IGP-M to see whether collateral values are rising faster than building costs and other prices.\n- **Real estate cycle**: Read the index alongside new home loans and outstanding home loan balances.\n\n## Source\n\n[Banco Central do Brasil’s statistics](https://www.bcb.gov.br/estatisticas), Time Series Management System (SGS), series 21340.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Brazil IVG-R | Residential property collateral values",
+    "description": "Track Brazil’s IVG-R index of collateral values for financed residential properties, its 12-month change, and historical data since March 2001."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

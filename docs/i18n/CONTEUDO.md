@@ -62,3 +62,19 @@ Antes de habilitar um lote, rode `node site/tests/localized-publication.test.mjs
 `node site/tests/localized-routes.test.mjs`, além do release-check. Esses testes usam
 conteúdo sintético e manifesto habilitado em diretório temporário. A publicação continua
 exigindo conteúdo real revisado, baseline e glossário; o teste não substitui a revisão.
+
+## Paridade do site em inglês
+
+O índice de artigos, o calendário, a página inicial e as comparações usam componentes
+compartilhados com o português. As comparações detalhadas usam `kind: "comparison"` e a
+chave `group` do catálogo, com título e descrição traduzidos. As páginas de índice
+`articles`, `calendar` e `comparisons` usam `kind: "page"`.
+
+Execute `.venv/bin/python scripts/preview_i18n_pilot.py --require-parity` para montar uma
+prévia local dos rascunhos e conferir se cada rota canônica portuguesa tem equivalente em
+inglês. O relatório lista rotas ausentes, links em português no conteúdo, imagens, idiomas
+e metadados. A prévia gera imagens sociais em diretório temporário. Para o lote público,
+gere também as imagens com `.venv/bin/python scripts/build_article_images.py --locale en`.
+
+A habilitação depende da revisão humana descrita em `REVISAO-PILOTO-EN.md`. Quando aprovada,
+registre a pessoa e a data nos arquivos correspondentes e publique as equivalências juntas.

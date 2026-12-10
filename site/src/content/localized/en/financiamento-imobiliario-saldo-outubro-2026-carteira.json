@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "financiamento-imobiliario-saldo-outubro-2026-carteira",
+  "locale": "en",
+  "path": "/en/articles/financiamento-imobiliario-saldo-outubro-2026-carteira/",
+  "originalPath": "/artigos/financiamento-imobiliario-saldo-outubro-2026-carteira/",
+  "title": "Outstanding regulated-rate home loans to individuals reach BRL 1.286 trillion",
+  "body": "Outstanding regulated-rate home loans to individuals reached BRL 1.286 trillion at the end of October 2026. Banco Central do Brasil’s series recorded BRL 1,285.516 billion in October and BRL 1,272.054 billion in September. The difference of BRL 13.462 billion represents an increase of 1.06% for the month.\n\nThe portfolio also grew from the end of 2025. It held BRL 1,155.481 billion in outstanding loans at the end of December 2025. The nominal increase between the two dates was BRL 130.035 billion, or about 11.3%. The figures cover earmarked funding and loans at regulated rates.\n\nThe balance is the amount still outstanding after the period’s movements. New loans add to that stock, and principal repayments reduce it. The BRL 13.462 billion increase therefore answers a different question from the total value of home loans agreed in October. The official series consulted on December 1 contains the reference values used in this comparison. [Observations in SGS](https://api.bcb.gov.br/dados/serie/bcdata.sgs.20611/dados?formato=json&dataInicial=01/12/2025&dataFinal=31/10/2026) · [November 27 release](https://www.bcb.gov.br/content/estatisticas/hist_estatisticasmonetariascredito/202611_Texto_de_estatisticas_monetarias_e_de_credito.pdf)\n\n[BCB’s definition of the loan portfolio](https://dadosabertos.bcb.gov.br/dataset/20611-saldo-da-carteira-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imob)",
+  "meta": {
+    "title": "Outstanding regulated-rate home loans to individuals reach BRL 1.286 trillion | Indicadores Econômicos Hoje",
+    "description": "Outstanding regulated-rate home loans to individuals reached BRL 1.286 trillion in Brazil at the end of October 2026, up 1.06% from September."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

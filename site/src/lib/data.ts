@@ -78,6 +78,11 @@ export interface WageHighlights {
   adjustment_pct: number | null;
 }
 
+interface IndicatorCharts {
+  current_year: string;
+  history: string;
+}
+
 export interface IndicatorDetail {
   code: string;
   slug: string;
@@ -91,7 +96,8 @@ export interface IndicatorDetail {
   meta: { title: string; description: string };
   latest: IndicatorLatest;
   values: IndicatorValue[];
-  charts: { current_year: string; history: string };
+  charts: IndicatorCharts;
+  localized_charts?: { en?: IndicatorCharts };
   last_collected_at: string | null;
   next_release: NextRelease | null;
   last_built_at: string;
@@ -129,6 +135,7 @@ export interface GroupLatestEntry {
   last_12m: number | null;
   ytd: number | null;
   last_24m: number | null;
+  since_inception?: number | null;
 }
 
 export interface GroupLatest {
@@ -143,6 +150,7 @@ export interface Group {
   metric: GroupMetric | string;
   indicators: GroupIndicatorRef[];
   chart: string;
+  localized_charts?: { en?: string };
   latest: GroupLatest;
 }
 

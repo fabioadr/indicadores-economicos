@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "FINISAL",
+  "locale": "en",
+  "path": "/en/outstanding-home-loans/",
+  "originalPath": "/financiamento-imobiliario-saldo/",
+  "name": "Outstanding home loans to individuals at regulated rates",
+  "shortDescription": "Outstanding home loans to individuals at regulated rates under Brazil’s earmarked credit system, in millions of Brazilian reais.",
+  "longDescription": "## What the series measures\n\nSGS series 20611 records outstanding earmarked home loans to individuals at **regulated rates**, in millions of Brazilian reais. It measures the amount still owed at the end of the period. New lending measures the flow during the month.\n\nThe series covers the regulated-rate segment of home lending. It can be read alongside savings deposit funding and helps track household housing debt in that segment.\n\n## How to use it\n\n- **Outstanding housing credit**: Track the size of the regulated-rate loan portfolio.\n- **Funding and credit**: Read the balance alongside savings deposit balances and new home loans.\n- **Risk and the credit cycle**: Rapid growth in outstanding balances during a period of high rates merits attention.\n\n## Source\n\n[Banco Central do Brasil’s credit statistics](https://www.bcb.gov.br/estatisticas/detailcreditostatistics), Time Series Management System (SGS), series 20611. The series covers outstanding earmarked home loans to individuals at regulated rates.",
+  "sourceName": "Banco Central do Brasil (BCB)",
+  "meta": {
+    "title": "Outstanding home loans in Brazil | Regulated-rate balances",
+    "description": "Track outstanding regulated-rate home loans to individuals in Brazil, in millions of reais. The monthly series starts in 2007."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

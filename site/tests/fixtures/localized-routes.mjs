@@ -2,6 +2,8 @@ export const articleId = 'localized-route-fixture';
 export const publishedDate = '2026-10-15';
 export const sourceUrl = 'https://example.com/series/ipca';
 export const originalArticleBody = 'Conteúdo original usado apenas no teste.';
+export const fallbackArticle = { id: 'guia-apenas-em-portugues', title: 'Guia de preços em português' };
+export const fallbackIndicator = { code: 'INPC', slug: 'inpc', name: 'Índice Nacional de Preços ao Consumidor' };
 
 const reviewed = { status: 'reviewed', by: 'Smoke test fixture', date: '2026-10-16' };
 const pages = {
@@ -50,7 +52,10 @@ export const translations = Object.fromEntries(
         locale,
         path: slug ? `/${locale}/${slug}/` : `/${locale}/`,
         review: reviewed,
-        meta: { title, description: fields.description ?? fields.shortDescription ?? fields.body },
+        meta: {
+          title: page.kind === 'article' ? `${title} | Indicadores Econômicos Hoje` : title,
+          description: fields.description ?? fields.shortDescription ?? fields.body,
+        },
       }];
     })),
   ]),
@@ -89,22 +94,28 @@ const indicator = {
   next_release: null,
 };
 
+const detail = {
+  short_description: 'Série original usada apenas no teste.',
+  long_description: '## Leitura da série de prova',
+  source: { name: 'Fonte original de prova', url: sourceUrl },
+  meta: { title: 'IPCA de prova', description: 'Série original usada apenas no teste.' },
+  values: [{ ...latest, last_24m: null, since_inception: null }],
+  charts: { current_year: '/charts/ipca-fixture.png', history: '/charts/ipca-history-fixture.png' },
+  last_built_at: generatedAt,
+};
+
 export const siteData = {
   'indicators.json': {
     generated_at: generatedAt,
-    categories: { inflacao: { label: 'Inflação', indicators: ['ipca'] } },
-    indicators: [indicator],
+    categories: { inflacao: { label: 'Inflação', indicators: ['ipca', fallbackIndicator.slug] } },
+    indicators: [indicator, { ...indicator, ...fallbackIndicator }],
   },
   'ipca.json': {
     ...indicator,
-    short_description: 'Série original usada apenas no teste.',
-    long_description: '## Leitura da série de prova',
-    source: { name: 'Fonte original de prova', url: sourceUrl },
-    meta: { title: 'IPCA de prova', description: 'Série original usada apenas no teste.' },
-    values: [{ ...latest, last_24m: null, since_inception: null }],
-    charts: { current_year: '/charts/ipca-fixture.png', history: '/charts/ipca-history-fixture.png' },
-    last_built_at: generatedAt,
+    ...detail,
+    localized_charts: { en: { current_year: '/charts/en/ipca-2026.png', history: '/charts/en/ipca-history.png' } },
   },
+  'inpc.json': { ...indicator, ...fallbackIndicator, ...detail },
   'groups.json': { generated_at: generatedAt, groups: [] },
   'calendar.json': { generated_at: generatedAt, calendar: [] },
 };

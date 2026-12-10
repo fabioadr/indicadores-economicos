@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-verificar-se-o-minimo-passou-a-comprar-mais-de-uma-cesta-de-produtos",
+  "locale": "en",
+  "path": "/en/articles/como-verificar-se-o-minimo-passou-a-comprar-mais-de-uma-cesta-de-produtos/",
+  "originalPath": "/artigos/como-verificar-se-o-minimo-passou-a-comprar-mais-de-uma-cesta-de-produtos/",
+  "title": "How to check whether the minimum wage buys more baskets of goods",
+  "body": "Put wages and prices on the same time basis. If the hypothetical monthly minimum is R$1,500 and a basket costs R$300, the wage buys five baskets. If the minimum rises to R$1,575 and the same basket costs R$325, it buys about 4.85 baskets even though the wage increased in reais.\n\nKeep the items, quantities and location the same for a meaningful comparison. Changing the basket between dates mixes price changes with changes in what you measured. For a broader view, choose a price index with a clearly defined scope and compare the wage and price growth factors over the same period.\n\nThe basket calculation answers a specific question about those purchases. A household budget also includes expenses outside the basket and its spending mix may differ from the average. [IBGE explanation of inflation and purchasing power](https://www.ibge.gov.br/explica/inflacao.php)\n\n[Minimum wage history](/salario-minimo/) · [Decree 12,797 of 2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm)",
+  "meta": {
+    "title": "How to check whether the minimum wage buys more baskets of goods — Indicadores Econômicos Hoje",
+    "description": "Compare the minimum wage and the price of a fixed basket on a consistent basis."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

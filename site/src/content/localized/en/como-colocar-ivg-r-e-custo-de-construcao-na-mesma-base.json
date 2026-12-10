@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-colocar-ivg-r-e-custo-de-construcao-na-mesma-base",
+  "locale": "en",
+  "path": "/en/articles/como-colocar-ivg-r-e-custo-de-construcao-na-mesma-base/",
+  "originalPath": "/artigos/como-colocar-ivg-r-e-custo-de-construcao-na-mesma-base/",
+  "title": "How to put the IVG-R and construction costs on the same base",
+  "body": "The IVG-R tracks the trend in values of residential properties pledged as collateral. The INCC-M tracks construction costs. To compare their paths, choose a common starting month, set both series to 100 and follow the changes from that point. If the source publishes monthly rates, multiply the monthly growth factors to build the comparison series.\n\nSuppose the collateral series moves from 100 to 110 and the cost series from 100 to 106 over the same period. The increases are 10% and 6%, respectively. The four-point gap between the lines shows the difference in cumulative growth over the interval.\n\nThe gap cannot tell you a builder’s margin. Collateral values reflect characteristics such as the property’s location and features, while the cost index covers items such as materials and labor. State the comparison period and explain what each line measures. [Property and construction cost comparison](/comparar/precos-e-custo-imobiliario/) · [FGV’s INCC-M releases](https://portal.fgv.br/noticias/incc-m-2026)\n\n[IVG-R historical data](/ivg-r/) · [IVG-R methodology](https://dadosabertos.bcb.gov.br/dataset/21340-indice-de-valores-de-garantia-de-imoveis-residenciais-financiados-ivg-r)",
+  "meta": {
+    "title": "How to put the IVG-R and construction costs on the same base | Indicadores Econômicos Hoje",
+    "description": "Set both series to 100 in a common month to compare changes in residential collateral values and construction costs over the same period."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

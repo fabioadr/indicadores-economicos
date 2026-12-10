@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-que-acontece-em-uma-operacao-que-entra-no-calculo-da-selic",
+  "locale": "en",
+  "path": "/en/articles/o-que-acontece-em-uma-operacao-que-entra-no-calculo-da-selic/",
+  "originalPath": "/artigos/o-que-acontece-em-uma-operacao-que-entra-no-calculo-da-selic/",
+  "title": "What happens in a transaction used to calculate the Selic rate?",
+  "body": "One institution delivers federal government securities and commits to buying them back. The other participant provides funding. For the one-business-day transactions included in the Selic rate calculation, the initial and repurchase amounts show the cost of funding over that period.\n\nTake a hypothetical BRL 100,000 transaction with a repurchase price of BRL 100,040 on the next business day. The BRL 40 difference is 0.04% of the initial amount. To calculate a market benchmark, the central bank observes a set of eligible transactions and applies its calculation and annualization methodology.\n\nThe rate displayed on a chart already combines those transactions. The public can use it to track the cost of very short-term funding backed by these securities. To work out the cost of a specific loan, you would need its term, the lender’s conditions and the charges under that contract.\n\n[The central bank’s metadata for annualized Selic](https://dadosabertos.bcb.gov.br/dataset/4189-taxa-de-juros---selic-acumulada-no-mes-anualizada-base-252) · [How the central bank calculates the Selic rate](https://www3.bcb.gov.br/novoselic/partials/observacao-taxa-selic.html) · [Selic historical data](/selic/)",
+  "meta": {
+    "title": "What happens in a transaction used to calculate the Selic rate?",
+    "description": "See how an overnight repurchase agreement backed by government securities contributes to the effective Selic rate."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

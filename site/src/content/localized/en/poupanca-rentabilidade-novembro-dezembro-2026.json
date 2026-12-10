@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "poupanca-rentabilidade-novembro-dezembro-2026",
+  "locale": "en",
+  "path": "/en/articles/poupanca-rentabilidade-novembro-dezembro-2026/",
+  "originalPath": "/artigos/poupanca-rentabilidade-novembro-dezembro-2026/",
+  "title": "Brazilian savings deposits earned 0.6202% in the November 1 to December 1 cycle",
+  "body": "Savings deposits subject to the rules in force since May 4, 2012 earned 0.6202% in the cycle from November 1 to December 1, 2026. This rate applies to that specific anniversary. It equals R$31.01 on an eligible R$5,000 balance held throughout the period.\n\nThe Reference Rate (TR) was 0.1196% for the same cycle. The total return combined that basic component with the additional monthly rate of 0.5%. Multiplying the factors 1.001196 and 1.005 gives approximately 1.006202. This explains why the published rate has four decimal places.\n\nThe row for November 2 to December 2 shows 0.6529%. That second cycle had yet to end on December 1. The article checked the rates and end dates in SGS series 195 on December 1, 2026.\n\n[November 1 and 2 cycles in the central bank’s SGS](https://api.bcb.gov.br/dados/serie/bcdata.sgs.195/dados?formato=json&dataInicial=01/11/2026&dataFinal=02/11/2026) · [Central bank rules for savings interest](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca) · [Historical series](/poupanca-rentabilidade/)",
+  "meta": {
+    "title": "Brazilian savings deposits earned 0.6202% in the November 1 to December 1 cycle — Indicadores Econômicos Hoje",
+    "description": "The rate applies to the specific anniversary and to deposits under the rules in force since May 4, 2012."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

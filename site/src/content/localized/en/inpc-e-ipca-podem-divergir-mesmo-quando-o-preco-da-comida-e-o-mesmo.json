@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "inpc-e-ipca-podem-divergir-mesmo-quando-o-preco-da-comida-e-o-mesmo",
+  "locale": "en",
+  "path": "/en/articles/inpc-e-ipca-podem-divergir-mesmo-quando-o-preco-da-comida-e-o-mesmo/",
+  "originalPath": "/artigos/inpc-e-ipca-podem-divergir-mesmo-quando-o-preco-da-comida-e-o-mesmo/",
+  "title": "Can the INPC and IPCA diverge when food prices change by the same amount?",
+  "body": "Yes. Each index weights spending according to the consumption patterns of the population it represents. The INPC tracks urban households earning one to five times the minimum wage whose reference person is a salaried worker. The IPCA covers a wider income range of one to 40 times the minimum wage.\n\nSuppose food accounts for 30% of spending in one basket and 20% in another. If those food prices rise 4% and all other costs stay the same, food would contribute about 1.2 percentage points in the first basket and 0.8 percentage points in the second. These weights are illustrative.\n\nThis explains how a single price increase can produce two results without a contradiction between the surveys. Which index is higher can also change from one month to the next, depending on which prices rise or fall. When comparing a release, use the same reference month for both indexes.\n\n[IBGE explanation of the populations covered by the INPC and IPCA](https://www.ibge.gov.br/explica/inflacao.php) · [Historical data (in Portuguese)](/inpc/)",
+  "meta": {
+    "title": "Can the INPC and IPCA diverge when food prices change by the same amount?",
+    "description": "The INPC and IPCA represent different household spending patterns. The same food price increase can contribute differently to each index."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

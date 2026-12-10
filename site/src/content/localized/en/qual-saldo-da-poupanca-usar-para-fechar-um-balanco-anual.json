@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "qual-saldo-da-poupanca-usar-para-fechar-um-balanco-anual",
+  "locale": "en",
+  "path": "/en/articles/qual-saldo-da-poupanca-usar-para-fechar-um-balanco-anual/",
+  "originalPath": "/artigos/qual-saldo-da-poupanca-usar-para-fechar-um-balanco-anual/",
+  "title": "Which savings balance should you use in an annual report?",
+  "body": "To report the amount held at year-end, use December’s observation. To measure the change during the year, subtract the previous December’s balance. To measure how much was held on average, average the observed balances and specify whether you used month-end or daily figures.\n\nImagine R$100 stays in the account from January through December with no interest or transactions. Adding month-end balances gives R$1,200, counting the same R$100 twelve times. December’s balance and the average of all twelve balances are both R$100. The annual change is zero if the money was already there the previous December.\n\nApply the same logic to the national series. Record the table’s unit before copying the value into your spreadsheet. Each unit in the central bank series represents one million in current currency.\n\n[Savings balance](/poupanca-saldo/) · [Central bank series definition](https://dadosabertos.bcb.gov.br/dataset/7836-saldo-mensal-de-depositos-de-poupanca-sbpe-e-rural)",
+  "meta": {
+    "title": "Which savings balance should you use in an annual report? — Indicadores Econômicos Hoje",
+    "description": "Use December for the year-end balance, and distinguish the annual change from an average balance."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

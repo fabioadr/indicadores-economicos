@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from datetime import date
 
+import pytest
+from matplotlib.figure import Figure
+
 from pipeline.core import charts
 from pipeline.db.connection import IndicatorValue
 
@@ -123,3 +126,82 @@ def test_current_year_chart_daily_to_monthly_writes_png(tmp_path):
     )
     assert out.exists()
     assert out.read_bytes()[:8] == PNG_HEADER
+
+
+@pytest.mark.parametrize(
+    ("mode", "unit", "current_legend", "history_legend"),
+    [
+        (
+            "compound_monthly", "percent", ["Year-to-date (%)", "Monthly (%)"],
+            ["Monthly (%)", "12-month cumulative (%)"],
+        ),
+        (
+            "compound_daily_to_monthly", "percent", ["Year-to-date (%)", "Monthly (%)"],
+            ["Monthly (%)", "12-month cumulative (%)"],
+        ),
+        (
+            "none", "percent", ["Annualized rate (% per year)"],
+            ["Annualized rate (% per year)"],
+        ),
+        (
+            "level", "brl_millions", ["BRL millions"],
+            ["BRL millions", "12-month change (%)"],
+        ),
+    ],
+)
+def test_english_charts_translate_labels_and_keep_the_same_plot(
+    tmp_path, monkeypatch, mode, unit, current_legend, history_legend
+):
+    figures: list[Figure] = []
+
+    def capture(fig: Figure, _out_path) -> None:
+        figures.append(fig)
+        charts.plt.close(fig)
+
+    monkeypatch.setattr(charts, "_save_chart", capture)
+    values = (
+        _make_daily_values(months=24)
+        if mode == "compound_daily_to_monthly"
+        else _make_values(24)
+    )
+    png = tmp_path / "unused.png"
+    for locale in ("pt-BR", "en"):
+        charts.generate_chart_current_year(
+            values, "juros", 2026, png, aggregation_mode=mode, unit=unit, locale=locale,
+        )
+        charts.generate_chart_history(
+            values, "juros", png, aggregation_mode=mode, unit=unit, locale=locale,
+        )
+
+    pt_current, pt_history, en_current, en_history = figures
+    for original, translated, expected_legend in (
+        (pt_current, en_current, current_legend),
+        (pt_history, en_history, history_legend),
+    ):
+        legend = translated.axes[0].get_legend()
+        assert [label.get_text() for label in legend.get_texts()] == expected_legend
+        for pt_axis, en_axis in zip(original.axes, translated.axes, strict=True):
+            assert pt_axis.get_title() == en_axis.get_title()
+            assert [
+                (tuple(line.get_xdata()), tuple(line.get_ydata()))
+                for line in pt_axis.lines
+            ] == [
+                (tuple(line.get_xdata()), tuple(line.get_ydata()))
+                for line in en_axis.lines
+            ]
+            assert [bar.get_height() for bar in pt_axis.patches] == [
+                bar.get_height() for bar in en_axis.patches
+            ]
+            assert en_axis.yaxis.get_major_formatter().get_useLocale() is False
+
+    current_ticks = [label.get_text() for label in en_current.axes[0].get_xticklabels()]
+    if mode == "none":
+        assert "Jan 2026" in current_ticks
+        assert any(month in current_ticks for month in ("Mar 2026", "Feb 2026"))
+    else:
+        assert current_ticks == [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        ]
+    history_ticks = [label.get_text() for label in en_history.axes[0].get_xticklabels()]
+    assert "Jan 2025" in history_ticks

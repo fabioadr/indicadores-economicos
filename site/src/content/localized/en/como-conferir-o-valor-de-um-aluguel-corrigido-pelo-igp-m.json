@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-conferir-o-valor-de-um-aluguel-corrigido-pelo-igp-m",
+  "locale": "en",
+  "path": "/en/articles/como-conferir-o-valor-de-um-aluguel-corrigido-pelo-igp-m/",
+  "originalPath": "/artigos/como-conferir-o-valor-de-um-aluguel-corrigido-pelo-igp-m/",
+  "title": "How to check a rent adjustment based on the IGP-M",
+  "body": "Before doing the arithmetic, find the base amount, reference period and index specified in the lease clause. If the document calls for the cumulative 12-month IGP-M, find the final reference month specified in the lease and the 12-month column in the FGV table.\n\nTake an example with rent of BRL 1,800 and an applicable cumulative rate of 5%. Multiply 1,800 by 1.05. The adjusted rent would be BRL 1,890, an increase of BRL 90. Building fees, utility charges and other costs may appear on the same bill. Compare the rent alone to check the calculation.\n\nA monthly rate of, say, 0.5% would yield a very different result. Save the row you used and check the period shown on the bill. For discounts, renegotiations, a negative rate or a separate clause, consult the rule that applies in the specific case.\n\n[FGV table and uses of the IGP-M](https://portal.fgv.br/noticias/igp-m-2026) · [Historical data (in Portuguese)](/igp-m/)",
+  "meta": {
+    "title": "How to check a rent adjustment based on the IGP-M",
+    "description": "Find the rent amount, the reference period and the index in your lease. Use the corresponding IGP-M rate to check the rent on its own."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-a-amortizacao-aparece-no-saldo-de-uma-carteira-imobiliaria",
+  "locale": "en",
+  "path": "/en/articles/como-a-amortizacao-aparece-no-saldo-de-uma-carteira-imobiliaria/",
+  "originalPath": "/artigos/como-a-amortizacao-aparece-no-saldo-de-uma-carteira-imobiliaria/",
+  "title": "How do principal repayments affect outstanding home loans?",
+  "body": "Amortization is the repayment of outstanding principal. Suppose a simplified portfolio starts the month at BRL 100 million. New loans of BRL 12 million and principal repayments of BRL 8 million bring the balance to BRL 104 million, assuming there are no other movements. New lending totals BRL 12 million, and the stock of loans rises by BRL 4 million.\n\nA home loan statement includes principal repayments and other components, such as interest. In this example, substituting total installment payments for the BRL 8 million in principal repayments would mix those components and change the result.\n\nThe national portfolio includes loans at different stages of repayment. To reconcile two period-end balances precisely, look for data on new lending and principal repayments with the same coverage and account for other reported movements. Several different combinations can explain the difference between two balances on their own.\n\n[Outstanding home loans at regulated rates](/financiamento-imobiliario-saldo/) · [BCB’s definition of the loan portfolio](https://dadosabertos.bcb.gov.br/dataset/20611-saldo-da-carteira-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imob)",
+  "meta": {
+    "title": "How do principal repayments affect outstanding home loans? | Indicadores Econômicos Hoje",
+    "description": "A worked example shows how new home loans and principal repayments change an outstanding loan balance."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

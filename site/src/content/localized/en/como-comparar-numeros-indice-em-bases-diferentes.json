@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-comparar-numeros-indice-em-bases-diferentes",
+  "locale": "en",
+  "path": "/en/articles/como-comparar-numeros-indice-em-bases-diferentes/",
+  "originalPath": "/artigos/como-comparar-numeros-indice-em-bases-diferentes/",
+  "title": "How to compare index levels with different base periods",
+  "body": "An index level expresses a value relative to a chosen base. One series may start at 100 on one date and another may use 100 on a different date. To compare their paths, choose a common reference month and give both the same base.\n\nImagine that the IGP-DI stands at 240 on the starting date and 252 at the end. To rebase the series to 100 at the start, divide each observation by 240 and multiply by 100. The two levels become 100 and 105. Another series that goes from 80 to 84 also ends at 105 when rebased the same way.\n\nBoth changes equal 5%, despite the difference in their original levels. Use this method with series of index levels. If your table already reports monthly percentage changes, first compound the change factors to construct index levels.\n\n[FGV on aggregation using index levels](https://portalibre.fgv.br/perguntas-frequentes) · [Historical data (in Portuguese)](/igp-di/)",
+  "meta": {
+    "title": "How to compare index levels with different base periods",
+    "description": "Two indexes can start at 100 on different dates. Rebase both series to the same reference month to compare how they moved."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-conferir-um-reajuste-salarial-que-menciona-o-inpc",
+  "locale": "en",
+  "path": "/en/articles/como-conferir-um-reajuste-salarial-que-menciona-o-inpc/",
+  "originalPath": "/artigos/como-conferir-um-reajuste-salarial-que-menciona-o-inpc/",
+  "title": "How to check a pay increase that cites the INPC",
+  "body": "Find the effective date, the calculation period and the applicable percentage in the document that sets the pay increase. The month your pay changes may differ from the last month of inflation included in the calculation. Keep track of any increase on top of the adjustment for inflation.\n\nImagine an agreement explicitly calls for a 4% adjustment to a base salary of BRL 2,500. That would add BRL 100 and bring the base salary to BRL 2,600. Now suppose the agreement then applies an additional 1% to the adjusted salary. That step would add BRL 26, bringing the total to BRL 2,626. To reproduce the calculation, check that the agreement spells out the order and the amount each percentage applies to.\n\nChoose the reference months specified in the agreement and check their cumulative rate in the table. The IBGE publishes measured inflation. Consult the agreement or other governing document for the rule that turns the index into a pay adjustment.\n\n[IBGE table of INPC results](https://sidra.ibge.gov.br/tabela/7063) · [Historical data (in Portuguese)](/inpc/)",
+  "meta": {
+    "title": "How to check a pay increase that cites the INPC",
+    "description": "Find the effective date, reference period and applicable percentage in the pay agreement. If there is an additional increase, check how it is applied."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

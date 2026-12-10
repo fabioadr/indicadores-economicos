@@ -30,7 +30,7 @@ const expected = {
     wage: ['Latest adjustment', 'R$ 1,600.50', 'based on 220 hours'],
     chart: ['English chart caption'],
     'missing-chart': ['The chart is unavailable in English.'],
-    calendar: ['Release calendar', 'Reference period', 'IBGE (official)', 'Estimate', 'Broad National Consumer Price Index'],
+    calendar: ['Release calendar', 'Reference period', 'IBGE (official)', 'Estimate', 'Extended National Consumer Price Index'],
     category: ['View articles about interest rates', 'Example rate'],
     'empty-category': ['No indicators in this category yet.'],
     'not-found': ['Page not found', 'The address may have changed or the page may have been removed.', 'Back to the home page', 'View the release calendar'],

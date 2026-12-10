@@ -5,21 +5,32 @@ import {
   readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  articleId, manifest, originalArticleBody, publishedDate, siteData,
-  sourceUrl, translations, unpublishedReviewedPage,
+  articleId, fallbackArticle, fallbackIndicator, manifest, originalArticleBody,
+  publishedDate, siteData, translations, unpublishedReviewedPage,
 } from './fixtures/localized-routes.mjs';
 
 const site = fileURLToPath(new URL('..', import.meta.url));
 const origin = 'https://indicadoreseconomicoshoje.com.br';
 const localized = /^\/(?:en|es)\//;
+const ipcaSourceUrl = 'https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=433';
+const languageNames = { 'pt-BR': 'Português', en: 'English', es: 'Español' };
+const languageFlags = { 'pt-BR': '🇧🇷', en: '🇺🇸', es: '🇪🇸' };
 const expected = {
   'pt-BR': { value: '12.345,60%', og: 'pt_BR' },
-  en: { value: '12,345.60%', date: 'October 15, 2026', month: 'October 2026', og: 'en_US', unit: 'percent' },
-  es: { value: '12.345,60%', date: '15 de octubre de 2026', month: 'octubre de 2026', og: 'es_ES', unit: 'porcentaje' },
+  en: {
+    value: '12,345.60%', date: 'October 15, 2026', month: 'October 2026', og: 'en_US',
+    unit: 'monthly percentage change', producer: 'Brazilian Institute of Geography and Statistics (IBGE)',
+    fallbackIndicatorName: 'National Consumer Price Index', inPortuguese: 'in Portuguese',
+  },
+  es: {
+    value: '12.345,60%', date: '15 de octubre de 2026', month: 'octubre de 2026', og: 'es_ES',
+    unit: 'variación porcentual mensual', producer: 'Instituto Brasileño de Geografía y Estadística (IBGE)',
+    fallbackIndicatorName: 'Índice Nacional de Precios al Consumidor', inPortuguese: 'en portugués',
+  },
 };
 
 function writeJson(path, data) {
@@ -54,8 +65,15 @@ export default { ...config, vite: { ...config.vite, cacheDir: '.vite' } };
   const images = join(directory, 'public', 'images', 'artigos');
   mkdirSync(articles, { recursive: true });
   mkdirSync(images, { recursive: true });
-  writeFileSync(join(articles, `${articleId}.md`), `---
-title: Guia de prova em português
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jc1sAAAAASUVORK5CYII=';
+  for (const path of Object.values(siteData['ipca.json'].localized_charts.en)) {
+    const destination = join(directory, 'public', path);
+    mkdirSync(dirname(destination), { recursive: true });
+    writeFileSync(destination, Buffer.from(png, 'base64'));
+  }
+  for (const { id, title } of [{ id: articleId, title: 'Guia de prova em português' }, fallbackArticle]) {
+    writeFileSync(join(articles, `${id}.md`), `---
+title: ${title}
 description: Um guia de prova sobre o IPCA.
 indicator: IPCA
 kind: guia
@@ -64,8 +82,8 @@ published: "${publishedDate}"
 ---
 ${originalArticleBody}
 `);
-  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jc1sAAAAASUVORK5CYII=';
-  writeFileSync(join(images, `${articleId}.png`), Buffer.from(png, 'base64'));
+    writeFileSync(join(images, `${id}.png`), Buffer.from(png, 'base64'));
+  }
 
   for (const [locale, entries] of Object.entries(translations)) {
     mkdirSync(join(directory, 'src', 'content', 'localized', locale), { recursive: true });
@@ -120,6 +138,24 @@ function hasLink(html, path) {
     .some(([, href]) => href === path || href.startsWith(`${path}#`));
 }
 
+function checkLanguageSwitchers(html, group, locale, path) {
+  const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  const footer = html.match(/<\/main>[\s\S]*?<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(header && footer, path);
+  assert.match(header, /href="\/calendario\/"[\s\S]*<nav data-language-switcher="header"/, path);
+  const headerSwitcher = header.match(/<nav data-language-switcher="header"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  const footerSwitcher = footer.match(/<nav data-language-switcher="footer"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(headerSwitcher && footerSwitcher, path);
+  for (const switcher of [headerSwitcher, footerSwitcher]) {
+    const links = [...switcher.matchAll(/<a href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)"([^>]*)>[\s\S]*?<span aria-hidden="true"[^>]*>([^<]+)<\/span>\s*<span[^>]*>([^<]+)<\/span>\s*<\/a>/g)];
+    assert.deepEqual(
+      links.map(([, href, lang, hreflang, attributes, flag, label]) => [href, lang, hreflang, attributes.includes('aria-current="page"'), flag, label]),
+      Object.entries(group).map(([language, href]) => [href, language, language, language === locale, languageFlags[language], languageNames[language]]),
+      path,
+    );
+  }
+}
+
 function structuredNodes(html) {
   const script = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(script, 'Expected JSON-LD');
@@ -148,7 +184,7 @@ test('Astro builds only the reviewed localized routes enabled by the manifest', 
       const path = group['pt-BR'];
       const html = readPage(directory, path);
       includes(html, `<link rel="canonical" href="${origin}${path}">`, path);
-      assert.doesNotMatch(html, /rel="alternate"/, path);
+      assert.doesNotMatch(html, /rel="alternate"|og:locale:alternate|data-language-switcher/, path);
     }
   });
 
@@ -176,16 +212,22 @@ test('Astro builds only the reviewed localized routes enabled by the manifest', 
         const links = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)]
           .map(([, language, href]) => [language, href]).sort();
         assert.deepEqual(links, expectedAlternates, path);
-        for (const alternate of Object.values(group)) {
-          assert.ok(hasLink(html, alternate), `Missing language link from ${path} to ${alternate}`);
-        }
+        const socialLocales = [...html.matchAll(/<meta property="og:locale:alternate" content="([^"]+)">/g)]
+          .map(([, language]) => language).sort();
+        const expectedSocialLocales = Object.keys(group).filter((language) => language !== locale)
+          .map((language) => expected[language].og).sort();
+        assert.deepEqual(socialLocales, expectedSocialLocales, path);
+        checkLanguageSwitchers(html, group, locale, path);
         const website = structuredNodes(html).find((node) => node['@type'] === 'WebSite');
-        assert.equal(website?.inLanguage, locale, path);
+        assert.deepEqual(website?.inLanguage, ['pt-BR', 'en', 'es'], path);
       }
     }
 
     const about = readPage(directory, '/sobre/');
-    assert.doesNotMatch(about, /rel="alternate"/);
+    assert.doesNotMatch(about, /rel="alternate"|og:locale:alternate|data-language-switcher/);
+    const notFound = readFileSync(join(directory, 'dist', '404.html'), 'utf8');
+    includes(notFound, '<meta name="robots" content="noindex,follow">', '/404.html');
+    assert.doesNotMatch(notFound, /rel="canonical"|rel="alternate"|og:url|og:locale:alternate|data-language-switcher/);
     assert.ok(!readdirSync(join(directory, 'dist', 'en')).includes('about-the-test'));
     includes(readPage(directory, '/ipca/'), expected['pt-BR'].value, '/ipca/');
 
@@ -196,12 +238,17 @@ test('Astro builds only the reviewed localized routes enabled by the manifest', 
       const articleHtml = readPage(directory, article.path);
       for (const [content, html] of [[home, homeHtml], [category, categoryHtml], [indicator, indicatorHtml], [article, articleHtml]]) {
         const { title, description } = content.meta;
+        const socialTitle = content.kind === 'article' ? content.title : title;
         includes(html, `<title>${title}</title>`, content.path);
         includes(html, `<meta name="description" content="${description}">`, content.path);
-        includes(html, `<meta name="twitter:title" content="${title}">`, content.path);
+        includes(html, `<meta property="og:title" content="${socialTitle}">`, content.path);
+        includes(html, `<meta property="og:description" content="${description}">`, content.path);
+        includes(html, `<meta name="twitter:title" content="${socialTitle}">`, content.path);
+        includes(html, `<meta name="twitter:description" content="${description}">`, content.path);
+        includes(html, '<meta name="twitter:card" content="summary">', content.path);
       }
 
-      const { value, date, month, unit } = expected[locale];
+      const { value, date, month, unit, producer, fallbackIndicatorName, inPortuguese } = expected[locale];
       includes(main(homeHtml), home.title, home.path);
       includes(main(homeHtml), home.body, home.path);
       includes(main(categoryHtml), category.label, category.path);
@@ -213,17 +260,34 @@ test('Astro builds only the reviewed localized routes enabled by the manifest', 
       includes(main(indicatorHtml), indicator.sourceName, indicator.path);
       includes(main(indicatorHtml), value, indicator.path);
       includes(main(indicatorHtml), month, indicator.path);
-      assert.ok(hasLink(main(indicatorHtml), sourceUrl), indicator.path);
-      assert.doesNotMatch(main(indicatorHtml), /src="\/charts\/|Leitura da série de prova/);
+      includes(main(indicatorHtml), producer, indicator.path);
+      assert.ok(hasLink(main(indicatorHtml).replaceAll('&amp;', '&'), ipcaSourceUrl), indicator.path);
+      assert.doesNotMatch(main(indicatorHtml), /src="\/charts\/ipca-|Leitura da série de prova/);
+      if (locale === 'en') {
+        includes(main(indicatorHtml), 'src="/charts/en/ipca-2026.png" alt="IPCA by month this year"', indicator.path);
+        includes(main(indicatorHtml), 'src="/charts/en/ipca-history.png" alt="IPCA historical series"', indicator.path);
+      } else {
+        assert.doesNotMatch(main(indicatorHtml), /src="\/charts\//);
+      }
       includes(main(articleHtml), article.title, article.path);
       includes(main(articleHtml), article.body, article.path);
       includes(main(articleHtml), `datetime="${publishedDate}">${date}</time>`, article.path);
       includes(main(articleHtml), `datetime="2026-10">${month}</time>`, article.path);
+      includes(main(articleHtml), 'href="/sobre/" hreflang="pt-BR">Indicadores Econômicos Hoje</a>', article.path);
       assert.ok(!main(articleHtml).includes(originalArticleBody), article.path);
       assert.ok(hasLink(homeHtml, category.path), home.path);
       assert.ok(hasLink(main(categoryHtml), indicator.path), category.path);
       assert.ok(hasLink(main(indicatorHtml), article.path), indicator.path);
-      assert.ok(hasLink(main(articleHtml), indicator.path), article.path);
+      includes(main(articleHtml), `href="${indicator.path}#artigos-relacionados"`, article.path);
+      for (const [content, html] of [[category, categoryHtml], [indicator, indicatorHtml], [article, articleHtml]]) {
+        includes(main(html), `href="/artigos/${fallbackArticle.id}/" hreflang="pt-BR"`, content.path);
+        includes(main(html), `lang="pt-BR">${fallbackArticle.title}</span>`, content.path);
+        includes(main(html), `(${inPortuguese})`, content.path);
+      }
+      for (const [content, html] of [[category, categoryHtml], [indicator, indicatorHtml]]) {
+        includes(main(html), `href="/${fallbackIndicator.slug}/" hreflang="pt-BR"`, content.path);
+        includes(main(html), fallbackIndicatorName, content.path);
+      }
       assert.match(homeHtml, /href="\/sobre\/" hreflang="pt-BR"/, home.path);
 
       for (const [type, content, html] of [['WebPage', home, homeHtml], ['CollectionPage', category, categoryHtml]]) {
@@ -233,23 +297,41 @@ test('Astro builds only the reviewed localized routes enabled by the manifest', 
         assert.equal(node.name, content.title ?? content.label);
         assert.equal(node.description, content.meta.description);
       }
+      const categoryNode = structuredNodes(categoryHtml).find((node) => node['@type'] === 'CollectionPage');
+      assert.deepEqual(categoryNode.mainEntity?.itemListElement, [{
+        '@type': 'ListItem', position: 1, name: indicator.name, item: origin + indicator.path,
+      }, {
+        '@type': 'ListItem', position: 2, name: fallbackIndicatorName, item: origin + `/${fallbackIndicator.slug}/`,
+      }]);
       const dataset = structuredNodes(indicatorHtml).find((node) => node['@type'] === 'Dataset');
       assert.equal(dataset?.inLanguage, locale, indicator.path);
       assert.equal(dataset.url, origin + indicator.path);
       assert.equal(dataset.name, indicator.name);
       assert.equal(dataset.description, indicator.shortDescription);
-      assert.equal(dataset.creator?.name, indicator.sourceName);
-      assert.equal(dataset.creator?.url, sourceUrl);
+      assert.equal(dataset.creator?.name, producer);
+      assert.equal(dataset.creator?.url, 'https://www.ibge.gov.br/');
+      assert.equal(dataset.provider?.name, indicator.sourceName);
+      assert.equal(dataset.isBasedOn, ipcaSourceUrl);
+      assert.equal(dataset.temporalCoverage, '2026-10/2026-10');
       assert.equal(dataset.variableMeasured?.unitText, unit);
 
-      const articleNode = structuredNodes(articleHtml).find((node) => node['@type'] === 'Article');
+      const articleNodes = structuredNodes(articleHtml);
+      const articleNode = articleNodes.find((node) => node['@type'] === 'Article');
       assert.equal(articleNode?.inLanguage, locale, article.path);
       assert.equal(articleNode.url, origin + article.path);
       assert.equal(articleNode.headline, article.title);
       assert.equal(articleNode.datePublished, publishedDate);
       assert.equal(articleNode.articleSection, category.label);
+      assert.equal(articleNode.author?.name, 'Indicadores Econômicos Hoje');
+      assert.equal(articleNode.author?.url, origin + '/sobre/');
       assert.equal(articleNode.about?.identifier, indicator.code);
       assert.equal(articleNode.isPartOf?.issueNumber, '2026-10');
+      const webPage = articleNodes.find((node) => node['@type'] === 'WebPage');
+      const breadcrumb = articleNodes.find((node) => node['@type'] === 'BreadcrumbList');
+      assert.equal(webPage.mainEntity?.['@id'], articleNode['@id']);
+      assert.equal(webPage.breadcrumb?.['@id'], breadcrumb['@id']);
+      assert.deepEqual(breadcrumb.itemListElement.map(({ item }) => item), [home.path, '/artigos/', article.path].map((path) => origin + path));
+      assert.doesNotMatch(articleHtml, /property="og:image"|name="twitter:image"/);
     }
   });
 

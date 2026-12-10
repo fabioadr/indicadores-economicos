@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-dois-meses-com-juros-parecidos-podem-ter-cdis-diferentes",
+  "locale": "en",
+  "path": "/en/articles/por-que-dois-meses-com-juros-parecidos-podem-ter-cdis-diferentes/",
+  "originalPath": "/artigos/por-que-dois-meses-com-juros-parecidos-podem-ter-cdis-diferentes/",
+  "title": "Why can two months with similar interest rates have different CDI totals?",
+  "body": "Even with the same daily rate, cumulative CDI increases with the number of business days. Each eligible day adds a factor to the product. Holidays and the placement of weekends change the number of factors from one calendar month to the next.\n\nAssume CDI is 0.04% on each day in the calculation. A month with 20 factors gives approximately 0.803%, calculated by raising 1.0004 to the power of 20 and subtracting one. With 22 factors, the result is about 0.884%. The calendar accounts for the entire difference in this example.\n\nTo investigate an actual difference, first verify that both months have closed. Count the business days that apply to the market and compare the daily rates. If the rates changed, both the number of days and the rates may have contributed. The monthly figures alone give too little information to separate those effects.\n\n[B3’s DI rate methodology](https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-segmentos-e-setoriais/di/) · [CDI historical data](/cdi/)",
+  "meta": {
+    "title": "Why can two months with similar interest rates have different CDI totals?",
+    "description": "Monthly CDI compounds over eligible business days, so two months with the same daily DI rate can end with different cumulative rates."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

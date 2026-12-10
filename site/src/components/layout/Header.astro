@@ -1,12 +1,16 @@
 ---
 import { loadIndex, type CategoryKey } from '../../lib/data';
 import { categoryLabel, categorySlug } from '../../lib/format';
-import { defaultLocale, localeFromPath, navigationPath, pageAlternates, type Locale } from '../../lib/i18n';
+import { defaultLocale, localeFromPath, navigationPath, pageAlternates, type Locale, type PageAlternate } from '../../lib/i18n';
 import { messages, translatedCategoryLabels } from '../../lib/messages';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+  alternates: readonly PageAlternate[];
+}
 
-const { locale } = Astro.props;
+const { locale, alternates } = Astro.props;
 const labels = messages[locale].header;
 const currentPath = Astro.url.pathname;
 const currentDefaultPath = locale === defaultLocale
@@ -74,12 +78,14 @@ function linkLanguage(href: string): Locale | undefined {
           const href = navigationPath(path, locale);
           const current = currentPath === href;
           const active = currentPath.startsWith(href) || currentDefaultPath?.startsWith(path);
+          const showSwitcher = path === '/calendario/' && alternates.length > 1;
           return (
-            <li>
+            <li class:list={[showSwitcher && 'ms-auto flex items-center gap-x-2 sm:ms-0 sm:gap-x-5']}>
               <a class:list={['flex min-h-11 items-center no-underline', active ? activeLink : inactiveLink]}
                 href={href} hreflang={linkLanguage(href)} aria-current={current ? 'page' : undefined}>
                 {label}
               </a>
+              {showSwitcher && <LanguageSwitcher locale={locale} alternates={alternates} placement="header" />}
             </li>
           );
         })}

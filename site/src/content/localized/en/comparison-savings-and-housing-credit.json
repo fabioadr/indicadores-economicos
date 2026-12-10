@@ -1,0 +1,16 @@
+{
+  "kind": "comparison",
+  "group": "poupanca-e-credito-imobiliario",
+  "locale": "en",
+  "path": "/en/compare/savings-and-housing-credit/",
+  "originalPath": "/comparar/poupanca-e-credito-imobiliario/",
+  "title": "Savings and housing credit",
+  "description": "Compare savings deposit balances in Brazil’s housing finance savings system (SBPE) and rural savings accounts with new and outstanding home loans to individuals. The chart rebases each series to 100 at its first observation. The table shows amounts in Brazilian reais.",
+  "meta": {
+    "title": "Savings and housing credit | Indicadores Econômicos Hoje",
+    "description": "Compare Brazilian savings deposit balances, new home loans and outstanding home loans with a base-100 chart and figures in reais."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

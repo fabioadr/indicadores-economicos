@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-calcular-o-credito-imobiliario-contratado-em-um-trimestre",
+  "locale": "en",
+  "path": "/en/articles/como-calcular-o-credito-imobiliario-contratado-em-um-trimestre/",
+  "originalPath": "/artigos/como-calcular-o-credito-imobiliario-contratado-em-um-trimestre/",
+  "title": "How to calculate new home lending in a quarter",
+  "body": "Add the value of new loans for all three complete months, using the same scope throughout. Each row in the new home lending series records loans agreed during that period, so the three figures add up to the quarterly volume.\n\nSuppose new loans total BRL 18 billion, BRL 21 billion and BRL 24 billion in the three months. The quarter totals BRL 63 billion, and the monthly average is BRL 21 billion. To compare it with a previous quarter of BRL 60 billion, divide 63 by 60 and subtract one. The result is 5% growth. The simple average of three monthly growth rates answers a different question.\n\nIf the third month is still unavailable, compare the first two months of each quarter and label the result as a partial period. Filling in the missing month with zero makes a publication delay look like a month with no lending.\n\n[New home loans](/financiamento-imobiliario-concessoes/) · [BCB’s methodology for new home loans](https://dadosabertos.bcb.gov.br/dataset/20704-concessoes-de-credito-com-recursos-direcionados---pessoas-fisicas---financiamento-imobiliario)",
+  "meta": {
+    "title": "How to calculate new home lending in a quarter | Indicadores Econômicos Hoje",
+    "description": "Add three complete months of new home lending on the same basis, and identify partial periods when a month is still missing."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

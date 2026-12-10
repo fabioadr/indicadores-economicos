@@ -1,0 +1,18 @@
+{
+  "kind": "indicator",
+  "code": "IGPM",
+  "locale": "en",
+  "path": "/en/igp-m/",
+  "originalPath": "/igp-m/",
+  "name": "IGP-M – General Market Price Index",
+  "shortDescription": "An inflation index from Fundação Getulio Vargas (FGV) widely used to adjust contracts, including residential rents.",
+  "longDescription": "## What the IGP-M measures\n\nFundação Getulio Vargas (FGV) compiles and publishes the IGP-M, Brazil’s General Market Price Index. It combines three indices:\n\n- **IPA-M**: Producer price index, weight of 60%.\n- **IPC-M**: Consumer price index, weight of 30%.\n- **INCC-M**: National construction cost index, weight of 10%.\n\n## How it is calculated\n\nPrices are collected from the 21st of the previous month through the 20th of the reference month. FGV generally publishes the result during the last few days of the reference month. Its earlier collection window can capture some price changes before they appear in the IPCA.\n\n## How it is used\n\n- **Rent adjustments**: A longstanding benchmark, the IGP-M remains common even as many contracts have switched to the IPCA.\n- **Private contracts**: It is used for adjustments such as health plan premiums, fees and electricity charges.\n- **Concessions and public services**: It can be used to adjust tariffs such as tolls and telecommunications charges.\n- **Economic analysis**: Its large producer-price weight makes it sensitive to supply shocks.\n\n## IGP-M and IPCA\n\nExchange rate and commodity price movements tend to affect the IGP-M more strongly because of its producer-price component. The IPCA tracks the prices paid by consumers and tends to be more stable. When the Brazilian real weakens, the IGP-M can rise more quickly than the IPCA.\n\n## Source\n\nBanco Central do Brasil’s Time Series Management System (SGS), series 189, republishes the official index compiled by [FGV](https://portalibre.fgv.br/).",
+  "sourceName": "Fundação Getulio Vargas (FGV), via Banco Central do Brasil’s SGS",
+  "meta": {
+    "title": "Brazil IGP-M inflation | Monthly and historical data",
+    "description": "Find Brazil’s monthly IGP-M inflation and 12-month change, with historical data since 1989. Learn how the index is used to adjust rents and other contracts."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

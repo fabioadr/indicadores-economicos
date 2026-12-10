@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "onde-consultar-os-valores-oficiais-do-salario-minimo-por-dia-e-por-hora",
+  "locale": "en",
+  "path": "/en/articles/onde-consultar-os-valores-oficiais-do-salario-minimo-por-dia-e-por-hora/",
+  "originalPath": "/artigos/onde-consultar-os-valores-oficiais-do-salario-minimo-por-dia-e-por-hora/",
+  "title": "Where to find Brazil’s official daily and hourly minimum wage",
+  "body": "Find the federal act that set the minimum wage for the period you need. If it explicitly lists monthly, daily and hourly figures, use the figure that matches the question. This avoids differences of a few cents caused by spreadsheet divisors and rounding.\n\nThe 2026 decree gives an example you can verify. It sets R$1,621 per month, R$54.04 per day and R$7.37 per hour. Multiplying R$54.04 by 30 gives R$1,621.20, twenty cents above the official monthly amount. The decree already specifies each figure in its relevant unit.\n\nFor pay under a specific contract, also check the working hours, pay period and applicable rules. The daily or hourly reference helps locate the statutory minimum. Determining the amount on a payslip requires information about the employment arrangement and time worked.\n\n[Minimum wage history](/salario-minimo/) · [Decree 12,797 of 2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm)",
+  "meta": {
+    "title": "Where to find Brazil’s official daily and hourly minimum wage — Indicadores Econômicos Hoje",
+    "description": "Find the applicable federal decree and use its official monthly, daily or hourly figure."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

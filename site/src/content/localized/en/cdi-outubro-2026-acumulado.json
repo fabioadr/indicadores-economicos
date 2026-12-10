@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "cdi-outubro-2026-acumulado",
+  "locale": "en",
+  "path": "/en/articles/cdi-outubro-2026-acumulado/",
+  "originalPath": "/artigos/cdi-outubro-2026-acumulado/",
+  "title": "CDI accumulated 1.07% in October 2026",
+  "body": "CDI accumulated 1.07% in October 2026 after 1.08% in September, according to the central bank’s monthly series. The two month-end readings were 0.01 percentage point apart. On BRL 10,000 tracking the benchmark in full throughout October, the change would amount to BRL 107 in gross interest.\n\nA search for “October CDI” may also turn up rates quoted per year. The 1.07% figure compounds the daily factors over the month. B3 calculates the underlying DI rate for one-business-day interbank transactions. Each month combines several of those periods.\n\nThe SGS query covers September and October after both months had closed. An earlier snapshot of the site’s table showed 0.82% for October. This article uses the official series retrieved on November 30, 2026, to establish the final monthly figure. An investment opened midway through October or paying a rate other than 100% of CDI requires a different calculation.\n\n[Final September and October readings in SGS series 4391](https://api.bcb.gov.br/dados/serie/bcdata.sgs.4391/dados?formato=json&dataInicial=01/09/2026&dataFinal=31/10/2026) · [B3’s DI rate methodology](https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-de-segmentos-e-setoriais/di/)",
+  "meta": {
+    "title": "CDI accumulated 1.07% in October 2026",
+    "description": "Brazil’s monthly CDI was 1.07% in October 2026, down 0.01 percentage point from September’s 1.08%."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

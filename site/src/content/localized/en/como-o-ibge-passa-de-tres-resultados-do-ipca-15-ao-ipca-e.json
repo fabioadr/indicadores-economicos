@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-o-ibge-passa-de-tres-resultados-do-ipca-15-ao-ipca-e",
+  "locale": "en",
+  "path": "/en/articles/como-o-ibge-passa-de-tres-resultados-do-ipca-15-ao-ipca-e/",
+  "originalPath": "/artigos/como-o-ibge-passa-de-tres-resultados-do-ipca-15-ao-ipca-e/",
+  "title": "How the IBGE combines three IPCA-15 readings into the IPCA-E",
+  "body": "The IPCA-E measures the cumulative quarterly change in the IPCA-15. Each monthly rate applies to a price level that already incorporates the previous change. To reproduce the quarter’s result, multiply the three change factors.\n\nSuppose, for illustration, that the three monthly rates are 1%, 2% and −1%. A reference basket priced at BRL 100 would rise to BRL 101, then BRL 103.02, and finally fall to about BRL 101.99. The cumulative increase for the quarter would be 1.99%. The decline in the final month applied to a higher base than the first increase did.\n\nUse the months in the quarter covered by the release. Any three consecutive months produce a cumulative rate, but they may fall outside the published quarter. When reproducing an official result, also account for rounding in the published monthly rates.\n\n[IBGE definitions of IPCA-E and IPCA-15](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15) · [Historical data (in Portuguese)](/ipca-15/)",
+  "meta": {
+    "title": "How the IBGE combines three IPCA-15 readings into the IPCA-E",
+    "description": "The IPCA-E measures the cumulative quarterly change in the IPCA-15. Reproduce the result by multiplying the three monthly change factors."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

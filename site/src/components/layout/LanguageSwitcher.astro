@@ -1,18 +1,47 @@
 ---
-import { localeInfo, type Locale, pageAlternates } from '../../lib/i18n';
+import { localeInfo, type Locale, type PageAlternate } from '../../lib/i18n';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const alternates = pageAlternates(Astro.url.pathname);
+interface Props {
+  locale: Locale;
+  alternates: readonly PageAlternate[];
+  placement: 'header' | 'footer';
+}
+
+const { locale, alternates, placement } = Astro.props;
+const { languageMenu } = localeInfo[locale];
+const inHeader = placement === 'header';
+const Switcher = 'nav';
+const flags: Partial<Record<Locale, string>> = { 'pt-BR': '🇧🇷', en: '🇺🇸', es: '🇪🇸' };
 ---
 
 {alternates.length > 1 && (
-  <nav aria-label={localeInfo[locale].languageMenu} class="mx-auto max-w-[1100px] px-6 pt-4">
-    <ul class="flex gap-4 text-sm">
+  <Switcher
+    data-language-switcher={placement}
+    aria-label={languageMenu}
+    class={inHeader ? 'group relative' : 'text-sm'}
+  >
+    {!inHeader && <p class="font-medium text-ink">{languageMenu}</p>}
+    <ul class={inHeader
+      ? 'flex items-center gap-2'
+      : 'mt-1 flex flex-wrap gap-x-4'}>
       {alternates.map(({ locale: language, path }) => (
-        <li><a href={path} lang={language} hreflang={language}
-          aria-current={language === locale ? 'page' : undefined}>{localeInfo[language].name}</a></li>
+        <li>
+          <a href={path} lang={language} hreflang={language}
+            aria-current={language === locale ? 'page' : undefined}
+            class:list={[
+              inHeader ? 'flex min-h-11 items-center gap-1 rounded px-1 no-underline hover:bg-bg focus-visible:bg-bg' : 'inline-block py-1',
+              language === locale ? 'font-medium text-ink' : 'text-ink-muted hover:text-ink',
+            ]}>
+            <span aria-hidden="true">{flags[language]}</span> <span class:list={[inHeader && 'sr-only']}>{localeInfo[language].name}</span>
+          </a>
+        </li>
       ))}
     </ul>
-  </nav>
+  </Switcher>
 )}
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-retirar-o-efeito-de-precos-de-uma-receita-usando-o-igp-di",
+  "locale": "en",
+  "path": "/en/articles/como-retirar-o-efeito-de-precos-de-uma-receita-usando-o-igp-di/",
+  "originalPath": "/artigos/como-retirar-o-efeito-de-precos-de-uma-receita-usando-o-igp-di/",
+  "title": "How to adjust revenue for price changes using the IGP-DI",
+  "body": "To express current revenue in prices of an earlier period, divide the current amount by the cumulative price factor between the two dates. The IGP-DI is suitable when its composition reasonably represents the prices you want to adjust for.\n\nImagine revenue rose from BRL 100,000 to BRL 110,000 over the same period that the chosen index rose 8%. At the prices prevailing at the start of the period, BRL 110,000 is worth about BRL 101,852, since 110,000 ÷ 1.08 = 101,851.85. Real revenue rose by about 1.85%.\n\nIf the company sells a single product whose price moved differently, a general price index may give a distorted picture of sales volume. State the deflator and price base in the label. Repeating the calculation with an index closer to the product helps show how much the result depends on that choice.\n\n[FGV on using the IGP as a deflator](https://portalibre.fgv.br/igp) · [Historical data (in Portuguese)](/igp-di/)",
+  "meta": {
+    "title": "How to adjust revenue for price changes using the IGP-DI",
+    "description": "To express current revenue in prices of an earlier period, divide it by the cumulative price factor. Check how closely the IGP-DI matches the prices involved."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

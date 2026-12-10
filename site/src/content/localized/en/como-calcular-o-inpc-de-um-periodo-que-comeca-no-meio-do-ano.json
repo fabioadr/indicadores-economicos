@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-calcular-o-inpc-de-um-periodo-que-comeca-no-meio-do-ano",
+  "locale": "en",
+  "path": "/en/articles/como-calcular-o-inpc-de-um-periodo-que-comeca-no-meio-do-ano/",
+  "originalPath": "/artigos/como-calcular-o-inpc-de-um-periodo-que-comeca-no-meio-do-ano/",
+  "title": "How to calculate the INPC for a period that starts midyear",
+  "body": "When the period begins after January and lasts fewer than 12 months, calculate the cumulative change from the rate for each reference month. Divide each percentage rate by 100 and add 1. Multiply the monthly factors, then subtract 1 from the product.\n\nConsider a hypothetical period with rates of 1%, −0.5% and 0.2%. The factors are 1.01, 0.995 and 1.002. Their product is 1.0069599, so prices rose by about 0.696% over the period. The second month’s factor is below 1 because prices fell that month.\n\nList the reference months in order in your spreadsheet and retain decimal precision until the end. Compounding rates published with fewer decimal places can give a result slightly different from the official figure, which may use more precision. If a month is missing, check the source before interpreting the full period.\n\n[Monthly INPC rates in SIDRA](https://sidra.ibge.gov.br/tabela/7063) · [Historical data (in Portuguese)](/inpc/)",
+  "meta": {
+    "title": "How to calculate the INPC for a period that starts midyear",
+    "description": "Compound the monthly INPC rates to calculate inflation for a period that begins after January and lasts fewer than 12 months."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

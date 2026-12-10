@@ -1,0 +1,16 @@
+{
+  "kind": "category",
+  "category": "construcao_civil",
+  "locale": "en",
+  "path": "/en/construction/",
+  "originalPath": "/construcao-civil/",
+  "label": "Construction",
+  "description": "Indicators for Brazil’s construction sector. They track the costs of materials, labor and services used in residential and commercial projects.",
+  "meta": {
+    "title": "Construction costs in Brazil | Economic indicators",
+    "description": "Indicators for Brazil’s construction sector. They track the costs of materials, labor and services used in residential and commercial projects."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

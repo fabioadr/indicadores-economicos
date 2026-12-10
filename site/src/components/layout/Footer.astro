@@ -1,11 +1,15 @@
 ---
 import Disclaimer from '../ui/Disclaimer.astro';
-import { localeFromPath, navigationPath, type Locale } from '../../lib/i18n';
+import { localeFromPath, navigationPath, type Locale, type PageAlternate } from '../../lib/i18n';
 import { messages } from '../../lib/messages';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+  alternates: readonly PageAlternate[];
+}
 
-const { locale } = Astro.props;
+const { locale, alternates } = Astro.props;
 const labels = messages[locale].footer;
 const navItems = [
   { path: '/sobre/', label: labels.about },
@@ -24,18 +28,21 @@ const year = new Date().getFullYear();
       </p>
       <Disclaimer variant="inline" locale={locale} />
     </div>
-    <nav aria-label={labels.menu}>
-      <ul class="space-y-2 text-sm">
-        {navItems.map(({ path, label }) => {
-          const href = navigationPath(path, locale);
-          const targetLocale = localeFromPath(href);
-          return (
-            <li><a class="text-ink-muted hover:text-ink no-underline" href={href}
-              hreflang={targetLocale === locale ? undefined : targetLocale}>{label}</a></li>
-          );
-        })}
-      </ul>
-    </nav>
+    <div class="space-y-5">
+      <nav aria-label={labels.menu}>
+        <ul class="space-y-2 text-sm">
+          {navItems.map(({ path, label }) => {
+            const href = navigationPath(path, locale);
+            const targetLocale = localeFromPath(href);
+            return (
+              <li><a class="text-ink-muted hover:text-ink no-underline" href={href}
+                hreflang={targetLocale === locale ? undefined : targetLocale}>{label}</a></li>
+            );
+          })}
+        </ul>
+      </nav>
+      <LanguageSwitcher locale={locale} alternates={alternates} placement="footer" />
+    </div>
   </div>
   <div class="border-t border-border">
     <p class="max-w-[1100px] mx-auto px-6 py-4 text-xs text-ink-faint">

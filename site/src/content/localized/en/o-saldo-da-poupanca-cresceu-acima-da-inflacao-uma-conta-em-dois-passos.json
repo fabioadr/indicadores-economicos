@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "o-saldo-da-poupanca-cresceu-acima-da-inflacao-uma-conta-em-dois-passos",
+  "locale": "en",
+  "path": "/en/articles/o-saldo-da-poupanca-cresceu-acima-da-inflacao-uma-conta-em-dois-passos/",
+  "originalPath": "/artigos/o-saldo-da-poupanca-cresceu-acima-da-inflacao-uma-conta-em-dois-passos/",
+  "title": "Did the savings balance outpace inflation? A two-step calculation",
+  "body": "Choose the first and last months. Divide the ending balance by the starting balance, then divide by the cumulative inflation factor for the interval. This shows whether the combined savings balance grew in purchasing power relative to the basket you chose. The index matters. IPCA, for example, summarizes a basket of household consumption.\n\nIn a hypothetical example, the balance grows from R$100 billion to R$108 billion and prices rise 5%. At starting-period prices, the final R$108 billion is worth about R$102.86 billion, since 108 ÷ 1.05 = 102.86. Real growth was about 2.86%. When reporting the result, record the reference date for prices.\n\nThe national balance combines deposits, withdrawals and interest across many accounts. To assess the performance of an individual deposit, use the earnings rate and transactions for that account. [IBGE on inflation and purchasing power](https://www.ibge.gov.br/explica/inflacao.php) · [Central bank rules for savings interest](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca)\n\n[Savings balance](/poupanca-saldo/) · [Central bank series definition](https://dadosabertos.bcb.gov.br/dataset/7836-saldo-mensal-de-depositos-de-poupanca-sbpe-e-rural)",
+  "meta": {
+    "title": "Did the savings balance outpace inflation? A two-step calculation — Indicadores Econômicos Hoje",
+    "description": "Compare the savings balance at two dates after adjusting for inflation over the same interval."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

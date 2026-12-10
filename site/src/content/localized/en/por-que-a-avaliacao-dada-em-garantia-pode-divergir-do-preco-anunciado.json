@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "por-que-a-avaliacao-dada-em-garantia-pode-divergir-do-preco-anunciado",
+  "locale": "en",
+  "path": "/en/articles/por-que-a-avaliacao-dada-em-garantia-pode-divergir-do-preco-anunciado/",
+  "originalPath": "/artigos/por-que-a-avaliacao-dada-em-garantia-pode-divergir-do-preco-anunciado/",
+  "title": "Why can a collateral valuation differ from the asking price?",
+  "body": "A listing shows the price the seller is asking. A sale records the amount agreed by the parties. When a buyer finances the purchase, the property pledged as collateral also receives a valuation. Banco Central do Brasil uses that last figure to estimate the trend reflected in the IVG-R.\n\nSuppose an apartment is listed at BRL 520,000, sells for BRL 500,000 and is valued at BRL 490,000 for the loan. Each figure has a different purpose. A single example cannot establish how the national market is moving. A cash sale can also fall outside a dataset drawn from home loans.\n\nWhen comparing the IVG-R with a listing index or a study of sales, check which price each series uses and compare their geographic coverage and reference periods. Differences can arise from the underlying datasets, so check their definitions before looking for an economic explanation.\n\n[IVG-R historical data](/ivg-r/) · [IVG-R methodology](https://dadosabertos.bcb.gov.br/dataset/21340-indice-de-valores-de-garantia-de-imoveis-residenciais-financiados-ivg-r)",
+  "meta": {
+    "title": "Why can a collateral valuation differ from the asking price? | Indicadores Econômicos Hoje",
+    "description": "An asking price, a sale price and a lender’s collateral valuation measure different things. The IVG-R uses the collateral valuation."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

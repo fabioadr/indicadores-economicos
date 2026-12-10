@@ -1,0 +1,16 @@
+{
+  "kind": "category",
+  "category": "correcao_monetaria",
+  "locale": "en",
+  "path": "/en/monetary-adjustment/",
+  "originalPath": "/correcao-monetaria/",
+  "label": "Monetary Adjustment",
+  "description": "Indices and rates used to adjust balances over time in savings accounts, Brazil’s FGTS employee fund and long-term contracts. They help account for changes in purchasing power or the value of money.",
+  "meta": {
+    "title": "Monetary adjustment in Brazil | Reference rates",
+    "description": "Indices and rates used to adjust balances over time in savings accounts, Brazil’s FGTS employee fund and long-term contracts. They help account for changes in purchasing power or the value of money."
+  },
+  "review": {
+    "status": "draft"
+  }
+}

@@ -239,3 +239,16 @@ nas verificações técnicas e pode ser recriada com `scripts/preview_i18n_pilot
 A publicação exige revisão humana do conteúdo econômico e do inglês, registrada por nome
 e data. Também faltam conferir a atribuição de produtores no Dataset, decidir a cobertura
 histórica e tratar gráficos em inglês. Nenhuma revisão humana ou publicação foi presumida.
+
+## Cobertura completa em inglês — 10/12/2026
+
+A prévia local tem 132 rotas canônicas inglesas correspondentes às 132 portuguesas,
+incluindo 96 artigos, 16 indicadores, sete categorias, seis comparações e as páginas
+de início, índices, calendário e institucionais. Os gráficos e as imagens sociais usam
+o mesmo desenho com rótulos no idioma. A navegação oferece o seletor no topo e no rodapé.
+Os metadados usam canonical por página, alternates recíprocos, Open Graph, Twitter Cards
+e JSON-LD localizado.
+
+O modo `--require-parity` do script de prévia verifica cobertura, destinos, fontes
+de imagens e metadados usando o acervo real. O manifesto de produção permanece à espera da
+aprovação editorial humana das traduções, com responsável e data.

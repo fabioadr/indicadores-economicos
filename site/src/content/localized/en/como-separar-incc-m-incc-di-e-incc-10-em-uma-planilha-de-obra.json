@@ -1,0 +1,16 @@
+{
+  "kind": "article",
+  "articleId": "como-separar-incc-m-incc-di-e-incc-10-em-uma-planilha-de-obra",
+  "locale": "en",
+  "path": "/en/articles/como-separar-incc-m-incc-di-e-incc-10-em-uma-planilha-de-obra/",
+  "originalPath": "/artigos/como-separar-incc-m-incc-di-e-incc-10-em-uma-planilha-de-obra/",
+  "title": "How to distinguish the INCC-M, INCC-DI and INCC-10 in a construction spreadsheet",
+  "body": "Create a column for the index version, one for the reference month and one for the rate of change. The full acronym identifies the collection window. The INCC-M runs from the 21st of the previous month through the 20th of the reference month. The INCC-DI covers the calendar month. The INCC-10 runs from the 11th of the previous month through the 10th of the reference month.\n\nA quote observed on April 24, for example, falls within the INCC-DI’s April window and the INCC-M’s May window. If the two April rates differ, start by checking the collection calendar.\n\nBefore using a long series, consult the source documentation and compare a few reference months with FGV’s releases. If a column is labeled only “INCC,” keep the version unspecified until you can confirm it. Different series can happen to show the same rounded rate in one month.\n\n[FGV on the three versions of the INCC](https://portalibre.fgv.br/incc)",
+  "meta": {
+    "title": "How to distinguish the INCC-M, INCC-DI and INCC-10 in a construction spreadsheet",
+    "description": "Track the index version, reference month and rate in separate columns. Each INCC version uses its own price collection window."
+  },
+  "review": {
+    "status": "draft"
+  }
+}
