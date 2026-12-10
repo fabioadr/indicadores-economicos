@@ -53,7 +53,7 @@ const structuredJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
 const ADSENSE_CLIENT = 'ca-pub-4818547367233910';
 const FB_PIXEL_ID = '422346052570729';
-const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
+const GTM_CONTAINER_ID = 'GTM-TG9T5WSP';
 ---
 
 <!doctype html>
@@ -95,17 +95,15 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
     <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={frauncesLatin600} as="font" type="font/woff2" crossorigin />
     <script is:inline type="application/ld+json" set:html={structuredJson} />
-    <script
-      async
-      src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
-    />
-    <script is:inline define:vars={{ GA4_MEASUREMENT_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', GA4_MEASUREMENT_ID);
+    <script is:inline define:vars={{ GTM_CONTAINER_ID }}>
+      (function(w,d,s,l,i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', GTM_CONTAINER_ID);
     </script>
     <script
       async
@@ -134,6 +132,8 @@ const GA4_MEASUREMENT_ID = 'G-3DL97SS1JR';
     </script>
   </head>
   <body class="bg-bg text-ink">
+    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
+      height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <noscript>
       <img
         height="1"
