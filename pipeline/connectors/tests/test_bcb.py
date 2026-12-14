@@ -219,3 +219,21 @@ def test_decimal_with_comma_is_parsed():
 
     assert points[0].value == 0.44
     assert points[0].raw_value == "0,44"
+
+
+@respx.mock
+def test_firewall_rejection_page_raises_readable_fetch_error():
+    body = (
+        "<html><head><title>Requisição inválida!</title></head>"
+        "<body>O código de erro é: 7903107587062098017</body></html>"
+    )
+    route = respx.get(URL).mock(
+        return_value=httpx.Response(200, text=body, headers={"content-type": "text/html"})
+    )
+
+    with pytest.raises(FetchError, match="BCB rejeitou.*7903107587062098017"):
+        BCBSGSConnector().fetch(
+            {"series_id": SERIES_ID}, since=date(2024, 1, 1), until=date(2024, 12, 31)
+        )
+
+    assert route.call_count == MAX_FETCH_ATTEMPTS

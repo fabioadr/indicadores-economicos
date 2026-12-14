@@ -7,6 +7,7 @@ Spec in docs/fase-01/04-connectors.md.
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections.abc import Iterator
 from datetime import date, timedelta
@@ -28,6 +29,9 @@ HTTP_TIMEOUT_SECONDS = 120.0
 MAX_FETCH_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 1.0
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
+# The BCB firewall answers HTTP 200 with an HTML page titled "Requisição inválida!".
+REJECTION_MARKER = b"<title>Requisi"
+REJECTION_CODE_PATTERN = re.compile(rb":\s*(\d{15,})")
 
 
 @register("bcb_sgs")
@@ -110,6 +114,8 @@ class BCBSGSConnector(BaseConnector):
                 data = response.json()
             except ValueError as exc:
                 if attempt == MAX_FETCH_ATTEMPTS:
+                    if REJECTION_MARKER in response.content:
+                        raise FetchError(_rejection_message(series_id, response)) from exc
                     raise ParseError(
                         f"Resposta não-JSON para série {series_id} "
                         f"({_response_hint(response)}): {exc}"
@@ -154,6 +160,15 @@ def _backoff(series_id: int, attempt: int, reason: str) -> None:
         reason,
     )
     time.sleep(RETRY_BACKOFF_SECONDS * attempt)
+
+
+def _rejection_message(series_id: int, response: httpx.Response) -> str:
+    match = REJECTION_CODE_PATTERN.search(response.content)
+    code = match.group(1).decode() if match else "não informado"
+    return (
+        f"BCB rejeitou a requisição da série {series_id} (bloqueio ou instabilidade "
+        f"no servidor do BCB; código de suporte: {code})"
+    )
 
 
 def _response_hint(response: httpx.Response) -> str:
