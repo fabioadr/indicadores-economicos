@@ -16,6 +16,7 @@ from typing import Any
 import httpx
 from dateutil.relativedelta import relativedelta
 
+from . import http
 from .base import BaseConnector, FetchError, ParseError, RawDataPoint, register
 
 logger = logging.getLogger(__name__)
@@ -82,12 +83,22 @@ class BCBSGSConnector(BaseConnector):
         }
         for attempt in range(1, MAX_FETCH_ATTEMPTS + 1):
             try:
-                response = httpx.get(url, params=params, timeout=HTTP_TIMEOUT_SECONDS)
+                response = http.get(
+                    "bcb_sgs",
+                    url,
+                    params=params,
+                    timeout=HTTP_TIMEOUT_SECONDS,
+                    is_rejection=_is_rejection,
+                )
             except httpx.TransportError as exc:
                 if attempt == MAX_FETCH_ATTEMPTS:
                     raise FetchError(f"Erro HTTP ao buscar série {series_id}: {exc}") from exc
                 _backoff(series_id, attempt, f"transporte: {exc}")
                 continue
+
+            if _is_rejection(response):
+                # Retrying against a firewall only makes the client look worse.
+                raise FetchError(_rejection_message(series_id, response))
 
             if response.status_code == 404:
                 # BCB returns 404 when there is no data in the requested window
@@ -114,8 +125,6 @@ class BCBSGSConnector(BaseConnector):
                 data = response.json()
             except ValueError as exc:
                 if attempt == MAX_FETCH_ATTEMPTS:
-                    if REJECTION_MARKER in response.content:
-                        raise FetchError(_rejection_message(series_id, response)) from exc
                     raise ParseError(
                         f"Resposta não-JSON para série {series_id} "
                         f"({_response_hint(response)}): {exc}"
@@ -160,6 +169,10 @@ def _backoff(series_id: int, attempt: int, reason: str) -> None:
         reason,
     )
     time.sleep(RETRY_BACKOFF_SECONDS * attempt)
+
+
+def _is_rejection(response: httpx.Response) -> bool:
+    return REJECTION_MARKER in response.content
 
 
 def _rejection_message(series_id: int, response: httpx.Response) -> str:

@@ -83,7 +83,8 @@ uv sync                                            # só o ambiente Python, a pa
 # Pipeline (sempre da raiz)
 .venv/bin/python -m pipeline.cli status            # diagnóstico
 .venv/bin/python -m pipeline.cli migrate           # aplica migrations pendentes
-.venv/bin/python -m pipeline.cli collect <CODE>    # coleta um indicador (ou --all)
+.venv/bin/python -m pipeline.cli collect <CODE>    # coleta um indicador (ou --all); repetir no dia exige --force
+.venv/bin/python -m pipeline.cli usage             # requisições por API e próxima consulta por indicador
 .venv/bin/python -m pipeline.cli backfill <CODE>   # série histórica completa
 .venv/bin/python -m pipeline.cli build             # gera site/data/*.json e site/public/charts/*.png
 .venv/bin/python -m pipeline.cli deploy            # git add + commit + push dos artefatos (dispara deploy!)
@@ -127,7 +128,7 @@ bash scripts/precommit.sh              # ruff + validate + astro check
 ## 6. Banco de dados
 
 - Tabelas: `indicators`, `indicator_values`, `collection_logs`, `build_logs`, `schedule_overrides`,
-  `release_dates`, `_migrations`, `gsc_*`, `ga4_*`. Para aquisição, páginas e eventos do site,
+  `release_dates`, `api_requests`, `_migrations`, `gsc_*`, `ga4_*`. Para aquisição, páginas e eventos do site,
   veja o [guia do GA4](docs/ga/SETUP.md).
 - Leitura rápida: `bash scripts/inspect-db.sh status|indicators|values <CODE>|errors|builds|schedule`
   (`status` usa o Python do venv; os demais exigem o CLI `sqlite3`). Alternativa sem dependências:
@@ -143,10 +144,13 @@ bash scripts/precommit.sh              # ruff + validate + astro check
   O `scheduled-collect` coleta quando o horário agendado mais recente (expressão em `schedule_overrides`,
   hoje `0 7 * * *`) ainda não rodou (`is_due` em `pipeline/core/cron.py`). Se o PC estava desligado às 07h,
   a coleta acontece na primeira hora cheia depois do logon. Horário muda pelo bot (`/agendar`), nunca editando o crontab.
+- A coleta consulta cada indicador só perto da divulgação, e uma rejeição do firewall pausa a API por 12 h.
+  Regras de cada API e a política de coleta: [docs/APIS.md](docs/APIS.md). Antes de chamar uma API à mão,
+  confira `pipeline.cli usage`.
 - O deploy commita só `site/data`, `site/public/charts` e `data/indicadores.db` e faz push para o upstream da
   branch (remote `fabioadr`).
 - **Bot Telegram**: serviço `indicadores-bot` (`systemctl --user status indicadores-bot`). Comandos:
-  `/status /coletar /publicar /indicadores /erros /logs /agendamento /agendar /pausar /retomar /migrar`.
+  `/status /coletar /publicar /indicadores /erros /logs /agendamento /agendar /pausar /retomar /migrar /coletas`.
 - Coleta → build → deploy (push) → Vercel publica. Erros notificam no Telegram.
 
 ## 8. Convenções

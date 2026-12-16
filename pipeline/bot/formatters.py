@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from pipeline.core.builder import BuildResult, DeployResult
+    from pipeline.core.request_log import ApiUsage
     from pipeline.core.scheduler import CollectResult
     from pipeline.db.connection import (
         BuildLog,
@@ -83,6 +84,7 @@ def help_message() -> str:
         "/status — resumo do sistema\n"
         "/indicadores — lista indicadores ativos\n"
         "/coletar &lt;CODE|all&gt; — roda coleta imediata\n"
+        "/coletas — requisições feitas a cada API\n"
         "/migrar — aplica migrations pendentes (indicadores novos)\n"
         "/publicar — gera build + deploy\n"
         "/logs [n] — últimas n entradas do log\n"
@@ -216,7 +218,7 @@ def collect_result_message(
 
 def collect_summary_message(results: list[CollectResult]) -> str:
     if not results:
-        return "ℹ️ Nada a coletar."
+        return "ℹ️ Nada a coletar: nenhum indicador com dado novo esperado."
     lines = ["📥 <b>Coleta concluída</b>", ""]
     any_change = False
     any_error = False
@@ -238,6 +240,22 @@ def collect_summary_message(results: list[CollectResult]) -> str:
     if any_error:
         lines.append("")
         lines.append("⚠️ Houve erros — confira /erros.")
+    return "\n".join(lines)
+
+
+def warning_message(text: str) -> str:
+    return f"⚠️ {escape(text)}"
+
+
+def usage_message(items: list[ApiUsage]) -> str:
+    lines = ["📊 <b>Requisições por API</b> (24h / 7d / 30d)", ""]
+    for item in items:
+        line = f"• {item.api}: {item.last_24h} / {item.last_7d} / {item.last_30d}"
+        if item.rejected_30d:
+            line += f" — {item.rejected_30d} rejeitada(s)"
+        if item.above_alert:
+            line += " ⚠️ volume alto"
+        lines.append(line)
     return "\n".join(lines)
 
 

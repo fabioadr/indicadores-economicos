@@ -80,7 +80,7 @@ def get_connector(name: str) -> BaseConnector:
 - **Janela**: `&dataInicial=DD/MM/YYYY&dataFinal=DD/MM/YYYY`
 - **Limite**: máximo de 10 anos por requisição
 - **Resposta**: array JSON `[{"data": "DD/MM/YYYY", "valor": "0.44"}, ...]`
-- **Rate limit**: não documentado oficialmente; usar pausa de 1s entre chamadas conservativamente
+- **Rate limit**: não documentado oficialmente; usar pausa de 1s entre chamadas conservativamente (regras atualizadas em [docs/APIS.md](../APIS.md))
 - **HTTPS**: obrigatório
 - **Sem autenticação**
 

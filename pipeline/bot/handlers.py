@@ -17,7 +17,7 @@ from telegram.ext import ContextTypes
 from pipeline import config
 from pipeline.bot import formatters
 from pipeline.bot.auth import authorized_only
-from pipeline.core import builder, scheduler
+from pipeline.core import builder, collection_plan, request_log, scheduler
 from pipeline.core.cron import next_run as _cron_next_run
 from pipeline.core.cron import validate_frequency
 from pipeline.db.connection import (
@@ -109,7 +109,7 @@ async def cmd_coletar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                 return (
                     f"Uso: /coletar &lt;CODE|all&gt;\n\n"
                     f"Indicadores disponíveis: {codes}\n"
-                    f"Ou use /coletar all para coletar todos."
+                    f"Ou use /coletar all para os que têm dado esperado."
                 )
             finally:
                 conn.close()
@@ -141,6 +141,28 @@ async def cmd_coletar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         return
 
     # Coleta de um indicador específico
+    force = len(args) > 1 and args[1].lower() in ("forcar", "forçar")
+
+    def check() -> collection_plan.ManualCheck | None:
+        conn = get_connection(config.DB_PATH)
+        try:
+            apply_pending_migrations(conn, config.MIGRATIONS_DIR)
+            indicator = get_indicator_by_code(conn, target.upper())
+            return collection_plan.check_manual(conn, indicator) if indicator else None
+        finally:
+            conn.close()
+
+    manual = await asyncio.to_thread(check)
+    if manual and manual.message:
+        hint = (
+            f"\n\nPara coletar mesmo assim: /coletar {target.upper()} forçar"
+            if manual.needs_force and not force
+            else ""
+        )
+        await _reply(update, formatters.warning_message(manual.message + hint))
+    if manual and manual.needs_force and not force:
+        return
+
     await _reply(update, formatters.collect_starting_message(target))
 
     def work_single() -> tuple[scheduler.CollectResult | None, object, str]:
@@ -163,6 +185,19 @@ async def cmd_coletar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         await _reply(update, f"❓ Indicador desconhecido: {target}")
         return
     await _reply(update, formatters.collect_result_message(result, latest, unit=unit))
+
+
+@authorized_only
+async def cmd_coletas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    def work() -> str:
+        conn = get_connection(config.DB_PATH)
+        try:
+            apply_pending_migrations(conn, config.MIGRATIONS_DIR)
+            return formatters.usage_message(request_log.usage(conn, datetime.now(tz=UTC)))
+        finally:
+            conn.close()
+
+    await _reply(update, await asyncio.to_thread(work))
 
 
 @authorized_only

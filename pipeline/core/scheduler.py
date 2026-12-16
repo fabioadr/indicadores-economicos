@@ -10,17 +10,18 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
+import time
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from dateutil.relativedelta import relativedelta
 
 from pipeline.connectors.base import get_connector
+from pipeline.core import collection_plan, request_log
 from pipeline.core.aggregations import recompute_aggregations
 from pipeline.db.connection import (
     Indicator,
-    fetch_one,
     finish_collection_log,
     get_last_value_date,
     list_active_indicators,
@@ -32,7 +33,8 @@ from pipeline.db.connection import (
 
 logger = logging.getLogger(__name__)
 SP_TZ = ZoneInfo("America/Sao_Paulo")
-MONTHLY_ACCUMULATED_RATES = frozenset({"CDI", "SELIC", "SELICAC"})
+CALENDAR_REFRESH_INTERVAL = timedelta(days=7)
+INDICATOR_PAUSE_SECONDS = 1.0
 REVISION_LOOKBACK_MONTHS = 24
 
 
@@ -48,98 +50,12 @@ class CollectResult:
         return self.error is None
 
 
-def _parse_iso_datetime(value: str) -> datetime:
-    if value.endswith("Z"):
-        return datetime.fromisoformat(value[:-1]).replace(tzinfo=UTC)
-    return datetime.fromisoformat(value)
-
-
-def _has_value_for_month(
-    conn: sqlite3.Connection, indicator_id: str, target: date
-) -> bool:
-    row = fetch_one(
-        conn,
-        """
-        SELECT 1 FROM indicator_values
-         WHERE indicator_id = ?
-           AND substr(reference_date, 1, 7) = ?
-         LIMIT 1
-        """,
-        (indicator_id, target.strftime("%Y-%m")),
-    )
-    return row is not None
-
-
 def _can_revise_monthly_accumulation(indicator: Indicator) -> bool:
     return (
         indicator.frequency == "monthly"
         and indicator.connector_type == "bcb_sgs"
-        and indicator.code in MONTHLY_ACCUMULATED_RATES
+        and indicator.code in collection_plan.MONTHLY_ACCUMULATED_RATES
     )
-
-
-def _has_successful_collection_today(
-    conn: sqlite3.Connection, indicator_id: str, now: datetime
-) -> bool:
-    local_midnight = now.astimezone(SP_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
-    return fetch_one(
-        conn,
-        """
-        SELECT 1 FROM collection_logs
-         WHERE indicator_id = ? AND status = 'success' AND started_at >= ?
-         LIMIT 1
-        """,
-        (indicator_id, local_midnight.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")),
-    ) is not None
-
-
-def should_collect(
-    indicator: Indicator,
-    *,
-    conn: sqlite3.Connection | None = None,
-    now: datetime | None = None,
-) -> bool:
-    """Replica a regra documentada em docs/fase-01/05-pipeline.md.
-
-    `conn` permite consultar o valor do mês anterior e as recoletas de hoje.
-    Para `daily`/`biweekly` o argumento é ignorado.
-    """
-    now = now or datetime.now(tz=UTC)
-    if now.tzinfo is None:
-        now = now.replace(tzinfo=UTC)
-    revisable_monthly = _can_revise_monthly_accumulation(indicator)
-    if (
-        revisable_monthly
-        and conn is not None
-        and _has_successful_collection_today(conn, indicator.id, now)
-    ):
-        return False
-    if indicator.last_collected_at is None:
-        return True
-
-    last = _parse_iso_datetime(indicator.last_collected_at)
-    if last.tzinfo is None:
-        last = last.replace(tzinfo=UTC)
-    elapsed_hours = (now - last).total_seconds() / 3600
-
-    freq = indicator.frequency
-    if freq == "daily":
-        return elapsed_hours >= 20
-    if freq == "biweekly":
-        return elapsed_hours >= 24 * 14
-    if freq == "monthly":
-        if revisable_monthly:
-            # BCB publishes partial accumulations before the month closes.
-            return last.astimezone(SP_TZ).date() < now.astimezone(SP_TZ).date()
-        if elapsed_hours < 24:
-            return False
-        if conn is None:
-            return True
-        last_month_anchor = (now.date().replace(day=1) - relativedelta(months=1))
-        if _has_value_for_month(conn, indicator.id, last_month_anchor):
-            return elapsed_hours >= 24 * 28
-        return True
-    raise ValueError(f"Frequência desconhecida: {freq}")
 
 
 def _next_since(
@@ -153,6 +69,9 @@ def _next_since(
         lookback_start = current_month - relativedelta(months=REVISION_LOOKBACK_MONTHS)
         # Include the last observed month even when a long outage predates the window.
         return max(indicator.inception_date, min(last.replace(day=1), lookback_start))
+    if indicator.aggregation_mode == "compound_daily_to_monthly":
+        # Daily series: stepping a whole month would leave a hole in the history.
+        return last + timedelta(days=1)
     return last + relativedelta(months=1)
 
 
@@ -168,7 +87,8 @@ def _run_collection(
     try:
         connector = get_connector(indicator.connector_type)
         config = json.loads(indicator.connector_config)
-        points = connector.fetch(config, since=since)
+        with request_log.track(conn, triggered_by, indicator.code):
+            points = connector.fetch(config, since=since)
 
         added = 0
         updated = 0
@@ -245,23 +165,40 @@ def backfill_indicator(
     )
 
 
-def run_all(
-    conn: sqlite3.Connection, triggered_by: str = "cron"
-) -> list[CollectResult]:
-    # Atualiza datas oficiais de divulgação (IBGE) — fail-soft, nunca derruba.
+def _refresh_calendar(conn: sqlite3.Connection, triggered_by: str) -> None:
+    """Official release dates rarely change: once a week is enough. Fail-soft."""
     try:
         from pipeline.core import release_calendar
 
-        release_calendar.refresh_official_dates(conn)
+        last = request_log.last_successful_request(conn, "ibge_calendario")
+        if last and datetime.now(tz=UTC) - last < CALENDAR_REFRESH_INTERVAL:
+            return
+        with request_log.track(conn, triggered_by):
+            release_calendar.refresh_official_dates(conn)
     except Exception:
         logger.exception("Falha ao atualizar calendário de divulgação")
 
+
+def run_all(
+    conn: sqlite3.Connection, triggered_by: str = "cron"
+) -> list[CollectResult]:
+    _refresh_calendar(conn, triggered_by)
+
     results: list[CollectResult] = []
     for indicator in list_active_indicators(conn):
-        if not should_collect(indicator, conn=conn):
+        now = datetime.now(tz=UTC)
+        decision = collection_plan.decide(conn, indicator, now)
+        blocked = request_log.blocked_until(conn, indicator.connector_type, now)
+        if not decision.due or blocked:
             record_skipped_collection(conn, indicator.id, triggered_by)
-            logger.info("skip %s (should_collect=False)", indicator.code)
+            logger.info(
+                "skip %s (%s)",
+                indicator.code,
+                f"{indicator.connector_type} rejected a request" if blocked else decision.reason,
+            )
             continue
+        if results:
+            time.sleep(INDICATOR_PAUSE_SECONDS)
         results.append(collect_single(conn, indicator, triggered_by))
 
     if results and triggered_by != "telegram":

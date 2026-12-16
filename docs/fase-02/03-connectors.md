@@ -62,7 +62,7 @@ A resposta é um array JSON. A estrutura é aninhada e exige navegação cuidado
 - Datas são strings `YYYYMM` (ano + mês concatenados)
 - Decimais usam ponto, não vírgula
 - API não tem autenticação
-- Sem rate limit publicado; usar pausa de 1s entre chamadas
+- Sem rate limit publicado; usar pausa de 1s entre chamadas (regras atualizadas em [docs/APIS.md](../APIS.md))
 
 ## Implementação
 

@@ -236,4 +236,4 @@ def test_firewall_rejection_page_raises_readable_fetch_error():
             {"series_id": SERIES_ID}, since=date(2024, 1, 1), until=date(2024, 12, 31)
         )
 
-    assert route.call_count == MAX_FETCH_ATTEMPTS
+    assert route.call_count == 1

@@ -15,6 +15,7 @@ from typing import Any
 import httpx
 from dateutil.relativedelta import relativedelta
 
+from . import http
 from .base import BaseConnector, FetchError, ParseError, RawDataPoint, register
 
 SIDRA_BASE_URL = (
@@ -96,7 +97,9 @@ class IBGESIDRAConnector(BaseConnector):
             params["classificacao"] = classificacao
 
         try:
-            response = httpx.get(url, params=params, timeout=HTTP_TIMEOUT_SECONDS)
+            response = http.get(
+                "ibge_sidra", url, params=params, timeout=HTTP_TIMEOUT_SECONDS
+            )
             response.raise_for_status()
         except httpx.HTTPError as e:
             raise FetchError(

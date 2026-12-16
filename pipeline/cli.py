@@ -9,11 +9,11 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from pipeline import config
-from pipeline.core import builder, scheduler
+from pipeline.core import builder, collection_plan, request_log, scheduler
 from pipeline.core.cron import is_due, next_run
 from pipeline.db.connection import (
     apply_pending_migrations,
@@ -21,6 +21,7 @@ from pipeline.db.connection import (
     get_connection,
     get_indicator_by_code,
     get_last_successful_build,
+    list_active_indicators,
     update_schedule_next_run,
     update_schedule_run,
 )
@@ -67,6 +68,57 @@ def _print_results(results: list[scheduler.CollectResult]) -> int:
     return exit_code
 
 
+def _confirm_manual(conn, indicator, force: bool) -> bool:
+    check = collection_plan.check_manual(conn, indicator)
+    if check.message:
+        print(check.message, file=sys.stderr)
+    if check.needs_force and not force:
+        print("Nada foi requisitado. Use --force para coletar mesmo assim.", file=sys.stderr)
+        return False
+    return True
+
+
+def _print_waiting(conn, collected: set[str]) -> None:
+    for indicator in list_active_indicators(conn):
+        if indicator.code in collected:
+            continue
+        decision = collection_plan.decide(conn, indicator)
+        when = f" — próxima consulta {decision.next_check:%d/%m}" if decision.next_check else ""
+        print(f"  {indicator.code}: não consultado ({decision.reason}){when}")
+
+
+def cmd_usage(args: argparse.Namespace) -> int:
+    _ensure_db_ready()
+    conn = get_connection(config.DB_PATH)
+    try:
+        now = datetime.now(tz=UTC)
+        print("requisições por API (24h / 7d / 30d / rejeitadas em 30d)")
+        for item in request_log.usage(conn, now):
+            alert = f"  ⚠ acima de {request_log.DAILY_REQUEST_ALERT}/dia" if item.above_alert else ""
+            print(
+                f"  {item.api:<16} {item.last_24h} / {item.last_7d} / "
+                f"{item.last_30d} / {item.rejected_30d}{alert}"
+            )
+            until = request_log.blocked_until(conn, item.api, now)
+            if until:
+                print(f"    pausada até {until.astimezone(collection_plan.SP_TZ):%d/%m %H:%M}")
+        print("por indicador (última coleta com sucesso → plano)")
+        for indicator in list_active_indicators(conn):
+            history = collection_plan.collection_history(conn, indicator.id)
+            last = (
+                f"{history.last_success.astimezone(collection_plan.SP_TZ):%d/%m %H:%M}"
+                if history.last_success
+                else "nunca"
+            )
+            decision = collection_plan.decide(conn, indicator, now)
+            plan = "consultar agora" if decision.due else "aguardar"
+            when = f" até {decision.next_check:%d/%m}" if decision.next_check else ""
+            print(f"  {indicator.code:<8} {last:<12} {plan}{when} ({decision.reason})")
+        return 0
+    finally:
+        conn.close()
+
+
 def cmd_collect(args: argparse.Namespace) -> int:
     if not args.all and not args.code:
         print("collect: provide a code (e.g. IPCA) or --all", file=sys.stderr)
@@ -81,6 +133,7 @@ def cmd_collect(args: argparse.Namespace) -> int:
         if args.all:
             print("collect --all (running scheduler)")
             results = scheduler.run_all(conn, triggered_by="cli")
+            _print_waiting(conn, {r.code for r in results})
         else:
             indicator = get_indicator_by_code(conn, args.code)
             if indicator is None:
@@ -89,7 +142,9 @@ def cmd_collect(args: argparse.Namespace) -> int:
             if not indicator.active:
                 print(f"collect: indicator '{args.code}' is inactive", file=sys.stderr)
                 return 2
-            print(f"collect {indicator.code} (forced)")
+            if not _confirm_manual(conn, indicator, args.force):
+                return 3
+            print(f"collect {indicator.code}")
             results = [scheduler.collect_single(conn, indicator, triggered_by="cli")]
         return _print_results(results)
     finally:
@@ -104,6 +159,10 @@ def cmd_backfill(args: argparse.Namespace) -> int:
         if indicator is None:
             print(f"backfill: unknown indicator '{args.code}'", file=sys.stderr)
             return 2
+        until = request_log.blocked_until(conn, indicator.connector_type, datetime.now(tz=UTC))
+        if until and not args.force:
+            _confirm_manual(conn, indicator, force=False)
+            return 3
         print(f"backfill {indicator.code} (this may take a few seconds)")
         result = scheduler.backfill_indicator(conn, indicator, triggered_by="backfill")
         return _print_results([result])
@@ -273,7 +332,11 @@ def cmd_calendar_refresh(args: argparse.Namespace) -> int:
     _ensure_db_ready()
     conn = get_connection(config.DB_PATH)
     try:
-        persisted = release_calendar.refresh_official_dates(conn, date.today())
+        last = request_log.last_successful_request(conn, "ibge_calendario")
+        if last:
+            print(f"última consulta ao calendário: {last.astimezone(collection_plan.SP_TZ):%d/%m %H:%M}")
+        with request_log.track(conn, "cli"):
+            persisted = release_calendar.refresh_official_dates(conn, date.today())
     finally:
         conn.close()
 
@@ -418,10 +481,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_collect = sub.add_parser("collect", help="Coleta indicadores")
     p_collect.add_argument("code", nargs="?", help="Código de um indicador específico (ex: IPCA)")
     p_collect.add_argument("--all", action="store_true", help="Roda scheduler em todos os indicadores ativos")
+    p_collect.add_argument(
+        "--force", action="store_true", help="Coleta mesmo já tendo coletado hoje ou após rejeição"
+    )
     p_collect.set_defaults(func=cmd_collect)
+    sub.add_parser(
+        "usage", help="Requisições por API e plano de coleta por indicador"
+    ).set_defaults(func=cmd_usage)
 
     p_backfill = sub.add_parser("backfill", help="Coleta histórico inteiro de um indicador")
     p_backfill.add_argument("code", help="Código do indicador (ex: IPCA)")
+    p_backfill.add_argument("--force", action="store_true", help="Ignora a pausa após rejeição")
     p_backfill.set_defaults(func=cmd_backfill)
 
     sub.add_parser(

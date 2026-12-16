@@ -51,6 +51,7 @@ def build_application() -> Application:
     app.add_handler(CommandHandler("status", handlers.cmd_status))
     app.add_handler(CommandHandler("indicadores", handlers.cmd_indicadores))
     app.add_handler(CommandHandler("coletar", handlers.cmd_coletar))
+    app.add_handler(CommandHandler("coletas", handlers.cmd_coletas))
     app.add_handler(CommandHandler("migrar", handlers.cmd_migrar))
     app.add_handler(CommandHandler("publicar", handlers.cmd_publicar))
     app.add_handler(CommandHandler("logs", handlers.cmd_logs))

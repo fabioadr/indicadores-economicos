@@ -1,9 +1,12 @@
-"""Tests for the scheduler (M4): should_collect, collect_single, run_all."""
+"""Tests for the scheduler (M4): collect_single, backfill, run_all.
+
+The decision of when to collect is covered in test_collection_plan.py.
+"""
 
 from __future__ import annotations
 
 import sqlite3
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import httpx
@@ -57,115 +60,6 @@ def _ind(**overrides) -> Indicator:
     }
     base.update(overrides)
     return Indicator(**base)
-
-
-# ---------------------------------------------------------------------------
-# should_collect
-# ---------------------------------------------------------------------------
-
-
-def test_should_collect_true_when_never_collected():
-    assert scheduler.should_collect(_ind(last_collected_at=None)) is True
-
-
-def test_should_collect_daily_threshold():
-    now = datetime(2025, 1, 10, 12, 0, tzinfo=UTC)
-    fresh = (now - timedelta(hours=10)).isoformat()
-    stale = (now - timedelta(hours=21)).isoformat()
-    assert (
-        scheduler.should_collect(
-            _ind(frequency="daily", last_collected_at=fresh), now=now
-        )
-        is False
-    )
-    assert (
-        scheduler.should_collect(
-            _ind(frequency="daily", last_collected_at=stale), now=now
-        )
-        is True
-    )
-
-
-def test_should_collect_biweekly_threshold():
-    now = datetime(2025, 1, 30, 12, 0, tzinfo=UTC)
-    recent = (now - timedelta(days=10)).isoformat()
-    old = (now - timedelta(days=15)).isoformat()
-    assert (
-        scheduler.should_collect(
-            _ind(frequency="biweekly", last_collected_at=recent), now=now
-        )
-        is False
-    )
-    assert (
-        scheduler.should_collect(
-            _ind(frequency="biweekly", last_collected_at=old), now=now
-        )
-        is True
-    )
-
-
-def test_should_collect_monthly_recent_returns_false():
-    now = datetime(2025, 4, 15, 12, 0, tzinfo=UTC)
-    last = (now - timedelta(hours=12)).isoformat()
-    # Sem precisar de conn: <24h sempre False.
-    assert (
-        scheduler.should_collect(
-            _ind(frequency="monthly", last_collected_at=last), now=now
-        )
-        is False
-    )
-
-
-def test_should_collect_monthly_retries_until_value_arrives(db_conn):
-    db_conn.execute(
-        """
-        INSERT INTO indicators (
-            id, code, slug, name, short_description, long_description,
-            category, unit, frequency, source_name, source_url,
-            connector_type, connector_config, inception_date, active,
-            meta_title, meta_description
-        ) VALUES (
-            'mon-1', 'MON', 'mon', 'Monthly test', '.', '.',
-            'inflacao', 'percent', 'monthly', 'src', 'http://x',
-            'bcb_sgs', '{}', '2020-01-01', 1, 't', 'd'
-        )
-        """
-    )
-    db_conn.commit()
-
-    indicator = get_indicator_by_code(db_conn, "MON")
-    now = datetime(2025, 4, 15, 12, 0, tzinfo=UTC)
-    last = (now - timedelta(days=2)).isoformat()
-    indicator.last_collected_at = last
-
-    # Sem o valor de março/2025 → re-tenta hoje.
-    assert scheduler.should_collect(indicator, conn=db_conn, now=now) is True
-
-    # Insere o valor do mês anterior → só re-coleta após 28 dias.
-    db_conn.execute(
-        """
-        INSERT INTO indicator_values (id, indicator_id, reference_date, value)
-        VALUES ('v-1', 'mon-1', '2025-03-01', 0.4)
-        """
-    )
-    db_conn.commit()
-    assert scheduler.should_collect(indicator, conn=db_conn, now=now) is False
-
-    far_future = now + timedelta(days=30)
-    assert (
-        scheduler.should_collect(indicator, conn=db_conn, now=far_future) is True
-    )
-
-
-@pytest.mark.parametrize("code", ["CDI", "SELIC", "SELICAC"])
-def test_revisable_monthly_rates_collect_on_first_local_day_after_close(db_conn, code):
-    indicator = get_indicator_by_code(db_conn, code)
-    indicator.last_collected_at = "2026-11-30T23:00:00Z"
-    before_close = datetime(2026, 12, 1, 2, tzinfo=UTC)
-    after_close = datetime(2026, 12, 1, 10, tzinfo=UTC)
-
-    assert not scheduler.should_collect(indicator, conn=db_conn, now=before_close)
-    assert scheduler.should_collect(indicator, conn=db_conn, now=after_close)
 
 
 # ---------------------------------------------------------------------------
@@ -302,13 +196,6 @@ def test_collect_single_revises_recent_months_and_skips_unchanged_points(
     assert third.ok and (third.added, third.updated) == (0, 0)
     assert list_values(db_conn, indicator.id) == values
     assert get_indicator_by_code(db_conn, code).last_collected_at == last_collected
-    indicator = get_indicator_by_code(db_conn, code)
-    assert not scheduler.should_collect(
-        indicator, conn=db_conn, now=datetime(2026, 12, 3, 11, tzinfo=UTC)
-    )
-    assert scheduler.should_collect(
-        indicator, conn=db_conn, now=datetime(2026, 12, 4, 11, tzinfo=UTC)
-    )
 
 
 @respx.mock
@@ -365,13 +252,19 @@ def test_run_all_skips_recently_collected(db_conn):
     fresh = _seed_indicator(db_conn, code="A", series_id=111, indicator_id="A-1")
     stale = _seed_indicator(db_conn, code="B", series_id=222, indicator_id="B-1")
 
-    # `fresh` foi coletado há 1 hora → should_collect=False (monthly < 24h).
+    # `fresh` já teve uma coleta com sucesso hoje.
     db_conn.execute(
-        "UPDATE indicators SET last_collected_at = ? WHERE id = ?",
-        (
-            (datetime.now(tz=UTC) - timedelta(hours=1)).isoformat(),
-            fresh.id,
-        ),
+        "INSERT INTO indicator_values (id, indicator_id, reference_date, value) "
+        "VALUES ('va', 'A-1', '2024-01-01', 0.1)"
+    )
+    db_conn.commit()
+    log_id = connection.start_collection_log(db_conn, fresh.id, "cli")
+    connection.finish_collection_log(db_conn, log_id, "success")
+    # Calendar refreshed recently: no IBGE request expected.
+    db_conn.execute(
+        "INSERT INTO api_requests (api, triggered_by, requested_at, outcome) "
+        "VALUES ('ibge_calendario', 'cron', ?, 'ok')",
+        (datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),),
     )
     db_conn.commit()
 
@@ -453,3 +346,42 @@ def test_backfill_starts_at_indicator_inception(
     )
     assert len(log_rows) == 2
     assert all(row["status"] == "success" for row in log_rows)
+
+
+@respx.mock
+def test_daily_series_resumes_on_the_next_day(db_conn):
+    indicator = get_indicator_by_code(db_conn, "POUPREN")
+    db_conn.execute(
+        "INSERT INTO indicator_values (id, indicator_id, reference_date, value) "
+        "VALUES ('vp', ?, '2024-03-15', 0.6)",
+        (indicator.id,),
+    )
+    db_conn.commit()
+    route = respx.get(BCB_BASE_URL.format(series_id=195)).mock(
+        return_value=httpx.Response(200, json=[])
+    )
+
+    scheduler.collect_single(db_conn, indicator)
+
+    assert route.calls[0].request.url.params["dataInicial"] == "16/03/2024"
+
+
+@respx.mock
+def test_run_all_stops_hitting_an_api_after_a_rejection(db_conn, monkeypatch):
+    monkeypatch.setattr(scheduler, "_refresh_calendar", lambda *_: None)
+    monkeypatch.setattr("pipeline.bot.notifications.send_collect_error", lambda *_: None)
+    monkeypatch.setattr("pipeline.bot.notifications.send_collect_success", lambda *_: None)
+    db_conn.execute("DELETE FROM indicators")
+    db_conn.commit()
+    _seed_indicator(db_conn, code="A", series_id=111, indicator_id="A-1")
+    _seed_indicator(db_conn, code="B", series_id=222, indicator_id="B-1")
+    first = respx.get(BCB_BASE_URL.format(series_id=111)).mock(
+        return_value=httpx.Response(200, text="<title>Requisição inválida!</title>")
+    )
+
+    results = scheduler.run_all(db_conn)
+
+    assert [r.code for r in results] == ["A"]
+    assert first.call_count == 1
+    outcomes = [r["outcome"] for r in fetch_all(db_conn, "SELECT outcome FROM api_requests")]
+    assert outcomes == ["rejected"]

@@ -18,9 +18,9 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import date
 
-import httpx
 from dateutil.relativedelta import relativedelta
 
+from pipeline.connectors import http
 from pipeline.db.connection import (
     Indicator,
     get_indicator_by_code,
@@ -49,6 +49,10 @@ def _match_code(nome_produto: str | None, alias_produto: str | None) -> str | No
     """Mapeia um item do calendário IBGE para o `code` de um indicador nosso."""
     nome = (nome_produto or "").lower()
     alias = (alias_produto or "").lower()
+
+    # IPCA-E ("Amplo Especial") é outro índice, que não publicamos.
+    if "especial" in nome:
+        return None
 
     # IPCA-15 antes de IPCA (ambos contêm "amplo").
     if "15" in nome or "15" in alias:
@@ -84,8 +88,8 @@ def fetch_ibge_calendar(since: date, until: date) -> list[ReleaseEntry]:
         "ate": until.isoformat(),
         "qtd": 100,
     }
-    response = httpx.get(
-        IBGE_CALENDAR_URL, params=params, timeout=HTTP_TIMEOUT_SECONDS
+    response = http.get(
+        "ibge_calendario", IBGE_CALENDAR_URL, params=params, timeout=HTTP_TIMEOUT_SECONDS
     )
     response.raise_for_status()
     data = response.json()
@@ -152,7 +156,7 @@ def refresh_official_dates(
     return persisted
 
 
-def _safe_date(year: int, month: int, day: int) -> date:
+def safe_date(year: int, month: int, day: int) -> date:
     last = calendar.monthrange(year, month)[1]
     return date(year, month, min(day, last))
 
@@ -171,13 +175,13 @@ def estimated_next_release(
     """
     day = indicator.expected_release_day or 1
     if latest_reference_date is None:
-        candidate = _safe_date(today.year, today.month, day)
+        candidate = safe_date(today.year, today.month, day)
     else:
         base = latest_reference_date + relativedelta(months=2)
-        candidate = _safe_date(base.year, base.month, day)
+        candidate = safe_date(base.year, base.month, day)
     while candidate < today:
         nxt = candidate + relativedelta(months=1)
-        candidate = _safe_date(nxt.year, nxt.month, day)
+        candidate = safe_date(nxt.year, nxt.month, day)
     return candidate
 
 
