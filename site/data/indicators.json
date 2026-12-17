@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:00:10-03:00",
+  "generated_at": "2026-12-17T07:00:14-03:00",
   "categories": {
     "juros": {
       "label": "Juros",
@@ -63,11 +63,11 @@
       "frequency": "monthly",
       "latest": {
         "reference_date": "2026-12-01",
-        "value": 0.2,
-        "ytd": 12.990842979752593,
-        "last_12m": 12.990842979752593
+        "value": 0.56,
+        "ytd": 13.396798104230756,
+        "last_12m": 13.396798104230756
       },
-      "last_collected_at": "2026-12-08T11:00:03Z",
+      "last_collected_at": "2026-12-17T10:00:03Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -183,7 +183,7 @@
       },
       "last_collected_at": "2026-11-12T20:00:03Z",
       "next_release": {
-        "date": "2026-12-11",
+        "date": "2027-01-12",
         "source": "official"
       }
     },
@@ -202,7 +202,7 @@
       },
       "last_collected_at": "2026-11-12T20:00:04Z",
       "next_release": {
-        "date": "2026-12-11",
+        "date": "2027-01-12",
         "source": "official"
       }
     },
@@ -290,12 +290,12 @@
       "unit": "brl",
       "frequency": "monthly",
       "latest": {
-        "reference_date": "2026-11-01",
+        "reference_date": "2026-12-01",
         "value": 1621.0,
         "ytd": 6.785243741765481,
         "last_12m": 6.785243741765481
       },
-      "last_collected_at": "2026-11-10T18:18:32Z",
+      "last_collected_at": "2026-12-17T10:00:07Z",
       "next_release": null
     },
     {
@@ -326,11 +326,11 @@
       "frequency": "monthly",
       "latest": {
         "reference_date": "2026-12-01",
-        "value": 0.25,
-        "ytd": 13.047225635930104,
-        "last_12m": 13.047225635930104
+        "value": 0.61,
+        "ytd": 13.453180760408268,
+        "last_12m": 13.453180760408268
       },
-      "last_collected_at": "2026-12-08T11:00:06Z",
+      "last_collected_at": "2026-12-17T10:00:11Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -344,12 +344,12 @@
       "unit": "percent",
       "frequency": "monthly",
       "latest": {
-        "reference_date": "2026-12-04",
-        "value": 0.1098,
-        "ytd": 1.9343152723121149,
-        "last_12m": 1.9343152723121149
+        "reference_date": "2026-12-15",
+        "value": 0.169,
+        "ytd": 1.9945942006899475,
+        "last_12m": 1.9945942006899475
       },
-      "last_collected_at": "2026-12-08T11:00:06Z",
+      "last_collected_at": "2026-12-17T10:00:13Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"

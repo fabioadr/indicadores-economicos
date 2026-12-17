@@ -1,32 +1,6 @@
 {
-  "generated_at": "2026-12-08T08:00:10-03:00",
+  "generated_at": "2026-12-17T07:00:14-03:00",
   "calendar": [
-    {
-      "code": "INPC",
-      "slug": "inpc",
-      "name": "INPC - Índice Nacional de Preços ao Consumidor",
-      "category": "inflacao",
-      "frequency": "monthly",
-      "reference_date": "2026-10-01",
-      "last_collected_at": "2026-11-12T20:00:03Z",
-      "next_release": {
-        "date": "2026-12-11",
-        "source": "official"
-      }
-    },
-    {
-      "code": "IPCA",
-      "slug": "ipca",
-      "name": "IPCA - Índice Nacional de Preços ao Consumidor Amplo",
-      "category": "inflacao",
-      "frequency": "monthly",
-      "reference_date": "2026-10-01",
-      "last_collected_at": "2026-11-12T20:00:04Z",
-      "next_release": {
-        "date": "2026-12-11",
-        "source": "official"
-      }
-    },
     {
       "code": "IPCA15",
       "slug": "ipca-15",
@@ -106,6 +80,32 @@
       }
     },
     {
+      "code": "INPC",
+      "slug": "inpc",
+      "name": "INPC - Índice Nacional de Preços ao Consumidor",
+      "category": "inflacao",
+      "frequency": "monthly",
+      "reference_date": "2026-10-01",
+      "last_collected_at": "2026-11-12T20:00:03Z",
+      "next_release": {
+        "date": "2027-01-12",
+        "source": "official"
+      }
+    },
+    {
+      "code": "IPCA",
+      "slug": "ipca",
+      "name": "IPCA - Índice Nacional de Preços ao Consumidor Amplo",
+      "category": "inflacao",
+      "frequency": "monthly",
+      "reference_date": "2026-10-01",
+      "last_collected_at": "2026-11-12T20:00:04Z",
+      "next_release": {
+        "date": "2027-01-12",
+        "source": "official"
+      }
+    },
+    {
       "code": "POUPSAL",
       "slug": "poupanca-saldo",
       "name": "Poupança - Saldo de depósitos (SBPE e rural)",
@@ -151,7 +151,7 @@
       "category": "juros",
       "frequency": "monthly",
       "reference_date": "2026-12-01",
-      "last_collected_at": "2026-12-08T11:00:03Z",
+      "last_collected_at": "2026-12-17T10:00:03Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -177,7 +177,7 @@
       "category": "juros",
       "frequency": "monthly",
       "reference_date": "2026-12-01",
-      "last_collected_at": "2026-12-08T11:00:06Z",
+      "last_collected_at": "2026-12-17T10:00:11Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
@@ -189,8 +189,8 @@
       "name": "TR - Taxa Referencial",
       "category": "correcao_monetaria",
       "frequency": "monthly",
-      "reference_date": "2026-12-04",
-      "last_collected_at": "2026-12-08T11:00:06Z",
+      "reference_date": "2026-12-15",
+      "last_collected_at": "2026-12-17T10:00:13Z",
       "next_release": {
         "date": "2027-02-01",
         "source": "estimated"
