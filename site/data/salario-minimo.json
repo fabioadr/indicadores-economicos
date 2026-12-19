@@ -3156,7 +3156,7 @@
   },
   "last_collected_at": "2026-12-17T10:00:07Z",
   "next_release": null,
-  "last_built_at": "2026-12-17T07:00:14-03:00",
+  "last_built_at": "2026-12-19T07:00:05-03:00",
   "steps": [
     {
       "from": "2026-01-01",

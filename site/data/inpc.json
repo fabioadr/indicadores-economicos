@@ -16,11 +16,11 @@
     "description": "INPC hoje: {value}% em {month_name}/{year}. Acumulado em 12 meses: {last_12m}%. Tabela atualizada e histórico completo do INPC desde 1979."
   },
   "latest": {
-    "reference_date": "2026-10-01",
-    "value": 0.22,
-    "ytd": 4.241486370723724,
-    "last_12m": 4.491731610149863,
-    "last_24m": 9.183663789301221
+    "reference_date": "2026-11-01",
+    "value": 0.41,
+    "ytd": 4.668876464843685,
+    "last_12m": 4.888681105419868,
+    "last_24m": 9.270723423539629
   },
   "values": [
     {
@@ -3942,6 +3942,14 @@
       "last_12m": 4.491731610149863,
       "last_24m": 9.183663789301221,
       "since_inception": 418156511109.2689
+    },
+    {
+      "reference_date": "2026-11-01",
+      "value": 0.41,
+      "ytd": 4.668876464843685,
+      "last_12m": 4.888681105419868,
+      "last_24m": 9.270723423539629,
+      "since_inception": 419870952805.2269
     }
   ],
   "charts": {
@@ -3954,10 +3962,10 @@
       "history": "/charts/en/inpc-history.png"
     }
   },
-  "last_collected_at": "2026-11-12T20:00:03Z",
+  "last_collected_at": "2026-12-19T10:00:02Z",
   "next_release": {
     "date": "2027-01-12",
     "source": "official"
   },
-  "last_built_at": "2026-12-17T07:00:14-03:00"
+  "last_built_at": "2026-12-19T07:00:05-03:00"
 }

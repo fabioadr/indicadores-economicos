@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:00:14-03:00",
+  "generated_at": "2026-12-19T07:00:05-03:00",
   "groups": [
     {
       "slug": "inflacao-oficial",
@@ -34,28 +34,28 @@
         "en": "/charts/en/compare-inflacao-oficial.png"
       },
       "latest": {
-        "reference_date": "2026-10-01",
+        "reference_date": "2026-11-01",
         "values": {
           "IPCA": {
-            "reference_date": "2026-10-01",
-            "value": 0.14,
-            "last_12m": 4.628360717970881,
-            "ytd": 4.096848455567592,
-            "last_24m": 9.525816898676464
+            "reference_date": "2026-11-01",
+            "value": 0.36,
+            "last_12m": 4.8163533804706615,
+            "ytd": 4.471597110007641,
+            "last_24m": 9.49308680098786
           },
           "IGPM": {
-            "reference_date": "2026-10-01",
-            "value": 1.47,
-            "last_12m": 5.2464866840352675,
-            "ytd": 4.973583709258755,
-            "last_24m": 6.2191808696998585
+            "reference_date": "2026-11-01",
+            "value": 1.24,
+            "last_12m": 6.264628621638879,
+            "ytd": 6.2752561472535495,
+            "last_24m": 6.156267238385116
           },
           "INPC": {
-            "reference_date": "2026-10-01",
-            "value": 0.22,
-            "last_12m": 4.491731610149863,
-            "ytd": 4.241486370723724,
-            "last_24m": 9.183663789301221
+            "reference_date": "2026-11-01",
+            "value": 0.41,
+            "last_12m": 4.888681105419868,
+            "ytd": 4.668876464843685,
+            "last_24m": 9.270723423539629
           }
         }
       }
@@ -138,24 +138,24 @@
         "en": "/charts/en/compare-juros-vs-inflacao.png"
       },
       "latest": {
-        "reference_date": "2026-10-01",
+        "reference_date": "2026-11-01",
         "values": {
           "SELICAC": {
-            "reference_date": "2026-10-01",
-            "value": 1.07,
-            "last_12m": 14.231484779651993,
-            "ytd": 11.681996984294841,
-            "last_24m": 29.89473948097836
+            "reference_date": "2026-11-01",
+            "value": 0.97,
+            "last_12m": 14.141049165773989,
+            "ytd": 12.765312355042502,
+            "last_24m": 30.12671738658974
           },
           "IPCA": {
-            "reference_date": "2026-10-01",
-            "value": 0.14,
-            "last_12m": 4.628360717970881,
-            "ytd": 4.096848455567592,
-            "last_24m": 9.525816898676464
+            "reference_date": "2026-11-01",
+            "value": 0.36,
+            "last_12m": 4.8163533804706615,
+            "ytd": 4.471597110007641,
+            "last_24m": 9.49308680098786
           },
           "SELIC": {
-            "reference_date": "2026-10-01",
+            "reference_date": "2026-11-01",
             "value": 13.65,
             "last_12m": null,
             "ytd": null,

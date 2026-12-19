@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:00:14-03:00",
+  "generated_at": "2026-12-19T07:00:05-03:00",
   "calendar": [
     {
       "code": "IPCA15",
@@ -85,8 +85,8 @@
       "name": "INPC - Índice Nacional de Preços ao Consumidor",
       "category": "inflacao",
       "frequency": "monthly",
-      "reference_date": "2026-10-01",
-      "last_collected_at": "2026-11-12T20:00:03Z",
+      "reference_date": "2026-11-01",
+      "last_collected_at": "2026-12-19T10:00:02Z",
       "next_release": {
         "date": "2027-01-12",
         "source": "official"
@@ -98,8 +98,8 @@
       "name": "IPCA - Índice Nacional de Preços ao Consumidor Amplo",
       "category": "inflacao",
       "frequency": "monthly",
-      "reference_date": "2026-10-01",
-      "last_collected_at": "2026-11-12T20:00:04Z",
+      "reference_date": "2026-11-01",
+      "last_collected_at": "2026-12-19T10:00:04Z",
       "next_release": {
         "date": "2027-01-12",
         "source": "official"
